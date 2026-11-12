@@ -1,0 +1,597 @@
+{
+ "window": "today 1-m",
+ "roots": [
+  "ai",
+  "ai video",
+  "ai photo",
+  "ai generator",
+  "ai detector",
+  "remover",
+  "humanizer",
+  "maker"
+ ],
+ "kept": [
+  {
+   "term": "dola ai",
+   "roots": [
+    "ai",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 9
+  },
+  {
+   "term": "abhyas ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "ai checker",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "ai detector",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "ai humanizer",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "astra ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "higgsfield ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "jev ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "muse ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "google flow ai",
+   "roots": [
+    "ai",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 7
+  },
+  {
+   "term": "flow ai video generator",
+   "roots": [
+    "ai generator",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "ai label remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "ai metadata remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "backgorund remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "backround remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "clever ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "clever humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "clever humanizer ai",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "exif remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "flow ai video",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "hostinger ai builder",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "mask ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "metadata remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "pangram ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "remover metadados",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "spicy chat ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "squishy maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "watermarks remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "wishlist maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "writesonic ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "1980s ai photo prompt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "1980s ai photo prompt chatgpt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "1980s ai photo trend",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video generator",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "krishna janmashtami ai photo editing",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "photo editing 1980s ai photo prompt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "rhiannon morgan ai photo criticism",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "turn it in ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "christmas list maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "garnier makeup remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "lanbena blackhead remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "ninja slushie maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "paywall remover site",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "photoroom bg remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "vanish stain remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "watermark remover github",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "watermarks remover github",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "dermly skin tag remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "doctor squish squishy maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "dr squish squishy maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "free ai humanizer no word limit",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "google flow ai video generator free",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "google gemini watermark remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "logo remover from video",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "one way screw remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "paywall remover free",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 2
+  }
+ ],
+ "dropped": {
+  "单个词，无法判断需求": 11,
+  "词条里没有词根": 33,
+  "非拉丁字符": 1,
+  "一次性事件（赛事/选举/股价）": 1,
+  "普通词义查询": 3,
+  "带域名/网址": 1,
+  "老品牌": 3
+ }
+}

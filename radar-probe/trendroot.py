@@ -133,7 +133,8 @@ BIGTECH = re.compile(r"\b(google|microsoft|openai|meta|apple|amazon|anthropic|xa
                      r"canva|capcut|bytedance|kling|runway|midjourney|sora|veo|gemini|gpt|claude|"
                      r"grok|llama|qwen|deepseek|flow ai|google vids)\b", re.I)
 GREY = re.compile(r"\b(humanizer|humaniser|ai detector|ai checker|bypass|undetectable|"
-                  r"anti ai|ai content detector)\b", re.I)
+                  r"anti ai|ai content detector|"
+                  r"ai (photo|image|content|text) (detector|checker))\b", re.I)
 COMMODITY = re.compile(r"\b(coffee|stain|blackhead|skin tag|hair|paint|rust|grease|lint|nail|"
                        r"spot|odor|mold|mildew|tartar|plaque)\b", re.I)
 DEV = re.compile(r"\b(github|gitlab|stackoverflow|sdk|npm|docker|python|javascript|api|cli)\b", re.I)
@@ -144,6 +145,28 @@ NEWSY = re.compile(r"\b(criticism|controversy|scandal|lawsuit|arrested|died|deat
 MOD = re.compile(r"\b(free|without|no sign up|unlimited|no limit|no word limit|online|best|for)\b", re.I)
 ACT = re.compile(r"\b(remover|humanizer|detector|generator|maker|checker|downloader|"
                  r"converter|editor|tracker|planner|simulator)\b", re.I)
+# 「remover」前面有没有数字对象？没有就是实体商品（卸妆水、螺丝取出器）
+DIGITAL = re.compile(r"\b(ai|watermark|watermarks|metadata|exif|background|bg|object|logo|text|"
+                     r"caption|subtitle|sub|voice|vocal|noise|blur|filter|tag|label|sticker|"
+                     r"shadow|reflection|clothes|clothing|outfit)\b", re.I)
+AIW = re.compile(r"\b(ai|a\.i\.)\b", re.I)
+GREYW = re.compile(r"\b(paywall|drm)\b", re.I)
+# 常见词的正确写法，用来抓拼写变体（backround / backgorund）
+VOCAB = ["background", "watermark", "watermarks", "metadata", "generator", "remover",
+         "humanizer", "detector", "converter", "downloader", "wishlist", "christmas",
+         "squishy", "slushie", "makeup", "screw", "video", "photo", "image", "object"]
+
+
+def typo(term):
+    """返回 is_typo, 正确写法。一个词和 VOCAB 里的词编辑距离很近但又不相等，就是拼错。"""
+    import difflib
+    for w in term.lower().split():
+        if len(w) < 5 or w in VOCAB:
+            continue
+        near = difflib.get_close_matches(w, VOCAB, n=1, cutoff=0.85)
+        if near and near[0] != w:
+            return True, f"{w} → {near[0]}？"
+    return False, ""
 
 
 def classify(term, denylist):
@@ -161,10 +184,20 @@ def classify(term, denylist):
         return "A", "新闻/人名事件"
     if COMMODITY.search(t):
         return "A", "实体商品"
+    if GREYW.search(t):
+        return "C", "灰产（付费墙/DRM 绕过）"
+    bad, hint = typo(t)
+    if bad:
+        return "C", f"拼写变体（{hint}）"
     if BIGTECH.search(t):
         return "B2", "大厂产品词"
     if GREY.search(t):
         return "B3", "灰产品牌"
+    # 动作词成立的前提：这个动作作用在数字对象上，不是实体商品
+    if re.search(r"\bmaker\b", t) and not AIW.search(t):
+        return "C", "maker 无 AI 限定（多半是实体商品）"
+    if re.search(r"\bremover\b", t) and not DIGITAL.search(t):
+        return "C", "remover 无数字对象（多半是实体商品）"
     if ACT.search(t):
         return ("B1", "带限制条件的需求形态" if MOD.search(t) else "动作词")
     return "B4", "纯品牌名"
@@ -251,7 +284,7 @@ def main():
     for r in kept:
         r["kind"], r["why"] = classify(r["term"], denylist)
 
-    buckets = {"B1": [], "B2": [], "B3": [], "B4": [], "A": []}
+    buckets = {k: [] for k in ("B1", "B2", "B3", "B4", "C", "A")}
     for r in kept:
         buckets[r["kind"]].append(r)
 
@@ -260,12 +293,13 @@ def main():
         "B2": ("B2 · 大厂产品词", "Google Flow 这类。**优先**，但要查官方有没有自己占位"),
         "B3": ("B3 · 灰产品牌", "AI 检测 / 降 AI 味。保留，商标和封禁风险自担"),
         "B4": ("B4 · 纯品牌名", "已降权。「这是什么」的查询，一般不做"),
+        "C":  ("C · 自动降级", "拼写变体 / 实体商品 / 灰产。**没删，扫一眼就好**"),
         "A":  ("A · 已砍", "不用看"),
     }
     md = [f"# {date} 词根 rising", "",
           f"8 个高产根 · 全球 · 90 天（maker 用 7 天）· 花费 ${spent / 1e6:.3f}（全部）", "",
           "标注约定（2026-11-09 定）：**B1、B2 > B3 > B4**，A 不用看。", ""]
-    for k in ("B1", "B2", "B3", "B4", "A"):
+    for k in ("B1", "B2", "B3", "B4", "C", "A"):
         rows = buckets[k]
         if not rows:
             continue

@@ -317,3 +317,74 @@ MEDIA2 = dance|video|photo|image|picture|clip|avatar|headshot|portrait
 
 所以以后 `judge.py` 只做两件事：**数出它数得准的（.ai/.io/.app 工具站）+ 把 SERP 原文摊开**。
 判断交给人。
+
+## 2026-11-12（隔了两天，晚上跑）
+
+49 条，$0.048 + judge $0.008 = $0.056。
+
+```
+B1 17 条   B2 5 条   B3 10 条   B4 8 条   A 17 条
+```
+
+### B1 抽水：17 条里 12 条不该算 B1
+
+```
+backgorund remover / backround remover        拼错（background 两种错法）
+squishy maker + doctor squish + dr squish     捏捏乐玩具，一条出三个变体
+garnier makeup remover                        卸妆水
+ninja slushie maker                           刨冰机
+one way screw remover                         断头螺丝取出器
+paywall remover site / free                   付费墙绕过（灰产）
+wishlist maker / christmas list maker         已验，满
+photoroom bg remover                          品牌词
+metadata remover                              已验，4 个站
+```
+
+剩下 `exif remover`、`watermarks remover`、`logo remover from video` 三条，
+前两条和 `metadata remover` 是同一件事。
+
+### `logo remover from video`：✗
+
+首页 7 个工具站：dewatermark.ai / watermarkremover.io / magiceraser.org /
+geminiwatermarkremover.io / picsman.ai / gostudio.ai / gstory.ai / easemate.ai。
+
+**四个后缀的域名全空着**——和「挤满」一致，没人觉得值得下注。
+
+### 观察：B1 的噪声来源集中在两个词根
+
+`maker` 和 `remover` 这两个词根，每跑一次都带进来一批实体商品
+（捏捏乐、刨冰机、卸妆水、螺丝取出器）。它们不是新词，是**商品名**。
+
+`remover` 还有第二类污染：拼写错误（`backgorund` / `backround`）——
+拼错的人多，说明搜索量大，但拼错的查询不适合做站。
+
+下次可以试：`maker` 只在词尾配 AI 词时才收（`ai X maker`），
+`remover` 要求前面有 AI/watermark/metadata 这类限定，否则按实体商品砍。
+
+### 规则调了：maker / remover 加限定条件（11-12 晚）
+
+两个词根每次都在带实体商品进来，加两条判据：
+
+**`maker`** 必须带 AI 限定，否则降级
+> `squishy maker`、`ninja slushie maker`、`key maker`、`wishlist maker` 全降级
+
+**`remover`** 前面必须有数字对象（watermark/metadata/exif/background/bg/logo/text…），否则降级
+> `garnier makeup remover`、`one way screw remover`、`stain remover` 全降级
+
+**拼写变体**也降级（用 `difflib` 跟 VOCAB 比，编辑距离近但不相等的词）
+> `backround` / `backgorund` → `background？`
+
+**降级不是删除。** 新加了 C 组「自动降级」，这些词照样列出来，只是排在 B4 后面。
+这是 11-08 那条教训的延续：**真新词出来像四不像，别静默筛掉。**
+
+回归结果（用前四天的真实数据重跑分类，不花钱）：
+
+| 日期 | B1 改前 | B1 改后 | C 组 |
+|---|---|---|---|
+| 11-08 | 2 | 2 | 1 |
+| 11-09 | 9 | 5 | 4 |
+| 11-10 | 8 | 3 | 5 |
+| 11-12 | 17 | 5 | 12 |
+
+顺手补了 `ai photo detector` / `ai photo checker` 的归类——它们是灰产（AI 检测），
+原来因为正则只认 `ai detector` 而漏到 B1。
