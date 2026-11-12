@@ -1,0 +1,122 @@
+[
+ {
+  "head": "checker",
+  "n": 9,
+  "exact": 4,
+  "first": "researchprospect.com"
+ },
+ {
+  "head": "video",
+  "n": 9,
+  "exact": 6,
+  "first": "colossyan.com"
+ },
+ {
+  "head": "detector",
+  "n": 9,
+  "exact": 9,
+  "first": "zerogpt.com"
+ },
+ {
+  "head": "humanizer",
+  "n": 9,
+  "exact": 7,
+  "first": "gpthuman.ai"
+ },
+ {
+  "head": "mode",
+  "n": 5,
+  "exact": 5,
+  "first": "support.google.com"
+ },
+ {
+  "head": "image",
+  "n": 8,
+  "exact": 5,
+  "first": "gemini.google.com"
+ },
+ {
+  "head": "photo",
+  "n": 8,
+  "exact": 2,
+  "first": "gemini.google.com"
+ },
+ {
+  "head": "voice",
+  "n": 9,
+  "exact": 8,
+  "first": ""
+ },
+ {
+  "head": "check",
+  "n": 9,
+  "exact": 3,
+  "first": "pangram.com"
+ },
+ {
+  "head": "music",
+  "n": 8,
+  "exact": 6,
+  "first": "mdlbeast.com"
+ },
+ {
+  "head": "movie",
+  "n": 7,
+  "exact": 0,
+  "first": ""
+ },
+ {
+  "head": "video generator",
+  "n": 8,
+  "exact": 6,
+  "first": "felo.ai"
+ },
+ {
+  "head": "note taker",
+  "n": 8,
+  "exact": 2,
+  "first": "polarnotesai.com"
+ },
+ {
+  "head": "object remover",
+  "n": 9,
+  "exact": 6,
+  "first": "adobe.com"
+ },
+ {
+  "head": "using water",
+  "n": 8,
+  "exact": 0,
+  "first": "watertechnologies.com"
+ },
+ {
+  "head": "clothes changer",
+  "n": 9,
+  "exact": 6,
+  "first": "canva.com"
+ },
+ {
+  "head": "czar david sacks",
+  "n": 10,
+  "exact": 1,
+  "first": "en.wikipedia.org"
+ },
+ {
+  "head": "text detector",
+  "n": 9,
+  "exact": 0,
+  "first": "guides.library.ttu.edu"
+ },
+ {
+  "head": "yi fan",
+  "n": 8,
+  "exact": 0,
+  "first": "yifan.tv"
+ },
+ {
+  "head": "itinerary planner",
+  "n": 9,
+  "exact": 0,
+  "first": "layla.ai"
+ }
+]

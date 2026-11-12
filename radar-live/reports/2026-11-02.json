@@ -1,0 +1,51 @@
+{
+ "day": "2026-11-02",
+ "rows": [
+  {
+   "day": "2026-11-02",
+   "term": "bulin 47",
+   "source": "seed",
+   "kind": "info",
+   "keyword": "bulin 47 net worth",
+   "usage": "“bulin 47”目前主要用于搜索关于其净资产的信息。",
+   "page": "可以建立一个介绍“bulin 47”净资产和相关财务状况的个人资料页面。",
+   "money": "没有明显的直接买家，相关流量的广告收入价值有限。",
+   "timing": "没有显示出现在建设该页面比一个月后更有优势的时间因素。",
+   "url": "",
+   "context": "seeds.txt",
+   "evidence": {
+    "list": 6,
+    "video": 2,
+    "article": 1
+   },
+   "window": "open",
+   "speed": null,
+   "also": [],
+   "detail": {}
+  }
+ ],
+ "dropped": [],
+ "errors": [],
+ "cost_micros": 5000,
+ "sources": {
+  "x": {
+   "candidates": 0,
+   "skipped": true
+  },
+  "tiktok": {
+   "candidates": 0,
+   "skipped": true
+  },
+  "ph": {
+   "candidates": 0,
+   "skipped": true
+  },
+  "ask": {
+   "candidates": 0,
+   "skipped": true
+  },
+  "seed": {
+   "candidates": 1
+  }
+ }
+}

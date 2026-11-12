@@ -1,0 +1,541 @@
+{
+ "window": "today 1-m",
+ "roots": [
+  "ai",
+  "ai video",
+  "ai photo",
+  "ai generator",
+  "ai detector",
+  "remover",
+  "humanizer",
+  "maker"
+ ],
+ "kept": [
+  {
+   "term": "ai detector",
+   "roots": [
+    "ai",
+    "ai photo"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 9
+  },
+  {
+   "term": "dola ai",
+   "roots": [
+    "ai",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 9
+  },
+  {
+   "term": "muse ai",
+   "roots": [
+    "ai",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 9
+  },
+  {
+   "term": "abhyas ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "astra ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "clode ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "gauth ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "higgsfield ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "instinct ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "jev ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "osiris ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 8
+  },
+  {
+   "term": "clever ai humanizer",
+   "roots": [
+    "ai",
+    "ai detector",
+    "humanizer"
+   ],
+   "n": 3,
+   "volume": 0,
+   "old": false,
+   "score": 7
+  },
+  {
+   "term": "google flow ai",
+   "roots": [
+    "ai",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 7
+  },
+  {
+   "term": "flow ai video generator",
+   "roots": [
+    "ai generator",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "ai photo checker",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "ai photo detector",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "ai photo prompt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "backround remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "clever ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "clever humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "google vids ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "hostinger ai builder",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "key maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "metadata remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "osiris ai live",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "pangram ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "remover metadados",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "solvely ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "spicy chat ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "wishlist maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "writesonic ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 6
+  },
+  {
+   "term": "1980s ai photo prompt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "1980s ai photo prompt chatgpt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "1980s ai photo trend",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "ai photo banane wala",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "arch manning ai video",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "dreamina ai video generator",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video generator",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "krishna janmashtami ai photo editing",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "photo editing 1980s ai photo prompt",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "rhiannon morgan ai photo criticism",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "turn it ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "turn it in ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 5
+  },
+  {
+   "term": "caraway coffee maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "christmas list maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "photoroom bg remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 4
+  },
+  {
+   "term": "free ai humanizer no word limit",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "google flow ai video generator free",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 3
+  },
+  {
+   "term": "key maker near me",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 1
+  },
+  {
+   "term": "plastic free coffee maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "old": false,
+   "score": 1
+  }
+ ],
+ "dropped": {
+  "词条里没有词根": 48,
+  "单个词，无法判断需求": 10,
+  "普通词义查询": 3,
+  "非拉丁字符": 1,
+  "带域名/网址": 1,
+  "老品牌": 2,
+  "一次性事件（赛事/选举/股价）": 1
+ }
+}

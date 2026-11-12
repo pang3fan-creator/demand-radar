@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "invalid-input",
+    "message": "Input is not valid: Field input.chartTypes.0 must be equal to one of the allowed values: \"popular\", \"viral\""
+  }
+}

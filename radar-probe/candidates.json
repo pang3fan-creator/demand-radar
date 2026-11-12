@@ -1,0 +1,2921 @@
+{
+ "autocomplete_total": 564,
+ "dev_smelling": 0,
+ "clean": 564,
+ "candidates": [
+  {
+   "query": "can i get rid of a uti on my own",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of acne scars",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of ai overview on google",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of cellulite",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of diabetes",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of floaters in my eyes",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of hpv",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of stretch marks",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of type 2 diabetes",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can i get rid of varicose veins",
+   "seed": "can i get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze butter",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze cheese",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze chicken salad",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze corn on the cob",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze cream cheese",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze milk",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze mushrooms",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze tomatoes",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze watermelon",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "can you freeze zucchini",
+   "seed": "can you freeze",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need a passport for a cruise",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need a passport to go to canada",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need a real id to fly",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need a voter card to vote",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need my id to vote",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need my license to vote",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need to bring anything to vote",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need to register to vote",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need to register to vote every year",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "do i need to register to vote for midterms",
+   "seed": "do i need",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i arrive at sfo for a domestic flight",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i arrive at the airport",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i arrive to an interview",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i be to an interview",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i get to airport",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i get to jfk for a domestic flight",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i get to jfk for an international flight",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i get to the airport for a domestic flight",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i get to the airport for an international flight",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how early should i show up to an interview",
+   "seed": "how early should i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to boil corn on the cob",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to boil eggs",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to charge a tesla",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to get a passport",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to get a real id",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to get to the moon",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to pass a kidney stone",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to renew a passport",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to vote",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long does it take to walk a mile",
+   "seed": "how long does it take to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake a potato",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake a potato in the oven",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake a sweet potato",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake chicken breast",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake chicken legs",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake chicken thighs",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake chicken wings",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake pork chops",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake salmon",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how long to bake salmon at 400",
+   "seed": "how long to bake",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a catalytic converter",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a roof on a 1 500 square foot house",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a roof on a 2 200 square foot house",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a tesla battery",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a water heater",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace a windshield",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace an alternator",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace an iphone battery",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace brake pads",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much does it cost to replace windows",
+   "seed": "how much does it cost to replace",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is a barrel of oil today",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is a costco membership",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is a sam's club membership",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is an ounce of gold",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is copper per pound",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is gold per ounce",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is netflix a month",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is nfl sunday ticket",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is nfl sunday ticket on youtube tv",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much is youtube tv a month",
+   "seed": "how much is",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my betta fish",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my cat",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my cat a day",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my dog",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my dog calculator",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my kitten",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my kitten a day",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my puppy",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my sourdough starter",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how much should i feed my starter",
+   "seed": "how much should i feed",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my air filter",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my air filter in my car",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my air filter in my house",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my cabin air filter",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my engine air filter",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my furnace filter",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my oil",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my spark plugs",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my toothbrush",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how often should i change my transmission fluid",
+   "seed": "how often should i change",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook asparagus",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook bacon in the oven",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook corn on the cob",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook corn on the cob in the microwave",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook quinoa",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook rice",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook rice on stove",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook salmon",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook salmon in the oven",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to cook spaghetti squash",
+   "seed": "how to cook",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a broken zipper",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a hole in the wall",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a lazy eye",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a leaky faucet",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a pinched nerve",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a running toilet",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a sore throat",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix a zipper",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix an ingrown toenail",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix anterior pelvic tilt",
+   "seed": "how to fix a",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone charging port",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone from turning off by itself",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone if it keeps turning off",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone if the screen is black",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone not charging",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone screen being zoomed in",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone screen not responding to touch",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone when it says emergency calls only",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to fix my phone when it says sos",
+   "seed": "how to fix my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on android",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on c drive",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on ipad",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on iphone",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on laptop",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on mac",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on macbook",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on my phone",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on pc",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to free up space on ps5",
+   "seed": "how to free up space on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of a sore throat",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of a sore throat and cough",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat and stuffy nose",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat fast",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat fast at home",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat from allergies",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat immediately",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat in one day",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat quickly",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of a sore throat while pregnant",
+   "seed": "how to get rid of a sore throat",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of ai overview forever",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview in gmail",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview in google search",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview on chrome",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview on google",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview on google meme",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview on google on iphone",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview on tiktok",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ai overview scary image",
+   "seed": "how to get rid of ai overview",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of ants in the house home remedies",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house naturally",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house pet safe",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house quickly",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house quickly diy",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house quickly naturally",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house quickly reddit",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house reddit",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of ants in the house with pets",
+   "seed": "how to get rid of ants in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of bed bugs at home",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs bites",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs fast",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs in a mattress",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs in one day",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs in your car",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs on clothes",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs on couch",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of bed bugs permanently",
+   "seed": "how to get rid of bed bugs",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of canker sores at home",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores fast at home",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores fast on gums",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores in the mouth",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores in throat",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores on the tongue",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores on tongue fast",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores quickly",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of canker sores under tongue",
+   "seed": "how to get rid of canker sores",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of dark armpits",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark circles",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark circles under eyes",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark circles under eyes fast",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark circles under your eyes",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark spots",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark spots on body",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark spots on face",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark spots on your face",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of dark under eyes",
+   "seed": "how to get rid of dark",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of fruit flies",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of fruit flies and gnats",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies and gnats in the house",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies fast",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies in drain",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies in house",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies in kitchen",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies in plants",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies with apple cider vinegar",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of fruit flies without apple cider vinegar",
+   "seed": "how to get rid of fruit flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of gnats and fruit flies",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in bathroom",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in houseplants",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in plants",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of gnats in the house fast",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house fast naturally",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house home remedies",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house naturally",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house plants",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house with apple cider vinegar",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house with vinegar",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house without apple cider vinegar",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the house without vinegar",
+   "seed": "how to get rid of gnats in the house",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats in the kitchen",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats outside",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of gnats without apple cider vinegar",
+   "seed": "how to get rid of gnats",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of hiccups fast",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups from drinking",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups immediately",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups in adults",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups in babies",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups in newborns",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups reddit",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups when drunk",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of hiccups without water",
+   "seed": "how to get rid of hiccups",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones",
+   "seed": "how to get rid of",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to get rid of tonsil stones at home",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones fast",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones for good",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones forever",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones in child",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones permanently",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones reddit",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones smell",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to get rid of tonsil stones without gagging",
+   "seed": "how to get rid of tonsil stones",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "how to lower my a1c",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my blood pressure",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my blood sugar",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my cholesterol",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my cholesterol naturally",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my cortisol levels",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my heart rate",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my ldl",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my ldl cholesterol",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to lower my triglycerides",
+   "seed": "how to lower my",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair curly",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair grow",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair grow fast",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair grow faster",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair grow longer",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair less frizzy",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair less greasy",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair not frizzy",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair thicker",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to make my hair thicker and fuller",
+   "seed": "how to make my hair",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on a wedding",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on amazon",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on car insurance",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on electric bill",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on electric bill in summer",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on flights",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on food",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on gas",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on gas with amazon prime",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to save money on groceries",
+   "seed": "how to save money on",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop a bloody nose",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop a nosebleed",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop a runny nose",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop coughing",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop diarrhea",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop getting political texts",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop hiccups",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop political texts",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop snoring",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "how to stop spam calls",
+   "seed": "how to stop",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to book a flight at the airport",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to build or buy a house",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to buy land and build a house",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to buy movie tickets online or in person",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to buy tickets at the airport",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to get euros in the us or in europe",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to lease or buy a car",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to live in canada or the us",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to ship ups or usps",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it cheaper to wrap or paint a car",
+   "seed": "is it cheaper to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to doordash",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to join aarp",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to lease a car",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to promote listings on ebay",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to refinance a car loan",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to see the odyssey in 70mm",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to see the odyssey in imax",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to sell on etsy",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to sell on vinted",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "is it worth it to watch the odyssey in imax",
+   "seed": "is it worth it to",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher has standing water in the bottom",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher has water in the bottom",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher is leaking from the bottom",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher is not cleaning the dishes",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher smells",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher smells how do i clean it",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher smells like rotten eggs",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher stinks",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher will not turn on",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dishwasher won't drain",
+   "seed": "my dishwasher",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is making a loud noise",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is making a loud noise when it spins",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is making a screeching sound",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is not drying",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is not getting hot",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is not heating up",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer is not turning on",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer smells like something died in it",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer stinks what can i do",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my dryer won't start when i push the start button",
+   "seed": "my dryer",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my house is full of flies where are they coming from",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "my phone keeps disconnecting from wifi",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps going into sos mode",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps going to sos",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps restarting on its own",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps saying call failed",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps saying new tag scanned",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps saying no sim",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps turning off",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps turning off and on by itself",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my phone keeps turning off and on by itself iphone",
+   "seed": "my phone keeps",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine doesn't have a fabric softener dispenser",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine is leaking water from the bottom",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine is making a loud noise when spinning",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine is not spinning",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine is off balance how do i fix it",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine smells like mildew",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine smells like rotten eggs",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine stinks",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine stinks how do i clean it",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "my washing machine won't drain",
+   "seed": "my washing machine",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car is shaking",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car is shaking while driving",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car says battery saver active",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car says engine power reduced",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car says low oil pressure",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car says maintenance required",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car shakes when i brake",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my car smells like rotten eggs",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my carbon dioxide is low",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "what does it mean when my carbon monoxide detector beeps",
+   "seed": "what does it mean when my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i bruise so easily",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i feel dizzy",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i feel nauseous",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i feel nauseous after i eat",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i have diarrhea",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i keep getting hiccups",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i pee so much",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i sweat so easily",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i sweat so much",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why do i wake up with a headache",
+   "seed": "why do i",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body ache",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body ache all the time",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body feel heavy",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body feel weak",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body hurt",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body hurt all the time",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body hurt when i wake up",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body itch all over",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body jerk at random times",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my body randomly twitch",
+   "seed": "why does my body",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat bite me",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat bite me when i pet her",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat drool when i pet him",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat follow me to the bathroom",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat keep throwing up",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat lick me",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat lick me so much",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat lick me then bite me",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat lick me when i pet her",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my cat stare at me",
+   "seed": "why does my cat",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog eat grass",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog follow me everywhere",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog have diarrhea",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog keep licking his paws",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog lick his paws so much",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog lick me so much",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog lick me when i pet her",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog lick my feet",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog stare at me",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my dog stare at me all the time",
+   "seed": "why does my dog",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my house get so dusty all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why does my house stay so dusty all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why does my phone die so fast",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone get hot",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone get hot when charging",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone get so hot",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone keep overheating",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone keep turning off",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone say emergency calls only",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone say slow charger",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone say sos",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my phone say sos at the top",
+   "seed": "why does my phone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why does my room get so dusty all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my car ac blowing hot air",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car ac not blowing cold air",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car insurance so high",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car not starting",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car shaking when i brake",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car shaking when i drive",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my car shaking when i turn it on",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my card declining when i have money",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my carplay not working",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my cart not hitting but has airflow",
+   "seed": "why is my car",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken breast rubbery",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken breast stringy",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken chewy",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken losing feathers",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken rubbery",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chicken sticking to the grill",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chickens comb flopped over",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chickens comb pale",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chickens not laying eggs",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my chickens poop runny",
+   "seed": "why is my chicken",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill $500",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high all of a sudden",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high all of a sudden 2026",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high in nj",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high in pa",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high ohio",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high texas",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so high this month",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my electric bill so much",
+   "seed": "why is my electric bill",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my friends house blurred on google maps",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house blurred on google maps",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house blurred on google maps app",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house blurred on google maps reddit",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house blurred on google maps street view",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house blurred on google maps when i didn t request it",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house full of flies",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house full of flies all of a sudden",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house full of flies suddenly",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house full of flies uk",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house full of fruit flies",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house getting infested with flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter inside than outside",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter than outside",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house hotter than outside at night",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter than outside in summer",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter than outside reddit",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter than outside with ac on",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house hotter than outside with windows open",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humid",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house humid even with ac on",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humid in summer",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humid when it rains",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humid with ac on",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humidity at 60",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humidity at 65",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humidity at 70",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humidity higher than outside",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house humidity so high",
+   "seed": "why is my house humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with flies",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house infested with flies all of a sudden",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with flying ants",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with fruit flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with horse flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with little flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house infested with tiny flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house more humid in winter",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house more humid inside than outside",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so damp inside",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dirty all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house so dusty after cleaning",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty all of a sudden",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty all the time",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house so dusty all the time reddit",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty all the time uk",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty and how to fix it",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty and what can i do about it",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty even after cleaning",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty even with air purifier",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty in winter",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty inside",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty no matter how much i clean",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty so quickly",
+   "seed": "why is my house so dusty",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so dusty when i clean all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house so hot at night",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot at night in summer",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot during the day",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot even with ac running",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot even with the ac on",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot in the summer",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot when it cold outside",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot when it's cooler outside",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so hot with the ac on",
+   "seed": "why is my house so hot",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house so humid all of a sudden",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid all the time",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid even with a dehumidifier",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid even with air conditioning",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in fall",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in florida",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in summer",
+   "seed": "why is my house so humid inside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in the morning",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in the summer",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid in winter",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house so humid inside",
+   "seed": "why is my house",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my house so humid with the ac on",
+   "seed": "why is my house so humid",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house suddenly blurred on google maps",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house warmer than outside",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my house warmer than outside in winter",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my iphone alarm so quiet",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone battery draining so fast",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone battery dying so fast all of a sudden",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone getting hot",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone in sos mode",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone not charging",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone not charging when plugged in",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone not ringing",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone not ringing when i get a call",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my iphone so slow",
+   "seed": "why is my iphone",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my neighbor's house blurred on google maps",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my property blurred on google maps",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my room so dusty all the time",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my room so dusty all the time reddit",
+   "seed": "why is my house so dusty all the time",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is my skin itchy",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin peeling",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin peeling on my fingers",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin peeling on my private area female",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin sensitive to touch",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin so dry",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin so itchy",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin so itchy all of a sudden",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin so oily",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my skin yellow",
+   "seed": "why is my skin",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi calling not working",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi connected without internet",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi down",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi not working",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi out",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi slow",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi so bad",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi so bad all of a sudden",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi so slow",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is my wifi so slow all of a sudden",
+   "seed": "why is my wifi",
+   "src": "autocomplete"
+  },
+  {
+   "query": "why is our house infested with flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is the house blurred on google maps",
+   "seed": "why is my house blurred on google maps",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is the house full of flies",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is the house full of fruit flies",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is the house hotter than outside",
+   "seed": "why is my house hotter than outside",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why is the house infested with flies",
+   "seed": "why is my house infested with flies",
+   "src": "autocomplete-2"
+  },
+  {
+   "query": "why would my house be full of flies",
+   "seed": "why is my house full of flies",
+   "src": "autocomplete-2"
+  }
+ ],
+ "dev_examples": [],
+ "trends_us_today": [
+  {
+   "query": "montreal canadiens",
+   "traffic": "1000+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "los angeles chargers",
+   "traffic": "500+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "robert garcia",
+   "traffic": "500+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "joanna mendoza",
+   "traffic": "1000+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "lucas county ohio",
+   "traffic": "1000+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "unlv basketball",
+   "traffic": "500+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "jessica biggs",
+   "traffic": "2000+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "idaho prop 1",
+   "traffic": "500+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "san diego state basketball",
+   "traffic": "500+",
+   "src": "trends-rss"
+  },
+  {
+   "query": "scott jennings",
+   "traffic": "5000+",
+   "src": "trends-rss"
+  }
+ ],
+ "seeds": [
+  "how to get rid of",
+  "why is my house",
+  "how to fix a",
+  "how much does it cost to replace",
+  "my dishwasher",
+  "my washing machine",
+  "my dryer",
+  "why is my iphone",
+  "why does my phone",
+  "how to fix my phone",
+  "my phone keeps",
+  "how to free up space on",
+  "why is my wifi",
+  "how to save money on",
+  "is it worth it to",
+  "how much is",
+  "why is my electric bill",
+  "how to lower my",
+  "can i get rid of",
+  "why do i",
+  "how to stop",
+  "why does my body",
+  "how long does it take to",
+  "how to cook",
+  "why is my chicken",
+  "how long to bake",
+  "can you freeze",
+  "why does my dog",
+  "why does my cat",
+  "how much should i feed",
+  "why is my car",
+  "how often should i change",
+  "what does it mean when my car",
+  "is it cheaper to",
+  "do i need",
+  "how early should i",
+  "how to make my hair",
+  "why is my skin",
+  "how to get rid of dark"
+ ]
+}

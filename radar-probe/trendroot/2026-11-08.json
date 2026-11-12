@@ -1,0 +1,396 @@
+{
+ "window": "today 1-m",
+ "roots": [
+  "ai",
+  "ai video",
+  "ai photo",
+  "ai generator",
+  "ai detector",
+  "remover",
+  "humanizer",
+  "maker"
+ ],
+ "kept": [
+  {
+   "term": "anara ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 8
+  },
+  {
+   "term": "gauth ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 8
+  },
+  {
+   "term": "higgsfield ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 8
+  },
+  {
+   "term": "instinct ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 8
+  },
+  {
+   "term": "jev ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 8
+  },
+  {
+   "term": "abhyas ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 50,
+   "score": 8
+  },
+  {
+   "term": "hostinger ai builder",
+   "roots": [
+    "ai",
+    "ai generator"
+   ],
+   "n": 2,
+   "volume": 720,
+   "score": 7
+  },
+  {
+   "term": "flow ai video generator",
+   "roots": [
+    "ai generator",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "google flow ai video generator",
+   "roots": [
+    "ai generator",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "ai metadata remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "claver ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "clever ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "clever humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "clever humanizer ai",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "google vids ai",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "mask ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "notecleaner humanizer ai",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "osiris ai live",
+   "roots": [
+    "ai"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "pangram ai detector",
+   "roots": [
+    "ai detector"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "solvely ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "writesonic ai humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 6
+  },
+  {
+   "term": "remover metadados",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 110,
+   "score": 6
+  },
+  {
+   "term": "chakli maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 260,
+   "score": 6
+  },
+  {
+   "term": "ai photo editor no restrictions",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 5
+  },
+  {
+   "term": "airbnb host ai photo dispute",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 5
+  },
+  {
+   "term": "karwa chauth ai photo",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 5
+  },
+  {
+   "term": "rhiannon morgan ai photo criticism",
+   "roots": [
+    "ai photo"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 5
+  },
+  {
+   "term": "ai video kaise banaen",
+   "roots": [
+    "ai video"
+   ],
+   "n": 1,
+   "volume": 20,
+   "score": 5
+  },
+  {
+   "term": "google slides ai generator",
+   "roots": [
+    "ai generator"
+   ],
+   "n": 1,
+   "volume": 590,
+   "score": 5
+  },
+  {
+   "term": "google flow ai video generator free",
+   "roots": [
+    "ai generator",
+    "ai video"
+   ],
+   "n": 2,
+   "volume": 0,
+   "score": 4
+  },
+  {
+   "term": "caraway coffee maker",
+   "roots": [
+    "maker"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 4
+  },
+  {
+   "term": "matcha filter remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 4
+  },
+  {
+   "term": "note cleaner humanizer",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 4
+  },
+  {
+   "term": "watermark remover github",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 260,
+   "score": 4
+  },
+  {
+   "term": "lanbena blackhead remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 390,
+   "score": 4
+  },
+  {
+   "term": "vanish stain remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 720,
+   "score": 4
+  },
+  {
+   "term": "ai humanizer free no sign up",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 3
+  },
+  {
+   "term": "dermly skin tag remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 3
+  },
+  {
+   "term": "free ai humanizer no word limit",
+   "roots": [
+    "humanizer"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 3
+  },
+  {
+   "term": "google gemini watermark remover",
+   "roots": [
+    "remover"
+   ],
+   "n": 1,
+   "volume": 0,
+   "score": 3
+  }
+ ],
+ "dropped": {
+  "词条里没有词根": 29,
+  "单个词，无法判断需求": 7,
+  "普通词义查询": 3,
+  "非拉丁字符": 2,
+  "老品牌": 2,
+  "一次性事件（赛事/选举/股价）": 1
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "sections": [
+  "dances"
+ ],
+ "rows": [
+  {
+   "section": "dances",
+   "rank": 4,
+   "topic": "2026 Dance Trend",
+   "volume": "583.7K",
+   "trend": "▼ -93%",
+   "base": "2026 Dance",
+   "ai_hint": "2026 ai dance",
+   "wanzheng": false
+  },
+  {
+   "section": "dances",
+   "rank": 9,
+   "topic": "line dance tutorial",
+   "volume": "279.0K",
+   "trend": "flat",
+   "base": "line dance",
+   "ai_hint": "line dance ai",
+   "wanzheng": false
+  },
+  {
+   "section": "dances",
+   "rank": 11,
+   "topic": "Kpop dance trend",
+   "volume": "238.9K",
+   "trend": "▲ 90%",
+   "base": "Kpop dance",
+   "ai_hint": "kpop dance ai generator",
+   "wanzheng": true
+  },
+  {
+   "section": "dances",
+   "rank": 12,
+   "topic": "rap dances",
+   "volume": "220.1K",
+   "trend": "▲ 18%",
+   "base": "rap dances",
+   "ai_hint": "rap dance ai",
+   "wanzheng": false
+  },
+  {
+   "section": "dances",
+   "rank": 3,
+   "topic": "dance performance for viral songs",
+   "volume": "4.3M",
+   "trend": "636",
+   "base": "dance performance for viral",
+   "ai_hint": "ai dance video viral",
+   "wanzheng": false
+  },
+  {
+   "section": "dances",
+   "rank": 9,
+   "topic": "viral dance video ideas",
+   "volume": "3.9M",
+   "trend": "872",
+   "base": "viral dance video",
+   "ai_hint": "viral dance video ai",
+   "wanzheng": false
+  },
+  {
+   "section": "dances",
+   "rank": 15,
+   "topic": "TikTok dance steps and moves",
+   "volume": "3.5M",
+   "trend": "575",
+   "base": "TikTok dance steps and",
+   "ai_hint": "ai dance tiktok tutorial",
+   "wanzheng": false
+  }
+ ]
+}

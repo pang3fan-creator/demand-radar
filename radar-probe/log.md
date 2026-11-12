@@ -1,0 +1,319 @@
+# 每日跑数记录
+
+## 2026-11-05
+
+- 补全：703 前缀 / 5,097 条；原始差异 488 → 前 5 有 113 → ai 词边界 90 → 工具形 9
+- 9 个全否：egg maker 是物理机器人、hw solver/tts/grammar 都已有人做、adobe clone 是红海
+- 池子 `ai detector` 9/9、`ai text detector` 0/9 —— 大类做满、细分空着
+
+## 2026-11-06
+
+- 补全：5,057 条；原始差异 **93**（前一天的 488 是首份快照的换血，不是常态）
+- 前 5 新增 30 → ai 词边界 30 → 工具形 **3**：`ai letter generator` / `ai powerpoint generator` / `ai letter writer`，精确页 1/8、2/9、4/9 —— **都有人做**
+- TikTok 榜单：popular/viral 各 10 行（$0.06）+ 新闻抠 32 个名字 → 106 个梗 → 6 个有画面信号
+- 最终候选 `mogging ai`：精确页 0/9、相关页 2/9 —— **一查全是专门站**（mogg.ai、MogMax、moggedgame、neural.love），只是标题都写 "mog" 不写 "mogging"
+- 花费：补全 SERP $0.006 + 榜单 $0.06 + 候选 SERP $0.006 ≈ $0.07
+
+### 今天学到的两条
+
+1. **补全有两套写法，我们只抓了一套。**
+   `ai hotel lobby` 和 `hotel lobby ai` 是两个独立的建议串。现在的快照是「ai + 空格 + 字母」，只覆盖前缀形。
+   证据：`hotel lobby` → `ai hotel lobby trend / video`，同时 `hotel lobby ai / free / video` 也在。`knight cat` 同样两套都有。
+   **后果：`X ai` 这种形状（酒店大堂、骑士猫）在我们的语料里根本不存在。**
+
+2. **「相关页」按整词匹配会漏词干。**
+   `mogging ai` 的相关页只有 2/9，但那 4 个专门站的标题写的是 `mog`、`mogged`、`MogMax`。
+   出现这种误判时，说明市场已满而我们以为空着。**判词干要放宽到前 4–5 个字母。**
+
+3. 「精确页 0」依然是线索，不是结论。`mogging ai` 精确页 0，但首页九个里五个是同行。
+
+## 2026-11-06 下午：三件修补
+
+### 1. 后缀形补全：验证了，但**不能用来发现新词**
+
+给 3,047 个词干逐个查 `<词干> ai`，**100% 都有返回**。
+所以「有没有后缀形」这个信号等于常数，筛不出东西。
+
+它的真实用途是**命名**：同一个词两种打法强度不同，决定标题和域名写哪一种。
+
+顺带一个数：3,047 个词干里，**815 个**的后缀形里带工具词（generator/editor/remover…），前缀形里没有。
+说明「工具形」这层判断，读后缀比读前缀准。
+
+结论：`suffix.py` 留着当命名工具，不进发现流程。
+
+### 2. 相关页改成词干匹配
+
+`mogging ai`：修之前 2/9（以为空着），修之后 **9/9**（其实是满的）。
+
+粗词干规则：去 `ing`/`ed` → 合并重复辅音 → 取前 4 个字母。
+`mogging → mogg → mog`，这样 `mogger` / `mogged` / `MogMax` 都能对上。
+
+副作用要留意：`kissing → kis`、`letter → lett`，会略微高估「已有人做」。
+宁可高估也不要低估——低估会让我们以为有空位。
+
+### 3. 「我们永远晚」这个判断要修正
+
+查了 `mogging` 首页那几家的域名注册时间（RDAP，免费）：
+
+```
+mogg.ai          2025-12-16
+moggedgame.com   2026-05-07
+skinpalai.app    2025-07-21
+neural.love      2020-03-10
+```
+
+**没有一家是追着这个梗注册的**，最早的域名一年前就有，最近的也半年。
+它们本来就在做「脸评分 / looksmaxxing」这个老生意，只是这个梗后来给这门生意换了个新名字。
+
+所以准确的说法不是「别人比我们快」，而是：
+
+> **大多数热词是老需求换了个新名字。赢家不是先做出能力的人，是先占住这个说法的人。**
+
+这跟 hotel lobby 是同一回事——图生视频的能力早就有，赢的是把这句话做成单页的人。
+那我们真正要判断的，不是「有没有人做这件事」，而是「有没有人用这个说法做页面」。
+这也正好解释了为什么「精确页」这个指标一直比「相关页」更能指路，以及为什么平台（CapCut）能一瞬间把相关页填满。
+
+## 2026-11-06 收尾：建了观察名单
+
+`watch.py` —— 同一批词每天量一次，看变化不看截面。10 个词，每天 $0.02。
+
+基线（2026-11-06）：
+
+```
+词                    精确 相关  第一名
+ai baby                4/7   7/7
+ai dame hombro         0/8   8/8
+ai headshot            7/8   8/8   canva.com        ← 对照组（已关）
+ai housewife           0/7   3/7   promeai.pro      ← 最像空位
+ai love me             0/8   7/8
+ai mogging             0/8   8/8   pippit.ai        ← 已关
+ai nicole kidman       0/7   7/7   imdb.com
+ai runaway             0/8   1/8   runway.com       ← 名字撞车（Runway 是家公司）
+ai yearbook            5/8   8/8   photoai.com      ← 对照组（已关）
+ghibli photo           0/8   8/8   nemovideo.com    ← 对照组（已关）
+```
+
+对照组（headshot / yearbook / ghibli）全在 7–8 精确页或 8/8 相关页，说明这把尺子是准的。
+
+**唯一像空位的：`ai housewife`（精确 0，相关 3/7）。** 但「housewife」这个词本身歧义大，
+相关页少可能只是因为别人的标题不写 housewife，不代表没人做。要看明天和后天有没有人开始做。
+
+两条要记住的坑：
+- `ai runaway` 的第一名 runway.com 是 AI 视频公司，跟那个梗没关系。**通用名词要人工排除。**
+- 相关页低 ≠ 空位。可能是说法太偏、没人这么写。
+
+## 2026-11-07
+
+- 补全：5,048 条；原始 203 → 前 5 有 47 → ai 词边界 38 → 工具形 **5**，全部相关页 8–9/9（都有人做）
+  `ai bikini photo generator` / `ai cd cover generator free` / `ai fanfic generator` / `ai qr code maker` / `ai game generator`
+- 榜单：106 个梗，还是昨天那 6 个；`mogging` 掉出去了（它来自新闻层，新闻层每天抽到的不一样）
+- 花费：$0.010（delta）+ $0.06（榜单）
+
+### 观察名单：尺子本身不干净
+
+同一分钟对同一个词查三次：
+
+```
+ghibli photo   精确 1 / 0 / 0     第一名 magnific → ghiblistyle → ghiblistyle
+ai ps5 pro     精确 0 / 0 / 0     第一名 (空) → blog.playstation → hothardware
+```
+
+两个噪声源：
+1. DataForSEO 的 live 结果每次落到不同分片，**单次读数不可信**
+2. `domain` 会是空字符串（Google 把结果包进 goto 重定向），第一名取 rows[0] 就取空了
+
+已改成：每次量 3 遍取中位、第一名取第一个非空域名、同一天重跑覆盖不堆重复。代价 10 个词 $0.06/天。
+
+**即便如此，对照组（headshot / yearbook / ghibli）的第一名还是一天换一个。**
+所以：**±1–2 的精确页变化、第一名易主，都不算信号；只有 ≥3 的变化或连续 3 天同向才读。**
+
+### 观察名单第 2 天（3 次中位）
+
+```
+词                  精确 相关  第一名
+ai housewife         2/7   6/7  businessinsider.com   ← 是条新闻，不是产品空位
+ai mogging           0/8   8/8  pippit.ai            ← 已关
+ai baby              4/6   6/6
+ai nicole kidman     0/7   6/7  aiornot.com
+ai runaway           0/8   4/8  runway.com           ← 名字撞车
+```
+`ai housewife` 从 0 涨到 2，但涨上来的是 Business Insider——**说明这是个被报道的梗，不是没人做的产品**。
+
+## 2026-11-09（第 3 天）
+
+`trendroot.py` 跑完 36 条（含动作词 19 + 纯名称 17），$0.048。
+
+验了 4 个，全部 ✗：
+
+| 词 | 首页工具站 | 域名 | 判 |
+|---|---|---|---|
+| `google flow ai video generator` | 6（含 `flow.google.com` 官方） | 空 | ✗ |
+| `free ai humanizer no word limit` | 4 | 空 | ✗ |
+| `ai metadata remover` | 4 | `.com` 2026-05-22 | ✗ |
+| `ai label remover` | 4 | `.app` 2026-10-08 | ✗ |
+
+其余 32 条：实体商品（`caraway coffee maker` / `lanbena blackhead remover` / `vanish stain remover`）
+7 条、品牌名（`pangram` / `writesonic` / `hostinger`）5 条、昨天已验 2 类。
+
+### 值得记的信号
+
+**`Google Flow` 一次冒出 5 条补全**（`flow ai video generator` / `google flow ai video generator free` /
+`flow ai video` / `google flow ai video` / `google flow ai video generator free download`）。
+
+说明「大厂上线新功能 → 补全立刻冒一片长尾」这个链路是通的。
+但这次首页已有 6 个工具站 + Google 官方自己，窗口没赶上。
+
+**结论：信号有效，需要当天抓。** 这跟 `monitor.py` 要每周 diff 大厂 changelog 是同一件事的两个观测点。
+
+### 品牌词观察
+
+`clever` 一次出 4 条（`clever ai humanizer` / `clever ai detector` / `clever humanizer` /
+`clever humanizer ai`），补全带 `reddit` / `review` / `free` 变体，是真产品、真人在搜。
+
+但属于 **AI 人性化（降 AI 味躲检测）** 品类——SEO Agent 明确说不碰。
+以后遇到 humanizer / detector bypass 类，直接跳过不验，省 $0.008。
+
+### 11-09 标注结果与规则调整
+
+人标的四类，优先级 **B1、B2 > B3 > B4**：
+
+| 类 | 是什么 | 标注 | 落到脚本里的规则 |
+|---|---|---|---|
+| **B1** | AI + 动作，不带品牌名 | **Y** | 最高优先 |
+| **B2** | 大厂产品词（Google Flow 等） | **Y** | 次高，`monitor.py` 保持每天 |
+| **B3** | 灰产品牌（humanizer/detector） | **Y** | 保留，商标和封禁风险自担 |
+| **B4** | 纯品牌名（gauth/higgsfield/jev） | **N** | 降权，一般不做 |
+| A | 实体商品/非英语/开发者/新闻/已验过 | — | 自动砍，不出现 |
+
+`trendroot.py` 加了 `classify()`，输出直接按这五组排；
+新增 `denylist.txt` 存已否掉的词，下次不再出现。
+
+### 11-09 重排后的实际分布
+
+```
+B1  0 条   ← 优先级最高，但今天一条都没有
+B2  5 条
+B3  6 条
+B4  7 条
+A  18 条
+```
+
+**B1 = 0 是个真发现**：今天 36 条里，没有一条新的「无品牌 + 动作词」。
+三条 B1 候选（`ai label remover` / `ai metadata remover` /
+`free ai humanizer no word limit`）全部已验过并且否掉。
+
+也就是说 —— **新词的大部分是 B2/B3/B4（大厂和品牌），纯需求形态极稀少。**
+如果 B1 连续几天都是 0，要么是词根覆盖不够，要么是这条形态本来就少，得换观测点。
+
+### 每天开工的固定动作（11-09 定，不许跳）
+
+1. **先读 `spend.md`**，记住累计数
+2. 跑 `trendroot.py` → 立刻报一行账（应该是 $0.0480）
+3. 跑 `judge.py` → 每词报一行（$0.006–0.008）
+4. 收工前再读一次 `spend.md`，和当天开头的数对一遍
+5. **数字不对就停下来查，不往下跑**
+
+**不许再说「发现机会」。** 只说「首页第几条是谁、它做什么」，判断交给人。
+11-09 的 `wishlist maker` 就是教训：把「正则没数出来」说成「可能可做」，白花了 $0.024 还给了假希望。
+
+### 节奏改了（11-09 定）：晚上跑，人叫了才跑
+
+不再定早上 8 点。**每天傍晚/晚上由人手动触发**；漏一天不断，不补跑。
+理由：现在还不能稳定出词，白天折腾容易把一整天耗在调词上（三条线都一样）。
+
+### 下次要做的
+
+1. 照常 `trendroot.py`
+2. **如果 B1 还是 0** → 试反推：从大厂新功能里推出动作词
+   （Flow 发布了 → 用户会搜 `flow watermark` / `flow extend` / `flow download`），
+   而不是从 8 个动作词根去找大厂
+3. 中间卡住就问 SEO Agent，**先读 `/skill:seo-webcafe`**（`~/.pi/agent/skills/seo-webcafe/`），
+   对话页用法在 `references/pages/chat.md`，别凭记忆手搓
+4. 结果给人看，人标 Y/N，按标注继续调 `classify()`
+
+## 2026-11-09 查账：找到 $4.86 的漏账
+
+DSH 帮着查出来的，**是 `trendroot.py` 自己的 bug**。
+
+`markets.volumes()` 返回 `(dict, cost)`，但代码写的是 `got, _c = markets.volumes(...)`——
+**cost 被丢进 `_c`，从来没进过总账。**
+
+所以脚本自报的「花费 $0.048」只含 GoAnyAPI 的 Trends 积分，
+而搜索量查询是 **$0.09/批（20 词，即 $0.0045/词）**，这笔一分钱都没算进去。
+
+11-08 那天跑了约 54 批 → $4.86，实际花的被记成 $0.048。
+AISA 7 天日账能完全对上：
+`11-09 $2.304 = 主项目 daily $2.2335 + trendroot $0.048 + judge $0.024`。
+
+### 已修
+
+1. cost 改成 `vol_cost` 并累加进总花费
+2. **搜索量默认关闭**，要查加 `--volume`，且只查前 40 个词（`--volume-top N` 可放宽）
+3. 输出分两笔：`花费 $X（Trends $A + 搜索量 $B）`
+4. 跑完提示默认不查搜索量
+
+### 教训（写进规则）
+
+**任何付费调用，cost 必须累计并打印。** 不要用 `_c` / `_` 接收返回值——
+丢掉的不是变量，是账。脚本自报的成本如果不含全部付费调用，比不报更危险。
+
+### 真实的日成本
+
+| 项 | 金额 |
+|---|---|
+| Trends（8 个词根） | $0.048 |
+| 搜索量（默认关，40 词） | $0.18 |
+| judge 单点判词 | $0.006–0.012/词 |
+| **找词线日常** | **$0.05/天** |
+| **主项目 daily（对照）** | **$2.23/次** |
+
+### 同日再改：搜索量查询整个删掉
+
+先只是默认关闭，留了 `--volume` 开关。这是错的——留着开关等于留着下次再烧。
+
+**直接删掉了整段。理由：**
+
+1. 它要解决的问题（`mla citation generator` 这种老词）**看词形就能解决**，不值 $0.0045/词
+2. 真正的老词信号是免费的：补全里排得靠前、带 citation/converter/downloader/template/calculator 这类词尾
+3. 留着开关，下一次调试还是会顺手打开
+
+改成免费的启发式：打「⚠」标记疑似老词，**但不砍**——砍不砍由人看。
+
+现在 `trendroot.py` 每天只有一笔付费调用：8 个词根的 Trends，$0.048，全部。
+
+**规则（加一条）：能靠词形/规则判断的，不要花钱查。**
+
+## 2026-11-09 假阳性：wishlist maker
+
+`judge.py` 报「首页 0 个 AI 工具站 → 值得做」。打开一看，**首页 9 条里 8 条是同一件事**：
+
+```
+giftlist.com      Wish List Maker & Gift Registry
+wishdeck.com      AI-Powered Wishlist & Gift Ideas
+wishes.app        Let your AI fill your wishlist
+listful.com       Wishlist for Christmas / Birthday
+moonsift.com      Wishlist Maker
+gleeday.com       AI Gift Registry
+thingstogetme.com Free Online Wishlist
+```
+
+**为什么漏掉**：计数写的是
+
+```python
+looks_tool = 域名是 .ai/.io/.app  or  (标题有 AI 且标题有 MEDIA2)
+MEDIA2 = dance|video|photo|image|picture|clip|avatar|headshot|portrait
+```
+
+`MEDIA2` 只认媒体类词。心愿单/礼物不是媒体，那些 `.com` 站一个都没被数进去。
+
+**已修**：不再输出「位置没满 / 值得做」这种自动结论。
+当自动计数 ≤2 时，直接打印首页 10 条原文，让人自己读。
+
+### 教训（比 wishlist 本身重要）
+
+**「品类挤不挤」不能靠正则数，得读 SERP 原文。**
+正则能回答的只有「标题里有没有某个词」，回答不了「这个站是不是在做同一件事」——
+`AI Gift Finder` 和 `AI Wishlist Maker` 是同一件事，词面完全不同。
+
+所以以后 `judge.py` 只做两件事：**数出它数得准的（.ai/.io/.app 工具站）+ 把 SERP 原文摊开**。
+判断交给人。
