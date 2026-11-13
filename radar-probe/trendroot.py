@@ -43,11 +43,19 @@ SCENE = ["online", "game", "pattern", "scheme", "viewer"]
 #   机构系统命名词（planner/uploader/notifier/monitor/tracker/simulator）永远返回
 #   「机构缩写 + 系统名」——bir uploader（菲律宾税务局）、ppsc planner（巴基斯坦公务员），
 #   按定义不可能产出面向消费者的新词。整类删掉。
-DAILY = {"ai": "today 3-m", "ai video": "today 3-m", "ai photo": "today 3-m",
-         "ai generator": "today 3-m", "ai detector": "today 3-m",
-         "remover": "today 3-m", "humanizer": "today 3-m",
-         "maker": "now 7-d"}          # 动作词根要短窗口
+# 2026-11-13：全部收到 7 天。原来 90 天窗口里混着两三个月的旧信号，
+# 天天捞出同一批词（ai detector / clever humanizer / google flow），捞空了。
+# 7 天只剩「这周刚冒出来的」，量少但更接近「刚要起来」。
+DAILY = {"ai": "now 7-d", "ai video": "now 7-d", "ai photo": "now 7-d",
+         "ai generator": "now 7-d", "ai detector": "now 7-d",
+         "remover": "now 7-d", "humanizer": "now 7-d", "maker": "now 7-d"}
 CORE = list(DAILY)
+
+# 2026-11-13：8 个老根里 ai / ai video / remover / humanizer / detector 已捞空，
+# 换几个没跑过的动作词。都是「对媒体做一件事」，不是机构系统命名
+# （planner / scheduler / tracker 那类永远返回「机构缩写+系统名」）。
+NEW_ROOTS = ["extender", "enhancer", "upscaler", "swapper",
+             "transcriber", "dubber", "subtitler"]
 
 # ---- 8 条噪声规则，命中一条就丢 ----
 NONLATIN = re.compile(r"[^\x00-\x7f]")
@@ -144,11 +152,17 @@ NEWSY = re.compile(r"\b(criticism|controversy|scandal|lawsuit|arrested|died|deat
                    r"election|earthquake|hurricane)\b", re.I)
 MOD = re.compile(r"\b(free|without|no sign up|unlimited|no limit|no word limit|online|best|for)\b", re.I)
 ACT = re.compile(r"\b(remover|humanizer|detector|generator|maker|checker|downloader|"
-                 r"converter|editor|tracker|planner|simulator)\b", re.I)
+                 r"converter|editor|tracker|planner|simulator|"
+                 r"extender|enhancer|upscaler|swapper|transcriber|dubber|subtitler|cleaner)\b", re.I)
 # 「remover」前面有没有数字对象？没有就是实体商品（卸妆水、螺丝取出器）
 DIGITAL = re.compile(r"\b(ai|watermark|watermarks|metadata|exif|background|bg|object|logo|text|"
                      r"caption|subtitle|sub|voice|vocal|noise|blur|filter|tag|label|sticker|"
-                     r"shadow|reflection|clothes|clothing|outfit)\b", re.I)
+                     r"shadow|reflection|clothes|clothing|outfit|face|facial|portrait|headshot|"
+                     r"photo|image|picture|video|audio|song|track|music|pdf|doc|document|"
+                     r"context|prompt|resolution|pixel|transcript|recording)\b", re.I)
+# 这些动作词在实体世界里也有（wifi extender / skin enhancer / pipe cleaner），
+# 所以要求前面必须有一个数字对象，否则降级
+COLLIDE = re.compile(r"\b(remover|extender|enhancer|cleaner|swapper)\b", re.I)
 AIW = re.compile(r"\b(ai|a\.i\.)\b", re.I)
 GREYW = re.compile(r"\b(paywall|drm)\b", re.I)
 # 常见词的正确写法，用来抓拼写变体（backround / backgorund）
@@ -196,8 +210,9 @@ def classify(term, denylist):
     # 动作词成立的前提：这个动作作用在数字对象上，不是实体商品
     if re.search(r"\bmaker\b", t) and not AIW.search(t):
         return "C", "maker 无 AI 限定（多半是实体商品）"
-    if re.search(r"\bremover\b", t) and not DIGITAL.search(t):
-        return "C", "remover 无数字对象（多半是实体商品）"
+    m = COLLIDE.search(t)
+    if m and not DIGITAL.search(t):
+        return "C", f"{m.group(1)} 无数字对象（多半是实体商品）"
     if ACT.search(t):
         return ("B1", "带限制条件的需求形态" if MOD.search(t) else "动作词")
     return "B4", "纯品牌名"
@@ -210,7 +225,11 @@ def main():
     deny_path = HERE / "denylist.txt"
     denylist = {l.strip().lower() for l in deny_path.read_text().splitlines()
                 if l.strip() and not l.startswith("#")} if deny_path.exists() else set()
-    roots = CORE
+    roots = CORE + NEW_ROOTS
+    if "--old" in sys.argv:
+        roots = CORE
+    if "--new" in sys.argv:
+        roots = NEW_ROOTS
     if "--all" in sys.argv:
         roots = AI + MAKE + JUDGE + SCENE
     if "--roots" in sys.argv:

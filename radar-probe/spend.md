@@ -13,3 +13,4 @@
 | 11-10 19:41 | `judge` | $0.0040 | 判 1 个词：slides ai generator |
 | 11-12 21:38 | `trendroot` | $0.0480 | 57 条候选 |
 | 11-12 21:44 | `judge` | $0.0080 | 判 1 个词：logo remover from video |
+| 11-13 18:38 | `trendroot` | $0.0480 | 72 条候选 |

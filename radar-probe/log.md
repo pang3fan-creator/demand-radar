@@ -388,3 +388,51 @@ geminiwatermarkremover.io / picsman.ai / gostudio.ai / gstory.ai / easemate.ai�
 
 顺手补了 `ai photo detector` / `ai photo checker` 的归类——它们是灰产（AI 检测），
 原来因为正则只认 `ai detector` 而漏到 B1。
+
+## 2026-11-13 改跑法：7 天窗口 + 7 个新词根
+
+今天 59 条，B1 只剩 6 条，而且全是这三天反复出现的同一批
+（exif remover / metadata remover / watermarks remover / logo remover from video /
+photoroom bg remover / dreamina ai video generator）。**没有新的。**
+
+说明 8 个词根 × 90 天窗口已经捞空了：每天捞出来的还是那一批，只是换个顺序排。
+
+### 两处改动
+
+**1. 窗口从 90 天收到 7 天**
+
+`today 3-m` → `now 7-d`。90 天里混着两三个月的旧信号，7 天只剩这周刚冒出来的。
+
+**2. 换 7 个没跑过的动作词根**
+
+```
+extender  enhancer  upscaler  swapper  transcriber  dubber  subtitler
+```
+
+都选了「对媒体做一件事」的词，避开了 SEO Agent 说过的那类机构系统命名
+（planner / scheduler / tracker 永远返回「机构缩写+系统名」）。
+
+现在默认 15 个根 = 15 × $0.006 = **$0.09/次**。
+`--old` 只跑老 8 个，`--new` 只跑新的 7 个。
+
+### 新词根带来的实体商品污染，先堵住
+
+`extender` / `enhancer` / `cleaner` / `swapper` 在实体世界也有：
+wifi extender、range extender、skin enhancer、pipe cleaner。
+
+规则：这几个词前面必须有数字对象（ai/photo/video/face/audio/watermark…），否则降级到 C。
+
+自测：
+
+```
+wifi extender      → C（实体）
+range extender     → C（实体）
+skin enhancer      → C（实体）
+face swapper       → B1
+image upscaler     → B1
+video enhancer     → B1
+audio transcriber  → B1
+video dubber       → B1
+```
+
+前四天的数据回归，分布没被带歪（11-13 仍是 B1:6 / C:14）。
