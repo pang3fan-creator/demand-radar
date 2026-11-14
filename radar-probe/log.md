@@ -661,3 +661,58 @@ c2pa
 
 所以链条是：HN/新闻（免费，最早）→ 补全（免费，验证需求）→ judge（$0.006）。
 但 HN 给的是「技术上线了」，不是「普通人想要工具」，中间那一跳还得靠补全。
+
+## 2026-11-14 把 HN 接进 monitor.py（全免费）
+
+HN Algolia 搜索接口免费、实时。接进来以后，`monitor.py` 有了三层入口：
+
+```
+大厂 changelog    7 个源     知道「官方说了什么」
+HN                5 个词     知道「懂技术的人在吵什么、在做什么」
+Google 补全       观察名单    知道「普通人想用什么动作」
+```
+
+### 关键：查询要用引号 + 客户端再筛一遍
+
+```
+不加引号   \ "synthid" → 44 条，全是 synth / synthetic 的模糊匹配
+加引号      → 4 条，其中 3 条标题真的含 SynthID
+```
+
+`c2pa` 更夸张（91 条 vs 3 条）。所以 `hn()` 里两步都要：引用查询 + 词边界正则。
+
+### 第一次跑出来的信号
+
+```
+★ 2026-11-03  Ask HN: Any tool to remove AI Watermark from image?   (7 评)
+★ 2026-10-22  Show HN: SynthClear – Remove SynthID watermarks       (2 评)
+★ 2026-10-26  Show HN: AI Watermark Scrambler                       (0 评)
+  2026-11-11  Grok API text watermarking is now 'off' by default
+```
+
+**第一行是最早形态的需求：有人直接在 HN 上问「有没有工具」。**
+没有搜索量、没有商业站、就是一句问话。这种帖子出现的时间点，
+比 `synthidremover.com` 注册更早，比我们看到搜索信号早得多。
+
+### 收紧：三个词太泛，删掉
+
+`provenance` / `drm` / `reverse engineer` 实测噪声比信号多：
+
+```
+provenance      → Rust 指针溯源、agent 记忆溯源、代码溯源（17 条，无一相关）
+drm             → Linux DRM 内核模块、ATSC 3.0
+reverse engineer→ 「反向工程微生物」
+```
+
+现在只留：`synthid` / `c2pa` / `content credentials` / `watermark` / `watermarking`。
+
+### 成本
+
+```
+HN 搜索        $0（15 个词，约 15 次请求，无鉴权）
+changelog      $0
+补全探针        $0
+judge          $0.006
+```
+
+`monitor.py` 现在整条跑下来 **$0**。

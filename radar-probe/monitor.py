@@ -80,6 +80,15 @@ STOP = {"the", "this", "that", "with", "from", "your", "more", "read", "view", "
         "docs", "blog", "news", "model", "models", "image", "images", "video", "videos",
         "free", "paid", "beta", "preview", "update", "updates", "fixed", "fixes"}
 
+# HN：原因信号。2026-11-14 实测比域名注册早三个月，比搜索信号早六个月。
+# 只留「AI 水印/溯源」这一个语义场。
+# provenance / drm / reverse engineer 实测太泛：会捞到 Rust 指针溯源、Linux DRM 内核模块、
+# 「反向工程微生物」这类完全无关的帖子，噪声比信号多。
+HN_TERMS = ["synthid", "c2pa", "content credentials", "watermark", "watermarking"]
+# 标题带这些的，是有人在动手做东西（不是围观）
+TOOLLIKE = re.compile(r"\b(remove|remover|removal|bypass|strip|tool|how to|show hn|"
+                      r"launch|built|release|detector|checker)\b", re.I)
+
 # 补全里带这些的是「想了解」，不是「想用」，做站没意义
 INFO = re.compile(r"\b(meaning|definition|paper|arxiv|research|how to|what is|why|"
                   r"release date|price|cost|pricing|stock|wiki|explained|tutorial|"
@@ -155,6 +164,29 @@ def watchlist():
             if l.strip() and not l.startswith("#")]
 
 
+def hn(term, days=30):
+    """HN Algolia 搜索，免费。引用查询 + 客户端再按词边界筛一遍——
+    不筛的话 synthid 会匹配到 synth / synthetic，c2pa 会匹配到一堆无关新闻。"""
+    url = "https://hn.algolia.com/api/v1/search_by_date?" + urllib.parse.urlencode({
+        "query": f'"{term}"', "tags": "story", "hitsPerPage": 50,
+        "numericFilters": f"created_at_i>{int(time.time()) - days * 86400}"})
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            hits = json.loads(r.read()).get("hits") or []
+    except Exception:
+        return []
+    pat = re.compile(r"\b" + re.escape(term) + r"\b", re.I)
+    out = []
+    for h in hits:
+        title = str(h.get("title") or "")
+        if not pat.search(title):
+            continue
+        out.append({"id": str(h.get("objectID")), "date": str(h.get("created_at"))[:10],
+                    "title": title, "comments": h.get("num_comments") or 0,
+                    "points": h.get("points") or 0})
+    return out
+
+
 def probe(name):
     """一个名字撞一次补全：`<名字> ` 返回的就是人们在后面加什么。"""
     hits = suggest(name + " ")
@@ -220,7 +252,32 @@ def main():
     else:
         STATE.write_text(json.dumps(state, ensure_ascii=False))
 
-    # ---------- 三、补全探针：只打最近 21 天的新名字 ----------
+    # ---------- 三、HN：原因信号 ----------
+    # 2026-11-14 实测：synthid 在 HN 上 2026-05-19 就有 180 条评论的帖子，
+    # 而 synthidremover.com 到 08-14 才注册，我们到 11-14 才从搜索信号里看见。
+    # HN 是「水在涨」，搜索是「已经淹了」。
+    hn_terms = []
+    if not probe_only:
+        hn_terms = HN_TERMS + watchlist()
+        print(f"\n=== HN（{len(hn_terms)} 个词，免费）===")
+        seen_hn = set(state.get("_hn") or [])
+        fresh_all = []
+        for term in hn_terms:
+            items = hn(term)
+            fresh = [i for i in items if i["id"] not in seen_hn]
+            if fresh:
+                print(f"\n   \"{term}\" 新 {len(fresh)} 条")
+                for i in fresh[:6]:
+                    mark = "★" if TOOLLIKE.search(i["title"]) else " "
+                    print(f"    {mark} {i['date']}  {i['title'][:70]}  ({i['comments']}评)")
+                fresh_all += fresh
+            seen_hn |= {i["id"] for i in items}
+        state["_hn"] = sorted(seen_hn)
+        STATE.write_text(json.dumps(state, ensure_ascii=False))
+        if not fresh_all:
+            print("   没有新帖子。")
+
+    # ---------- 四、补全探针：只打最近 21 天的新名字 ----------
     watch = watchlist()
     recent = [(n, d) for n, d in seen.items() if (today - dt.date.fromisoformat(d)).days <= 21]
     recent = sorted(recent, key=lambda x: x[1], reverse=True)[:10]
@@ -248,7 +305,7 @@ def main():
             print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里没有东西")
         time.sleep(0.4)
 
-    # ---------- 四、给出该验哪些 ----------
+    # ---------- 五、给出该验哪些 ----------
     if hits_all:
         print("\n=== 补全命中的，交给 judge.py 验第一页 ===")
         for name, label, hits in hits_all:
