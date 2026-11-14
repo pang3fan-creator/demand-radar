@@ -436,3 +436,72 @@ video dubber       → B1
 ```
 
 前四天的数据回归，分布没被带歪（11-13 仍是 B1:6 / C:14）。
+
+## 2026-11-14（新配置首跑：7 天窗口 + 15 个词根）
+
+72 条，$0.09 + judge $0.006 = $0.096。
+
+### 7 天窗口砍掉了两个每天都出现的大簇
+
+| 簇 | 90 天窗口 | 7 天窗口 |
+|---|---|---|
+| B3（ai detector / humanizer / clever / turnitin） | 10–17 条/天 | **0 条** |
+| B2（Google Flow） | 5 条/天 | **0 条** |
+
+**这两个簇过去一周根本没在涨。** 之前天天出现，纯粹是 90 天窗口把两三个月的旧信号一直带着。
+教训：90 天窗口会让「老信号」冒充「每天的新发现」。7 天才是真窗口。
+
+### `synthid remover`：看着像机会，实际晚了三个月
+
+四个变体同时进 rising：
+
+```
+synthid remover  /  synth id remover  /  synthid remover free  /  synthid remover online
+```
+
+SynthID 是 Google 的 AI 水印。**这正是 SEO Agent 说的「大厂加限制 → 当天做品牌+动作」那个模式。**
+
+一查，已经有人做了：
+
+```
+synthidremover.com      注册 2026-08-14   ← 3 个月前
+synthidremover.ai       注册 2026-10-07
+synthidremover.app      注册 2026-10-07
+blog.synthidremove.com      Free vs Paid AI Watermark Removers
+learn.synthidremove.com     Can SynthID Be Removed? Methods, Ethics & Legal
+openpr.com                  SynthIDRemove Introduces an Online Tool（新闻稿）
+```
+
+### 这个案例回答了核心问题：为什么 Trends 总是慢
+
+```
+2026-08-14   有人注册域名     ← 此时 Trends 里是 0，看不见
+2026-11-14   进 7 天 rising   ← 我们才看见
+```
+
+**那个人不是靠 Trends 发现的**，是看到 Google 上线 SynthID 就当场注册了。
+
+**晚 3 个月的代价：窗口关死。** 这跟 SEO Agent 说的「晚一个月等于 0」完全对上，而且这里实测是 3 个月。
+
+**结论：Trends 只能确认「需求是真的」，永远不能用来「发现」。**
+要早，只能盯大厂的产品动作本身（`monitor.py` 那条线），或者盯新域名注册。
+
+### 其他新词根捞到的真东西
+
+```
+ai content remover          AI 内容检测去除
+video face swapper          视频换脸
+youtube dubber              YouTube 配音
+ai sheet music transcriber  AI 扒谱
+```
+
+噪声也大：`rubber dubber` / `super dubber kinderland` / `fab subtitler`（老软件）/
+`aiseesoft` `avaide`（品牌名）。新词根第一天的正常损耗。
+
+### 规则又补 5 条（免费，不花钱）
+
+1. `synthid` / `c2pa` / `provenance` 算数字对象（原来 `synthid remover` 被误降到 C）
+2. 求职/股价：`jobs` / `share price` / `stock` / `nasdaq` / `earnings` → A
+3. 马来/印尼/葡语虚词：`adalah` / `atau` / `prazo` / `estender` → A
+4. 游戏/显卡物品：`elytra` / `dlss` / `fortnite` / `faceit` → A
+5. 修完之后 B1 里剩下 17 条，其中 4 条是 synthid 簇

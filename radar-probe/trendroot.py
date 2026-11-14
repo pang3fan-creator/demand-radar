@@ -143,11 +143,16 @@ BIGTECH = re.compile(r"\b(google|microsoft|openai|meta|apple|amazon|anthropic|xa
 GREY = re.compile(r"\b(humanizer|humaniser|ai detector|ai checker|bypass|undetectable|"
                   r"anti ai|ai content detector|"
                   r"ai (photo|image|content|text) (detector|checker))\b", re.I)
-COMMODITY = re.compile(r"\b(coffee|stain|blackhead|skin tag|hair|paint|rust|grease|lint|nail|"
+COMMODITY = re.compile(r"\b(elytra|dlss|fortnite|minecraft|roblox|faceit|loadout|"
+                       r"coffee|stain|blackhead|skin tag|hair|paint|rust|grease|lint|nail|"
                        r"spot|odor|mold|mildew|tartar|plaque)\b", re.I)
 DEV = re.compile(r"\b(github|gitlab|stackoverflow|sdk|npm|docker|python|javascript|api|cli)\b", re.I)
-NONEN = re.compile(r"\b(metadados|banane|wala|janmashtami|como|para|quien|mejor|gratis)\b", re.I)
+NONEN = re.compile(r"\b(metadados|banane|wala|janmashtami|como|para|quien|mejor|gratis|"
+                   r"adalah|atau|dengan|untuk|yang|prazo|estender|atau|atau)\b", re.I)
 LOCAL = re.compile(r"\b(near me|nearby|in my area|open now|store|shop|repair)\b", re.I)
+# 求职 / 股价 / 财报：动作词撞上公司名或招聘时全是这类
+MARKET = re.compile(r"\b(jobs|job|hiring|salary|career|share price|stock|stocks|"
+                    r"nasdaq|asx|nyse|earnings|revenue|market cap|ipo)\b", re.I)
 NEWSY = re.compile(r"\b(criticism|controversy|scandal|lawsuit|arrested|died|death|divorce|"
                    r"election|earthquake|hurricane)\b", re.I)
 MOD = re.compile(r"\b(free|without|no sign up|unlimited|no limit|no word limit|online|best|for)\b", re.I)
@@ -159,7 +164,8 @@ DIGITAL = re.compile(r"\b(ai|watermark|watermarks|metadata|exif|background|bg|ob
                      r"caption|subtitle|sub|voice|vocal|noise|blur|filter|tag|label|sticker|"
                      r"shadow|reflection|clothes|clothing|outfit|face|facial|portrait|headshot|"
                      r"photo|image|picture|video|audio|song|track|music|pdf|doc|document|"
-                     r"context|prompt|resolution|pixel|transcript|recording)\b", re.I)
+                     r"context|prompt|resolution|pixel|transcript|recording|"
+                     r"synthid|synth id|c2pa|provenance|watermarking)\b", re.I)
 # 这些动作词在实体世界里也有（wifi extender / skin enhancer / pipe cleaner），
 # 所以要求前面必须有一个数字对象，否则降级
 COLLIDE = re.compile(r"\b(remover|extender|enhancer|cleaner|swapper)\b", re.I)
@@ -192,6 +198,8 @@ def classify(term, denylist):
         return "A", "非英语"
     if DEV.search(t):
         return "A", "开发者查询"
+    if MARKET.search(t):
+        return "A", "求职/股价/财报"
     if LOCAL.search(t):
         return "A", "本地实体服务"
     if NEWSY.search(t):
