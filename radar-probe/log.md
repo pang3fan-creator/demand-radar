@@ -505,3 +505,56 @@ ai sheet music transcriber  AI 扒谱
 3. 马来/印尼/葡语虚词：`adalah` / `atau` / `prazo` / `estender` → A
 4. 游戏/显卡物品：`elytra` / `dlss` / `fortnite` / `faceit` → A
 5. 修完之后 B1 里剩下 17 条，其中 4 条是 synthid 簇
+
+## 2026-11-14 管线掉头：从「看搜索量」改成「看大厂动作」
+
+synthid 那个案例把结论定死了：**趋势只能确认需求是真的，永远不能用来发现。**
+所以把 `monitor.py` 重写成新的输入端，全免费。
+
+### 三步
+
+**1. 抓 7 个大厂的更新页，只挑三类信号**
+
+```
+限制        水印 / C2PA / SynthID / provenance / 检测
+上线/下线    released / introducing / deprecated / retired
+政策        政策 / 地区限制 / 年龄 / 许可
+```
+
+别的变化一律不看。原来整页 500–1800 行都拿来 diff，噪声太大。
+
+**2. 新名字记 first_seen 日期**
+
+从新行里抽名字（`SynthID` / `Nano Banana Pro` / `Seedance 3.0` 这类），
+只在第一次见到时记日期。这样「这个名字多新」是免费算出来的。
+
+**3. 新名字撞 Google 补全（免费）**
+
+`<名字> ` 后面的补全，**就是人们在后面加什么**。一次请求给 10 条。
+
+实测：
+
+```
+synthid  →  detector / remover / checker / watermark / watermark remover / text detector
+c2pa     →  remover / checker / metadata remover
+kling    →  ai video generator
+nano banana → image generator
+```
+
+分两类：带 `remover/generator/checker` 的是「想用」→ 做站有意义；
+带 `meaning/paper/release date/price` 的是「想了解」→ 跳过。
+
+### 加了一个常驻观察名单
+
+`watchlist.txt`：synthid / c2pa / nano banana / seedream / seedance / veo / sora / kling / flux / higgsfield。
+不受 21 天窗口限制，每次必探。窗口关死了就从名单删掉。
+
+### 成本
+
+```
+monitor.py      $0
+补全探针         $0
+judge 每个候选   $0.006
+```
+
+一天 $0.02 左右，比原来的 $0.09 还便宜。**而且比趋势早几周到几个月。**
