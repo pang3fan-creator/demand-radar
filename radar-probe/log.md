@@ -716,3 +716,32 @@ judge          $0.006
 ```
 
 `monitor.py` 现在整条跑下来 **$0**。
+
+## 2026-11-15 晚，$0
+
+### 修了一个误报：RSS 不能按文本行 diff
+
+`openai_news` 报「1038 条新行，其中三类信号 130 条」，列出来全是老文章
+（`gpt-4-api-general-availability`、`introducing-aardvark`）——
+RSS 整页重排后按行比，什么都会变。
+
+改成解析 XML、按条目的 link/title 比 id：
+
+```
+openai_news  首次抓取（新格式），基线 1387 条
+```
+
+### 今天没有新信号
+
+```
+7 个 changelog   无变化
+HN 15 个词        没有新帖子
+补全              还是 synthid / c2pa / kling / nano banana 那几条
+```
+
+补全里那 4 条都是已验过的（`synthid remover` ✗、`c2pa remover` ✗、
+`kling ai video generator` 大厂词、`nano banana image generator` 官方有入口）。
+
+**今天 0，花费 $0。**
+
+按昨天说的：这类窗口一个月可能只有 2–4 次，空跑是常态。

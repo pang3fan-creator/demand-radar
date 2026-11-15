@@ -107,6 +107,38 @@ def fetch(url):
         return f"__ERR__{type(e).__name__}: {str(e)[:60]}"
 
 
+def rss_items(body):
+    """RSS/Atom 按条目比，不能按文本行比。
+    2026-11-15 踩过：openai_news 是 RSS，整页重排后按行 diff 报了 1038 条「新行」，
+    列出来全是 gpt-4-api-general-availability 这种老文章。
+    返回 [{"id","title","date"}]；不是 feed 返回 None。"""
+    import xml.etree.ElementTree as ET
+    head = body.lstrip()[:200].lower()
+    if not (head.startswith("<?xml") or "<rss" in head or "<feed" in head):
+        return None
+    try:
+        root = ET.fromstring(body)
+    except Exception:
+        return None
+    out = []
+    for tag in (".//item", ".//{http://www.w3.org/2005/Atom}entry"):
+        for it in root.findall(tag):
+            def txt(*names):
+                for n in names:
+                    el = it.find(n)
+                    if el is not None and (el.text or "").strip():
+                        return el.text.strip()
+                return ""
+            link = txt("link", "{http://www.w3.org/2005/Atom}link")
+            if not link:
+                el = it.find("{http://www.w3.org/2005/Atom}link")
+                link = (el.get("href") if el is not None else "") or ""
+            title = txt("title", "{http://www.w3.org/2005/Atom}title")
+            date = txt("pubDate", "published", "updated", "{http://www.w3.org/2005/Atom}updated")
+            out.append({"id": link or title, "title": title, "date": date[:16]})
+    return out or None
+
+
 def lines_of(html):
     """粗提取：去标签、去脚本、留有内容的行。不追求精确，只求 diff 稳定。"""
     text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
@@ -211,6 +243,25 @@ def main():
             if body.startswith("__ERR__"):
                 print(f"  ✗ {src:16s} {body[7:]}")
                 continue
+            feed = rss_items(body)
+            if feed is not None:                    # RSS：按条目 id 比
+                ids = [i["id"] for i in feed]
+                digest = hashlib.sha256("\n".join(ids).encode()).hexdigest()
+                old = state.get(src) or {}
+                known = set(old.get("ids") or [])
+                fresh_ids = [i for i in feed if i["id"] not in known]
+                if old.get("digest") == digest:
+                    print(f"  · {src:16s} 无变化（{len(feed)} 条）")
+                elif not old:
+                    print(f"  + {src:16s} 首次抓取，基线 {len(feed)} 条")
+                else:
+                    ks = [(kind(i["title"]), i["title"], i["date"]) for i in fresh_ids]
+                    ks = [k for k in ks if k[0]]
+                    print(f"  ★ {src:16s} 新条目 {len(fresh_ids)} 条，三类信号 {len(ks)} 条")
+                    findings += [(src, k, f"{d}  {t}") for k, t, d in ks]
+                state[src] = {"digest": digest, "ids": ids[:400]}
+                continue
+
             lines = [l for l in lines_of(body)
                      if DATED.search(l) or NEEDY.search(l) or TECH.search(l)]
             digest = hashlib.sha256("\n".join(lines).encode()).hexdigest()
