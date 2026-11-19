@@ -86,7 +86,12 @@ python3 radar-probe/judge.py "某个词"
 ## 目录
 
 ```
-radar/               4 个底层模块（AISA / Trends / RDAP / SERP），项目自己的代码，可以改
+radar/               5 个底层模块，项目自己的代码，可以改
+  aisa.py              AIsa 客户端（X / Trends / whois）+ 判词用的 chat 口
+  competition.py       第一页能不能挤进去
+  goanyapi.py          第二数据源：Trends 相关查询
+  page_age.py          第一页站点的年龄
+  snap.py              每日状态快照
 radar-probe/         脚本
   monitor.py           三层输入（$0），每天跑这个
   judge.py             判一个词（$0.008）
@@ -99,18 +104,27 @@ radar-probe/         脚本
   monitor/<日期>.md    每天的候选，逐条标 Y/N
   log.md               逐日记录和踩过的坑
   spend.md             花费账本
-docs/                有价值的文档
-  模型词判断.md        模型名能不能做站
-  词根rising方法.md    词根表、噪声规则、三条线取舍
-  新词站头一周.md      上线后第 0–6 天
-  找词方法论.md        TikTok 那套，已证伪，留作教训
-  findings.md          19 条消费者查询的取样
-  模板-shrimpreel.md   上站模板
-  定价测算.md          毛利和定价
-  卡诺-上站挑战笔记.md   别人的 21 天挑战
-  关键词参考/          别人的案例复盘
 local/               本地资料，不进版本库（历史文档、已废脚本、老输出）
 ```
+
+### 文档
+
+全部在 [`docs/`](docs/)。根目录另有 [`AGENTS.md`](AGENTS.md)：给 agent 的约定（文档规则、别跑什么、记账）。
+
+| 页 | 干什么 |
+|---|---|
+| [`模型词判断.md`](docs/模型词判断.md) | 模型名能不能做站 |
+| [`词根rising方法.md`](docs/词根rising方法.md) | 词根表、噪声规则、四道过滤器 |
+| [`词根rising-运行记录.md`](docs/词根rising-运行记录.md) | 首跑结果、还没自动化的部分 |
+| [`新词站头一周.md`](docs/新词站头一周.md) | 上线后第 0–6 天 |
+| [`找词方法论.md`](docs/找词方法论.md) | TikTok 那套，已证伪，留作教训 |
+| [`findings.md`](docs/findings.md) | 19 条消费者查询的取样 |
+| [`模板-shrimpreel.md`](docs/模板-shrimpreel.md) | 上站模板 |
+| [`定价测算.md`](docs/定价测算.md) | 毛利和定价 |
+| [`卡诺-上站挑战笔记.md`](docs/卡诺-上站挑战笔记.md) | 别人的 21 天挑战 |
+| [`关键词参考/没投流…复盘`](<docs/关键词参考/没投流、没买外链，一个新词站 72 小时 $5,480：从买域名到出单的完整复盘.md>) | 72 小时 $5,480，从买域名到出单 |
+| [`关键词参考/AI 网站出海新手…`](<docs/关键词参考/AI 网站出海新手 5 天 1500 刀实战复盘，我实现了通过 AI 出海赚美金.md>) | 5 天 1500 刀 |
+| [`关键词参考/新词上站就出单…`](docs/关键词参考/新词上站就出单，这次，我把新词的“底裤”扒了！.md) | 新词站第一单 |
 
 `local/` 里留着被推翻的历史：`deprecated/` 那 15 个脚本、
 `predictions.md` 那批发假设、`radar-audit/`、旧的 `trendroot/` 每日输出。

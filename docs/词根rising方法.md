@@ -1,3 +1,5 @@
+← 回 [README](../README.md)
+
 # 词根 rising（2026-11-08 定稿）
 
 方法来源：哥飞 SEO Agent 两轮问答（共约 180 积分）。第二轮它主动纠正了第一轮的误导。
@@ -80,22 +82,9 @@ python3 local/radar-probe/trendroot.py --all      # 55 个根（噪声大，不�
 - **含动作词的** ← 可能是需求，重点看这些
 - **纯名称** ← 可能是新产品，用来观察
 
-## 2026-11-08 第一次跑的结果
+## 跑过什么 / 还差什么
 
-44 条候选，**0 个可做**：
-
-- 大部分是已有品牌在涨（`pangram ai detector`、`clever humanizer`、`higgsfield ai`）
-- 一部分是实体商品（`vanish stain remover` 去污剂、`caraway coffee maker` 咖啡机）
-- 唯一像梗的 `1980s ai photo`：**已经过了**——首页 5 个专门工具站（pixazo / media.io / imagegpt / photogptai / RetroPrompt），`1980saiphoto.com` 两个月前就被注册
-
-符合它说的「一天 0~1 个才是常态」。
-
-## 还没做的
-
-- 四道过滤器里的**第一道（12 个月曲线读出生周）没自动化**，要逐个查 Trends（$0.006/词）
-- `intitle:` 查询还没接进脚本
-- 每天的候选还没接上「输出给人标注 → 按标注调词根权重」的回路
-
+见 [`词根rising-运行记录.md`](词根rising-运行记录.md)。
 
 ---
 
