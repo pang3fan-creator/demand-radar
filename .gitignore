@@ -12,3 +12,7 @@ radar-probe/*/*.mp4
 radar-probe/snapshots/
 radar-probe/memescan/
 radar-probe/*/raw-*.json
+
+# 密钥
+.env
+.dev.vars

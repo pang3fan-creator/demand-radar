@@ -20,3 +20,7 @@
 | 11-14 17:15 | `probe-whois` | $0.0000 | whois %remover% 最近 7 天 |
 | 11-14 17:16 | `newdomains` | $0.0000 | 1 个模式，命中 0 个域名 |
 | 11-19 21:08 | `judge` | $0.0020 | 判 1 个词：elevenlabs watermark remover |
+| 11-19 21:34 | `judge` | $0.0060 | 判 1 个词：kling watermark remover |
+| 11-19 21:39 | `judge-2` | $0.0040 | seedance + higgsfield watermark remover |
+| 11-19 22:05 | `judge` | $0.0020 | 判 1 个词：kling watermark remover |
+| 11-19 22:06 | `judge` | $0.0080 | 判 1 个词：kling watermark remover |

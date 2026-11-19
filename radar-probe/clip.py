@@ -36,7 +36,7 @@ def env(key):
     value = os.environ.get(key)
     if value:
         return value
-    for line in (HERE.parents[1] / ".env").read_text().splitlines():
+    for line in (HERE.parent / ".env").read_text().splitlines():
         if line.startswith(f"{key}="):
             return line.split("=", 1)[1].strip().strip('"').strip("'")
     sys.exit(f"缺环境变量 {key}")
@@ -145,6 +145,9 @@ def vertical(src, dest, start, seconds, width=720, height=1280, crop=None):
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from env import load
+    load()
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     term = sys.argv[1]

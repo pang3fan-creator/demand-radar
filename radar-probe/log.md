@@ -854,3 +854,39 @@ seedance    watermark remover / 2.0 / 2.5 watermark
    现在空/异常都重试一次，仍失败就返回 `None`，报告里标「查不到（可能限流）」。
 2. **RSS 按行 diff**：`openai_news` 报 1038 条新行，全是 2018 年的老文章。
    改成按条目 link 比 id。另外 `ids[:400]` 截断导致后 900 条永远算新，已去掉截断。
+
+### 为什么 AI 视频生成器会有「去水印」需求
+
+**不是别人的水印，是生成器自己的。** 免费额度导出的视频右下角带厂商 logo，
+付费才去掉——这就是付费墙。
+
+所以 `kling watermark remover` 的真实含义是：
+**「我用免费额度做了个视频，想把这角标去掉」**
+
+补全印证了这一点，而且按版本分裂：
+
+```
+kling ai without watermark
+kling ai video watermark
+kling ai 3.0 watermark          ← 版本号
+seedance 2.0 watermark          ← 版本号
+seedance 2.5 watermark          ← 版本号
+```
+
+**每个新版本上线，都会重新开一次窗。** 这就是这条产线会重复出现的原因。
+
+### 但三档的处境不同
+
+| 档 | 例子 | 专门页 | 量 |
+|---|---|---|---|
+| 大模型 | sora / veo / kling | 已有 3–4 个（hitpaw / clevguard / gptcleanuptools） | 大 |
+| 中模型 | higgsfield / seedance | 0 个 | 小（几十/月） |
+| 未来新模型 | — | 0 个 | 未知 |
+
+Kling 那三个页面全是**主域名内页**（`hitpaw.com/kling-4-0-video-upscaler.html`、
+`gptcleanuptools.com/kling-watermark-remover`、`blog.clevguard.com/ai-tools/kling-ai-remove-watwemark/`），
+不是独立站。套路和万兴 media.io 一样：落地页导流回通用工具。
+
+**结论：这个品类的窗口是真的，但甜点区很窄——量大到值得做、又新到没人做页面，
+那个区间只有几天到几周。** 晚一个月就落到 Kling 那档（被大站内页占满），
+早一个月就落到 Higgsfield 那档（量还不够）。

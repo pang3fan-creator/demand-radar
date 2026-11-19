@@ -75,7 +75,7 @@ KNOWN_BRAND = {
 
 
 def rising(root, window):
-    sys.path.insert(0, str(HERE.parents[1]))
+    sys.path.insert(0, str(HERE.parent))
     from radar import goanyapi
     try:
         rq, cost = goanyapi.related_queries(root, geo="", window=window)
@@ -227,6 +227,9 @@ def classify(term, denylist):
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from env import load
+    load()
     sys.path.insert(0, str(HERE))
     from spend import meter
     m = meter("trendroot")           # 跑前读一次 AISA 账

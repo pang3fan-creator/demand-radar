@@ -53,7 +53,7 @@ def serp(query, word, times=2):
     DataForSEO 的 live 结果每次落到不同分片。判「有没有人做」必须取并集，
     否则会把「已经有人做了」误判成「空位」。
     """
-    sys.path.insert(0, str(HERE.parents[1]))
+    sys.path.insert(0, str(HERE.parent))
     from radar import competition
     same, exact, top, totals = [], 0, "", []
     cost = 0
@@ -79,7 +79,7 @@ def serp(query, word, times=2):
 
 def domain_of(word):
     """查四个后缀。这类站常用 .ai / .io，只看 .com 会漏掉下注的人。"""
-    sys.path.insert(0, str(HERE.parents[1]))
+    sys.path.insert(0, str(HERE.parent))
     from radar import page_age
     slug = re.sub(r"[^a-z0-9]", "", word.lower())
     out = []
@@ -131,7 +131,7 @@ def rivals(domains, days=90):
     只有域名注册时间接近梗出现时间的，才是真的在抢位。
     """
     import datetime as dt
-    sys.path.insert(0, str(HERE.parents[1]))
+    sys.path.insert(0, str(HERE.parent))
     from radar import page_age
     today = dt.date.today()
     fresh, old = [], 0
@@ -227,6 +227,9 @@ def judge(word):
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from env import load
+    load()
     sys.path.insert(0, str(HERE))
     from spend import meter
     m = meter("judge")

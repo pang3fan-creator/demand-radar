@@ -250,6 +250,9 @@ def probe(name):
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from env import load
+    load()
     reset = "--reset" in sys.argv
     probe_only = "--probe-only" in sys.argv
     today = dt.date.today()

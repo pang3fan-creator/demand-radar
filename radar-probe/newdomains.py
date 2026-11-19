@@ -35,6 +35,9 @@ PATTERNS = ["%remover%", "%watermark%", "%detector%", "%humanizer%",
 
 
 def main():
+    sys.path.insert(0, str(HERE))
+    from env import load
+    load()
     args = sys.argv[1:]
     days = 14
     if "--days" in args:
@@ -54,7 +57,7 @@ def main():
 
     sys.path.insert(0, str(HERE))
     from spend import meter
-    sys.path.insert(0, str(HERE.parents[1]))
+    sys.path.insert(0, str(HERE.parent))
     from radar import aisa
 
     m = meter("newdomains")
