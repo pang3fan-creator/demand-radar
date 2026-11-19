@@ -9,10 +9,10 @@
 成本：搜 2 条 $0.010 + 下载 1 条约 $0.04 ≈ **$0.05/词**。
 
 用法:
-  python3 local/radar-probe/clip.py knightcat                 # 下载并切好，落在 local/radar-probe/clips/knightcat/
-  python3 local/radar-probe/clip.py knightcat --list          # 只看候选，不下载
-  python3 local/radar-probe/clip.py knightcat --index 1       # 挑第 2 条
-  python3 local/radar-probe/clip.py knightcat --start 8       # 从第 8 秒开始截
+  python3 radar-probe/clip.py knightcat                 # 下载并切好，落在 radar-probe/clips/knightcat/
+  python3 radar-probe/clip.py knightcat --list          # 只看候选，不下载
+  python3 radar-probe/clip.py knightcat --index 1       # 挑第 2 条
+  python3 radar-probe/clip.py knightcat --start 8       # 从第 8 秒开始截
 
 注意：切出来的片段还要人看一眼——模型会拒绝没有清晰人物的视频。
 """

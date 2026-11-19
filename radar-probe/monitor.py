@@ -13,9 +13,9 @@
 价格：全免费。只是抓页面 + 打 Google 补全。
 
 用法:
-  python3 local/radar-probe/monitor.py              # 抓一轮，报三类信号 + 补全命中
-  python3 local/radar-probe/monitor.py --reset      # 清基线，下次全部当新的
-  python3 local/radar-probe/monitor.py --probe-only # 不抓页面，只拿已知新名字撞补全
+  python3 radar-probe/monitor.py              # 抓一轮，报三类信号 + 补全命中
+  python3 radar-probe/monitor.py --reset      # 清基线，下次全部当新的
+  python3 radar-probe/monitor.py --probe-only # 不抓页面，只拿已知新名字撞补全
 """
 import datetime as dt
 import hashlib
@@ -431,7 +431,7 @@ def main():
         for name, label, hits in hits_all:
             short = [h for h in hits if len(h.split()) <= 5]
             if short:
-                print(f'   python3 local/radar-probe/judge.py "{short[0]}"   # {label}')
+                print(f'   python3 radar-probe/judge.py "{short[0]}"   # {label}')
         print(f"\n   每个 $0.006。先验最新的那几个。")
 
     print("\n需要人工/浏览器看的：")

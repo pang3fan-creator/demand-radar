@@ -9,10 +9,10 @@
   claude 拼写变体、ai bubble 这类新闻词）。
 
 用法:
-  python3 local/radar-probe/trendroot.py                 # 核心 25 个词根（$0.15）
-  python3 local/radar-probe/trendroot.py --all           # 全部 55 个（$0.33）
-  python3 local/radar-probe/trendroot.py --roots generator checker tracker
-  python3 local/radar-probe/trendroot.py --window "today 3-m"
+  python3 radar-probe/trendroot.py                 # 核心 25 个词根（$0.15）
+  python3 radar-probe/trendroot.py --all           # 全部 55 个（$0.33）
+  python3 radar-probe/trendroot.py --roots generator checker tracker
+  python3 radar-probe/trendroot.py --window "today 3-m"
 """
 import collections
 import concurrent.futures as cf

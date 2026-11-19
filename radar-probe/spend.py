@@ -14,7 +14,7 @@
     m.done("36 条候选")
 
 单看当前已用:
-    python3 local/radar-probe/spend.py
+    python3 radar-probe/spend.py
 """
 from __future__ import annotations
 

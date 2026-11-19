@@ -12,10 +12,10 @@
   一次查询约 $0.12，最多返回 30 个域名。
 
 用法:
-  python3 local/radar-probe/newdomains.py                  # 默认 %remover%，最近 14 天
-  python3 local/radar-probe/newdomains.py --days 30
-  python3 local/radar-probe/newdomains.py --patterns %remover% %watermark%   # 每个都算一次钱
-  python3 local/radar-probe/newdomains.py --dry            # 只算钱，不调接口
+  python3 radar-probe/newdomains.py                  # 默认 %remover%，最近 14 天
+  python3 radar-probe/newdomains.py --days 30
+  python3 radar-probe/newdomains.py --patterns %remover% %watermark%   # 每个都算一次钱
+  python3 radar-probe/newdomains.py --dry            # 只算钱，不调接口
 """
 import datetime as dt
 import json

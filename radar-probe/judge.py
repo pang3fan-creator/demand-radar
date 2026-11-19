@@ -9,9 +9,9 @@
   4. 这东西用我们的模板做得出来吗（看词形）
 
 用法:
-  python3 local/radar-probe/judge.py "dame hombro"
-  python3 local/radar-probe/judge.py "knight cat" "ai hug video"
-  python3 local/radar-probe/judge.py --raw "kling watermark remover"   # 原词直接查，不加前后缀
+  python3 radar-probe/judge.py "dame hombro"
+  python3 radar-probe/judge.py "knight cat" "ai hug video"
+  python3 radar-probe/judge.py --raw "kling watermark remover"   # 原词直接查，不加前后缀
 """
 import json
 import re
