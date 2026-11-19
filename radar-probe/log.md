@@ -890,3 +890,67 @@ Kling 那三个页面全是**主域名内页**（`hitpaw.com/kling-4-0-video-ups
 **结论：这个品类的窗口是真的，但甜点区很窄——量大到值得做、又新到没人做页面，
 那个区间只有几天到几周。** 晚一个月就落到 Kling 那档（被大站内页占满），
 早一个月就落到 Higgsfield 那档（量还不够）。
+
+## 2026-11-19 深夜：修两个「把词搜歪」的地方
+
+### 1. judge.py 给「品牌 + 动作」词加了错的 ai 前后缀
+
+老代码只判「词里有没有 ai」，其余一律加前缀和后缀：
+
+```python
+queries = [word] if word.count(" ") >= 3 and " ai " in f" {word} " else \
+          [f"ai {word}", f"{word} ai generator"]
+```
+
+`kling watermark remover` 只有两个空格，条件不成立，于是实际查的是
+`ai kling watermark remover` 和 `kling watermark remover ai generator`。
+今晚 22:05 / 22:06 / 22:17 那三次 kling 判定，全是在这两个歪掉的 query 上做的。
+elevenlabs 那次更明显：`ai elevenlabs watermark remover` 返回 0 条。
+
+改成 `queries_for()`：三种情况都原样查——已经带 `ai` 的、以动作词结尾的、含品牌名的。
+另外留了 `--raw`，任何词都能强制原样查。
+
+### 2. monitor.py 把日期和散文词当成了新名字
+
+`_seen` 里 123 个名字**全是 11-19 这一天记的**，其中 45 个是 `nov 2026` / `dec 2015`
+这种月份，34 个是 `security` / `building` / `government` / `describe` 这种散文词。
+
+两个来源：
+
+1. **RSS 那层把「日期 + 标题」整条当 findings**，`CAP_NAME` 于是把
+   `Tue, 18 Feb 2025  Introducing XYZ` 里的 `Feb 2025` 抽成了名字。
+2. `CAP_NAME` 认任何大写开头的词，而标题里第一个词和正文里的普通名词都大写。
+
+改了两条判据：
+
+- 日期不是名字（`MONTH`）
+- 整页正文里以全小写出现过的词是散文词，不是专名
+
+第 2 条的词表**用运行时抓到的正文自己建**，不硬编码停用词。
+先试过系统字典，方向是反的：macOS 的 `/usr/share/dict/words` 收了
+`kling` / `aleph` / `lancer` / `rosalind`（会误杀真名字），却漏 `germany` / `greece`。
+
+词表还不能从标识符里取词：`` `gpt-6-astra` `` 里的小写 astra 会把真名字 Astra 误杀。
+所以带数字或斜杠的 token 整段跳过。
+
+实测（当天全部 7 个源、657 行 findings）：
+
+| | 抽出的名字 |
+|---|---|
+| 改前 | 350 |
+| 改后 | 132 |
+
+`_seen` 清了一遍：123 → 44。真名字全部保留
+（astra / mirelo / rosalind / lancer / ruby / scout / maverick / aleph 2.0 /
+kling 3.0 / seedance 2.5 / fish audio drama 3 …）。
+
+改完重跑一次，报告里的补全区从 17 个变成 16 个，`security watermark ink` 这类没了，
+`codex` / `astra` 浮出来了。
+
+### 还剩的毛病（没动）
+
+- **地名还是会漏进来**（chile / germany / dublin / europe）。要区分 `Chile` 和 `Mirelo`，
+  得有名字词典，而字典又是一条死路。留着。
+- **同一天超过 10 个名字时，只有前 10 个会被探**。`recent[:10]` 按 first_seen 排序，
+  同一天的全并列，取到的是字典序前 10 个，其余的要等 21 天窗口退掉才轮到。
+  今天 `_seen` 里 44 个全是同一天记的，所以这条现在是真的会饿死人。

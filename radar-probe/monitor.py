@@ -81,6 +81,32 @@ STOP = {"the", "this", "that", "with", "from", "your", "more", "read", "view", "
         "docs", "blog", "news", "model", "models", "image", "images", "video", "videos",
         "free", "paid", "beta", "preview", "update", "updates", "fixed", "fixes"}
 
+# ---- 什么不是名字（两条都是 2026-11-19 实测出来的）----
+# 1. 日期。RSS 那层把「Tue, 18 Feb 2025  Introducing XYZ」整条当 findings，
+#    CAP_NAME 于是把日期抽成 nov 2026 / oct 27 —— 一天记进 40 多个。
+MONTH = re.compile(r"^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,4}$", re.I)
+# 2. 散文词。整页正文里以全小写出现过的词，说明它是普通名词不是专名
+#    （security / building / government / describe）。词表用运行时抓到的正文自己建，
+#    不硬编码停用词 —— 系统字典方向是反的（macOS 的 /usr/share/dict/words 收了
+#    aleph / lancer / rosalind，反而误杀真名字）。
+LOWERED = set()
+
+
+def lower_words(text):
+    """正文里独立出现的小写词，用来判断「这是散文词还是专名」。
+
+    按 token 切，但带数字或斜杠的 token 整段跳过：那些是标识符和路径
+    （`gpt-6-astra`、`openai.com/news`），从里面取词会把真名字 Astra 算成散文词。
+    连字散文词（`australia-based`）照算，否则 Australia 这类会被漏掉。
+    """
+    out = []
+    for t in re.findall(r"[A-Za-z0-9_.\-/]+", text):
+        if re.search(r"\d|/", t):
+            continue
+        out += re.findall(r"(?<![A-Za-z])[a-z]{3,}(?![A-Za-z])", t)
+    return out
+
+
 # HN：原因信号。2026-11-14 实测比域名注册早三个月，比搜索信号早六个月。
 # 只留「AI 水印/溯源」这一个语义场。
 # provenance / drm / reverse engineer 实测太泛：会捞到 Rust 指针溯源、Linux DRM 内核模块、
@@ -164,15 +190,24 @@ def kind(line):
 
 
 def names_in(line):
-    """这一行里可能是新东西的名字。"""
+    """这一行里可能是新东西的名字。
+
+    两条过滤都是 2026-11-19 的实测：
+      1. 日期不是名字（RSS 的日期前缀被 CAP_NAME 抽成了 nov 2026 / oct 27）
+      2. 整页正文里以全小写出现过的词是散文词（security / building / government / describe）
+    带数字的名字（seedance 2.5）不受第 2 条约束 —— 版本号本身就是信号。
+    """
     out = set()
     for m in TECH.finditer(line):
         out.add(m.group(0).strip().lower())
     for m in CAP_NAME.finditer(line):
         n = m.group(1).strip()
-        if n.lower() in STOP or len(n) < 4:
+        low = n.lower()
+        if len(n) < 4 or low in STOP or MONTH.match(low):
             continue
-        out.add(n.lower())
+        if not any(c.isdigit() for c in n) and all(w in LOWERED for w in low.split()):
+            continue
+        out.add(low)
     return {n for n in out if not any(w in STOP for w in n.split())}
 
 
@@ -271,6 +306,8 @@ def main():
                 continue
             feed = rss_items(body)
             if feed is not None:                    # RSS：按条目 id 比
+                for i in feed:
+                    LOWERED.update(lower_words(i["title"]))
                 ids = [i["id"] for i in feed]
                 digest = hashlib.sha256("\n".join(ids).encode()).hexdigest()
                 old = state.get(src) or {}
@@ -288,7 +325,10 @@ def main():
                 state[src] = {"digest": digest, "ids": ids}   # 不截断：feed 有 1387 条，截到 400 会让后 900 条永远算新
                 continue
 
-            lines = [l for l in lines_of(body)
+            page = lines_of(body)
+            for l in page:
+                LOWERED.update(lower_words(l))
+            lines = [l for l in page
                      if DATED.search(l) or NEEDY.search(l) or TECH.search(l)]
             digest = hashlib.sha256("\n".join(lines).encode()).hexdigest()
             old = state.get(src) or {}

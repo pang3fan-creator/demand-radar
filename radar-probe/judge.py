@@ -11,6 +11,7 @@
 用法:
   python3 local/radar-probe/judge.py "dame hombro"
   python3 local/radar-probe/judge.py "knight cat" "ai hug video"
+  python3 local/radar-probe/judge.py --raw "kling watermark remover"   # 原词直接查，不加前后缀
 """
 import json
 import re
@@ -23,6 +24,29 @@ HERE = Path(__file__).resolve().parent
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
 SAME = re.compile(r"\b(generate|generator|make|maker|create|turn|convert|animate|ai)\b", re.I)
 MEDIA = re.compile(r"\b(video|videos|photo|photos|image|images|picture|dance|face|clip|reel|avatar)\b", re.I)
+
+# 动作词结尾 / 品牌名：这已经是一个完整的查询形，再加 ai 前后缀只会把词搜歪。
+# 2026-11-19 踩过：elevenlabs watermark remover 被查成 `ai elevenlabs watermark remover`，
+# 返回 0 条，把一个真需求读成空位。
+TAIL = re.compile(r"\b(remover|removal|detector|checker|downloader|generator|editor|extractor|"
+                  r"upscaler|enhancer|swapper|transcriber|dubber|subtitler|blocker|maker|"
+                  r"converter|cleaner)\b", re.I)
+BRAND = re.compile(r"\b(synthid|c2pa|nano banana|seedance|seedream|kling|veo|sora|grok|flux|"
+                   r"midjourney|higgsfield|runway|gemini|claude|chatgpt|gpt|llama|qwen|deepseek|"
+                   r"imagen|whisper|elevenlabs|suno|heygen|ideogram|pika|luma|hailuo|minimax|"
+                   r"vidu|krea|lovart|invideo|pictory)\b", re.I)
+
+
+def queries_for(word, raw=False):
+    """这个词该查哪几个 query。
+
+    老逻辑只判「词里有没有 ai」，其余一律加 `ai` 前缀 + `ai generator` 后缀。
+    品牌 + 动作形的词被这一条搜歪，所以现在三种情况都原样查：
+    已经带 ai 的、以动作词结尾的、含品牌名的。
+    """
+    if raw or re.search(r"\bai\b", word, re.I) or TAIL.search(word) or BRAND.search(word):
+        return [word]
+    return [f"ai {word}", f"{word} ai generator"]
 
 
 def suggest(q):
@@ -162,7 +186,7 @@ def shape(word):
     return "说不准 — 要人看一眼原视频"
 
 
-def judge(word):
+def judge(word, raw=False):
     print(f"\n{'=' * 62}\n{word}\n{'=' * 62}")
 
     d = demand(word)
@@ -173,9 +197,8 @@ def judge(word):
     else:
         print("   四个方向都没有 → 等于没人搜，不建议做")
 
-    # 我们要打的不是 <词> 本身，是它的长尾。三个都查，分清楚哪一个是红的。
-    queries = [word] if word.count(" ") >= 3 and " ai " in f" {word} " else \
-              [f"ai {word}", f"{word} ai generator"]
+    # 我们要打的不是 <词> 本身，是它的长尾。哪几个 query 见 queries_for()。
+    queries = queries_for(word, raw)
     page, cost, err, per_query = None, 0, None, {}
     for q in queries:
         pg, c, e = serp(q, word)
@@ -232,14 +255,14 @@ def main():
     load()
     sys.path.insert(0, str(HERE))
     from spend import meter
-    m = meter("judge")
+    raw = "--raw" in sys.argv
     words = [w for w in sys.argv[1:] if not w.startswith("--")]
     if not words:
         sys.exit(__doc__)
-    spent = sum(judge(w) or 0 for w in words) / 1e6
-    words = " ".join(sys.argv[1:])
+    m = meter("judge")
+    spent = sum(judge(w, raw=raw) or 0 for w in words) / 1e6
     # SERP 走的就是 AISA，所以不加 extra：AISA 前后差值已经含它了
-    m.done(f"判 {len(sys.argv) - 1} 个词：{words[:40]}")
+    m.done(f"判 {len(words)} 个词：{' '.join(words)[:40]}")
 
 
 if __name__ == "__main__":
