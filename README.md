@@ -86,13 +86,37 @@ python3 radar-probe/judge.py "某个词"
 ## 目录
 
 ```
-radar/          vendored（从 new-term-radar 复制的 5 个模块，只读不改）
-radar-probe/    脚本
-关键词参考/     别人的案例复盘
-卡诺-上站挑战笔记.md
+radar/               vendored，从 new-term-radar 复制的 5 个模块，只读不改
+radar-probe/         脚本
+  monitor.py           三层输入（$0），每天跑这个
+  judge.py             判一个词（$0.008）
+  trendroot.py         词根 rising，降级为确认工具
+  newdomains.py        whois 找新域名（已证伪，别跑）
+  clip.py              拉源视频切段
+  spend.py             记账
+  denylist.txt         验过并否掉的词
+  watchlist.txt        每次必探的名字
+  monitor/<日期>.md    每天的候选，逐条标 Y/N
+  log.md               逐日记录和踩过的坑
+  spend.md             花费账本
+docs/                有价值的文档
+  模型词判断.md        模型名能不能做站
+  词根rising方法.md    词根表、噪声规则、三条线取舍
+  新词站头一周.md      上线后第 0–6 天
+  找词方法论.md        TikTok 那套，已证伪，留作教训
+  findings.md          19 条消费者查询的取样
+  模板-shrimpreel.md   上站模板
+  定价测算.md          毛利和定价
+  卡诺-上站挑战笔记.md   别人的 21 天挑战
+  关键词参考/          别人的案例复盘
+local/               本地资料，不进版本库（历史文档、已废脚本、老输出）
 ```
 
 `radar/` 是复制进来的，不要改。要同步上游就重新复制。
+
+`local/` 里留着被推翻的历史：`deprecated/` 那 15 个脚本、
+`predictions.md` 那批发假设、`radar-audit/`、旧的 `trendroot/` 每日输出。
+**别当现行依据。**
 
 ## 密钥
 
