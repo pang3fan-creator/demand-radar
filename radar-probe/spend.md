@@ -19,3 +19,4 @@
 | 11-14 17:10 | `judge` | $0.0080 | 判 1 个词：c2pa remover |
 | 11-14 17:15 | `probe-whois` | $0.0000 | whois %remover% 最近 7 天 |
 | 11-14 17:16 | `newdomains` | $0.0000 | 1 个模式，命中 0 个域名 |
+| 11-19 21:08 | `judge` | $0.0020 | 判 1 个词：elevenlabs watermark remover |

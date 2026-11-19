@@ -29,6 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "monitor-state.json"
+OUT = HERE / "monitor"          # 每天一份可标注的 md
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0"}
 
 # 2026-11-08 实测可用性。可抓的才放这里；抓不到的记在「需要人工看」。
@@ -175,16 +176,25 @@ def names_in(line):
     return {n for n in out if not any(w in STOP for w in n.split())}
 
 
-def suggest(q):
-    """Google 补全，免费。返回建议列表。"""
+def suggest(q, retry=True):
+    """Google 补全，免费。返回建议列表；查不到返回 None（不是空列表）。
+
+    2026-11-19 踩过：suno 有一次静默返回空，下一分钟同一个查询就有 4 条。
+    静默的空跟「真的没需求」长得一模一样，是最危险的失败模式。
+    所以空结果和异常都重试一次，仍然失败就返回 None，由调用方标成「查不到」。
+    """
     url = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
         {"client": "firefox", "hl": "en", "gl": "us", "q": q})
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
             data = json.loads(r.read().decode("utf-8", "replace"))
-        return [str(s).lower() for s in (data[1] or [])][:10]
+        hits = [str(s).lower() for s in (data[1] or [])][:10]
     except Exception:
-        return []
+        hits = []
+    if not hits and retry:
+        time.sleep(1.2)
+        return suggest(q, retry=False)
+    return hits or None
 
 
 def watchlist():
@@ -220,11 +230,23 @@ def hn(term, days=30):
 
 
 def probe(name):
-    """一个名字撞一次补全：`<名字> ` 返回的就是人们在后面加什么。"""
-    hits = suggest(name + " ")
-    if not hits:
-        return []
-    return [h for h in hits if h != name]
+    """撞两次补全：`<名字> ` 和 `<名字> watermark`。
+
+    只查第一次会漏。2026-11-19 的 elevenlabs：`elevenlabs ` 前十条是语音/价格，
+    水印那簇在 `elevenlabs watermark` 下面（remover / detector / dubbing without watermark）。
+    第二条查询免费，专门为「厂商加水印」这个主题留着。
+    """
+    out, failed = [], 0
+    for q in (name + " ", name + " watermark"):
+        hits = suggest(q)
+        if hits is None:
+            failed += 1
+            continue
+        for h in hits:
+            if h != name and h not in out:
+                out.append(h)
+        time.sleep(0.3)
+    return (out, failed)
 
 
 def main():
@@ -236,6 +258,7 @@ def main():
 
     # ---------- 一、抓页面，挑三类信号 ----------
     findings = []                            # (source, kind, line)
+    fresh_all = []                           # HN 新帖
     if not probe_only:
         print(f"抓 {len(FEEDS)} 个源\n")
         for src, url in FEEDS.items():
@@ -259,7 +282,7 @@ def main():
                     ks = [k for k in ks if k[0]]
                     print(f"  ★ {src:16s} 新条目 {len(fresh_ids)} 条，三类信号 {len(ks)} 条")
                     findings += [(src, k, f"{d}  {t}") for k, t, d in ks]
-                state[src] = {"digest": digest, "ids": ids[:400]}
+                state[src] = {"digest": digest, "ids": ids}   # 不截断：feed 有 1387 条，截到 400 会让后 900 条永远算新
                 continue
 
             lines = [l for l in lines_of(body)
@@ -312,7 +335,6 @@ def main():
         hn_terms = HN_TERMS + watchlist()
         print(f"\n=== HN（{len(hn_terms)} 个词，免费）===")
         seen_hn = set(state.get("_hn") or [])
-        fresh_all = []
         for term in hn_terms:
             items = hn(term)
             fresh = [i for i in items if i["id"] not in seen_hn]
@@ -342,9 +364,13 @@ def main():
     hits_all = []
     for name, first in recent:
         label = "观察名单" if first == "watch" else f"{(today - dt.date.fromisoformat(first)).days} 天前首次见到"
-        hits = probe(name)
+        hits, failed = probe(name)
         use = [h for h in hits if USE.search(h) and not INFO.search(h)]
         info = [h for h in hits if INFO.search(h)]
+        if failed and not hits:
+            print(f"\n  {name}  （{label}）**查不到（补全两次都失败，可能限流）**")
+            time.sleep(0.5)
+            continue
         if use:
             print(f"\n  {name}  （{label}）")
             for h in use[:8]:
@@ -353,7 +379,7 @@ def main():
                 print(f"     （另有 {len(info)} 条想了解的，跳过）")
             hits_all.append((name, label, use))
         else:
-            print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里没有东西")
+            print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里确实没有动作词")
         time.sleep(0.4)
 
     # ---------- 五、给出该验哪些 ----------
@@ -368,6 +394,49 @@ def main():
     print("\n需要人工/浏览器看的：")
     for url, label, why in MANUAL:
         print(f"   {label:28s} {url}  （{why}）")
+
+    # ---------- 六、落成文件，供人逐条标注 ----------
+    OUT.mkdir(exist_ok=True)
+    md = [f"# {today} monitor", "",
+          "三层输入：大厂 changelog（源 1）· HN（源 2）· Google 补全（源 3）。**全部免费。**", "",
+          "在最后一列写 **Y**（值得做）/ **N**（不行）。", ""]
+    md += ["## 一、大厂 changelog 的三类信号", ""]
+    if findings:
+        for label in ("限制", "上线/下线", "政策"):
+            rows = [(s_, l) for s_, k, l in findings if k == label]
+            if not rows:
+                continue
+            md += [f"### {label}　{len(rows)} 条", "", "| 来源 | 内容 | 你的标注 |", "|---|---|---|"]
+            for s_, l in rows[:20]:
+                md.append(f"| {s_} | {l[:100]} |  |")
+            md.append("")
+    else:
+        md += ["今天没有新的三类信号。", ""]
+
+    md += ["## 二、HN 新帖", "",
+           "标题前面带 ★ 的，是有人在动手做东西（Show HN / 求工具 / 动手改）", ""]
+    if fresh_all:
+        md += ["| | 日期 | 标题 | 评论 | 你的标注 |", "|---|---|---|---|---|"]
+        for i in fresh_all[:20]:
+            mark = "★" if TOOLLIKE.search(i["title"]) else ""
+            md.append(f"| {mark} | {i['date']} | {i['title'][:80]} | {i['comments']} |  |")
+    else:
+        md.append("今天没有新帖。")
+    md.append("")
+
+    md += ["## 三、Google 补全命中", "",
+           "`<名字> ` 后面的补全，就是人们在后面加什么。带 remover/generator/checker 的是「想用」。", ""]
+    if hits_all:
+        for name, label, hits in hits_all:
+            md += [f"### {name}（{label}）", ""]
+            for h in hits[:10]:
+                md.append(f"- `{h}`")
+            md.append("")
+    else:
+        md += ["没有命中。", ""]
+
+    (OUT / f"{today}.md").write_text("\n".join(md) + "\n")
+    print(f"\n报告：{OUT / f'{today}.md'}")
 
 
 if __name__ == "__main__":

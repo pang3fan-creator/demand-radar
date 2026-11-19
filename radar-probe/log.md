@@ -745,3 +745,112 @@ HN 15 个词        没有新帖子
 **今天 0，花费 $0。**
 
 按昨天说的：这类窗口一个月可能只有 2–4 次，空跑是常态。
+
+## 2026-11-19 晚，$0.002
+
+### 第一个真信号：ElevenLabs 上线内容溯源 API
+
+`monitor.py` 抓到 elevenlabs changelog 的 diff：
+
+```
+### Content Provenance API
+### Content provenance
+- [Check watermark](/docs/api-reference/content-provenance/watermark) - POST /v1/content-provenance/watermark
+```
+
+**厂商刚加了「加水印」的接口。** 这正是那条触发链的第一环。
+
+补全里立刻就有东西（免费查的）：
+
+```
+elevenlabs watermark
+elevenlabs watermark remover
+elevenlabs audio watermark remover
+elevenlabs watermark detector
+elevenlabs dubbing watermark
+elevenlabs dubbing without watermark
+elevenlabs voice watermark
+```
+
+旁边还有一整簇：`audio watermark remover` / `ai audio watermark remover` / `suno ai audio watermark`。
+
+### 第一页：8 条，全是通用去水印工具，没有一个做音频
+
+```
+avclabs.com         Free Remove Watermark from Photo
+pixelbin.io         How to remove watermark from video (8 AI tools)
+basedlabs.ai        AI Watermark Remover
+gstory.ai           Remove Watermark from Video, Sora
+filmora.wondershare ElevenLabs AI Review
+youtube.com         How to Use ElevenLabs for Free
+tiktok.com          Elevenlabs Mark
+```
+
+`elevenlabswatermarkremover` 四个后缀**全空着**——没人下注。
+
+对照 synthid / c2pa：那两个当时域名都被注册了，这个没有。
+
+### 但技术上可能是硬伤
+
+ElevenLabs 的 watermark 是**感知式音频水印**，不是元数据。元数据（EXIF / C2PA manifest）删掉就行，
+感知水印是把信号藏进音频本身，删掉会伤音质。**「去水印」这件事在音频上可能根本做不出来。**
+
+图片侧能做（pixelbin / basedlabs 那些是真在做），音频侧没有专门站，可能就是因为它做不了，
+而不是因为没人看见。
+
+### 记账
+
+`judge` 自动给查询加了 `ai generator` 后缀，把词搜歪了
+（`ai elevenlabs watermark remover` 返回 0 条）。原词直接查才有意义。
+**judge 对「品牌 + 动作」这类词要能指定不加后缀。**
+
+### 补全探针改成查两次，整片需求露出来了
+
+只查 `<名字> ` 会漏。`elevenlabs ` 前十条是语音/价格，水印那簇在 `elevenlabs watermark` 下面。
+
+改成两次（`<名字> ` + `<名字> watermark`）之后，**八家 AI 媒体厂商全部命中**：
+
+```
+suno        watermark remover / checker / stems
+elevenlabs  watermark remover / detector / audio watermark remover
+higgsfield  watermark remover / remover video
+flux        watermark remover / flux klein watermark remover
+kling       watermark remover / free / video-watermark remover-enhancer
+sora        watermark remover / png / transparent / green screen
+veo         watermark remover / github / extension / chrome extension
+seedance    watermark remover / 2.0 / 2.5 watermark
+```
+
+**这不是一个词，是一个还在长的品类。** 每次有新的 AI 媒体模型上线，
+它的水印就会长出一批「X watermark remover」。
+
+### 域名：老品牌被抢，新模型空着（免费 RDAP 查的）
+
+| 域名 | 状态 |
+|---|---|
+| sorawatermarkremover.com | 2025-09-30 已注册 |
+| veowatermarkremover.com | 2025-10-15 已注册 |
+| sunowatermarkremover.com | 2026-05-20 已注册 |
+| higgsfield / seedance / flux / kling / elevenlabs / audio | **全空着** |
+
+规律很清楚：**上线早的厂商域名被抢了，新模型的还空着。**
+
+这正好说明这条产线是可持续的——它每次都会重新出现。
+
+### 但水印要分两种，只有一种能做
+
+| 类型 | 例子 | 能做吗 |
+|---|---|---|
+| 可见水印（角标 / logo） | kling、veo、sora、seedance 视频右下角 | **能**（裁切、模糊、inpaint） |
+| 感知水印（藏进波形/像素） | SynthID、ElevenLabs 音频溯源 | **基本不能**（删了伤内容） |
+
+所以之前验的 `synthid remover`、`c2pa remover`、`elevenlabs watermark remover` 全是硬伤那一边。
+**能做的是可见角标那一边。**
+
+### 顺带修的两个静默失败
+
+1. **补全静默返回空**：`suno` 有一次返回空，一分钟后再查有 4 条。
+   空结果和「真没需求」长得一样，是最危险的失败模式。
+   现在空/异常都重试一次，仍失败就返回 `None`，报告里标「查不到（可能限流）」。
+2. **RSS 按行 diff**：`openai_news` 报 1038 条新行，全是 2018 年的老文章。
+   改成按条目 link 比 id。另外 `ids[:400]` 截断导致后 900 条永远算新，已去掉截断。

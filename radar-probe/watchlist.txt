@@ -11,3 +11,5 @@ sora
 kling
 flux
 higgsfield
+elevenlabs
+suno
