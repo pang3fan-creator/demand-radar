@@ -24,3 +24,4 @@
 | 11-19 21:39 | `judge-2` | $0.0040 | seedance + higgsfield watermark remover |
 | 11-19 22:05 | `judge` | $0.0020 | 判 1 个词：kling watermark remover |
 | 11-19 22:06 | `judge` | $0.0080 | 判 1 个词：kling watermark remover |
+| 11-19 22:17 | `judge` | $0.0060 | 判 1 个词：kling watermark remover |

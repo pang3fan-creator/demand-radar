@@ -58,7 +58,7 @@ def _no_key() -> str:
 def _post(url: str, body, timeout: int) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
         "Content-Type": "application/json", "Authorization": f"Bearer {key()}",
-        "User-Agent": UA, "x-aisa-source": "new-term-radar"})
+        "User-Agent": UA, "x-aisa-source": "demand-radar"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             return json.load(res)

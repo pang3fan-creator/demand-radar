@@ -2,7 +2,7 @@
 
 挖「最早、刚要起来」的新需求词。只做英文、只做普通人用的工具，不碰开发者工具。
 
-从 `new-term-radar/local/` 独立出来（2026-11-19）。
+2026-11-19 从 `new-term-radar/local/` 独立出来，**从此和那个项目没有关系**，各走各的。
 
 ## 一句话方法
 
@@ -86,7 +86,7 @@ python3 radar-probe/judge.py "某个词"
 ## 目录
 
 ```
-radar/               vendored，从 new-term-radar 复制的 5 个模块，只读不改
+radar/               4 个底层模块（AISA / Trends / RDAP / SERP），项目自己的代码，可以改
 radar-probe/         脚本
   monitor.py           三层输入（$0），每天跑这个
   judge.py             判一个词（$0.008）
@@ -111,8 +111,6 @@ docs/                有价值的文档
   关键词参考/          别人的案例复盘
 local/               本地资料，不进版本库（历史文档、已废脚本、老输出）
 ```
-
-`radar/` 是复制进来的，不要改。要同步上游就重新复制。
 
 `local/` 里留着被推翻的历史：`deprecated/` 那 15 个脚本、
 `predictions.md` 那批发假设、`radar-audit/`、旧的 `trendroot/` 每日输出。
