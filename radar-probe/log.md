@@ -1088,3 +1088,36 @@ README 的「否掉的方向」里明明写着去水印已否，管线却每天�
   `chile phone generator`、`astra` 会撞出 `astra generator korea`（韩国发电机品牌），
   这些会占探针名额。
 - `watchlist.txt` 删掉 `synthid` / `c2pa`：纯水印名字，方向已否。
+
+### 加第四层输入端：消费者动作
+
+前三层都是从厂商那边看（新功能 → 新名字 → 补全）。今天判了四个词，全 ✗：
+
+| 词 | 首页 |
+|---|---|
+| `kling prompt generator` | 5 个工具站，含 kling.ai 官方 |
+| `nano banana prompt generator` | 5 个，含两个专门站 |
+| `ai dance generator from photo` | 11 个工具站 |
+| `ai dance video generator free` | 9 个 |
+| `ai hug video generator free` | 12 个 |
+| `ai walk generator` | 5 个（pippit.ai / a1.art / magicboat） |
+
+规律很清楚：**只要输入是厂商模型名，出来的词就被同一批大站占着**（它们扫的是
+同一份补全）。而动作类（dance / hug / walk）已经被 pippit.ai、image2video.ai、
+vidnoz、sume.com 这几个钉死 —— 那正是模板自己的品类。
+
+所以加了第四层，反过来问：`ai <动作> ` 的补全。20 个动作，$0。
+命中后自动查四个后缀（RDAP 免费），全空着的标 ★，写进报告第四节。
+
+第一批 ★：`ai hug video generator free` / `ai swim workout generator` / `ai walk generator`
+—— 域名全空，但判下去首页都满。**域名空只是必要条件，不是机会。**
+
+踩的两个坑：
+
+- 候选按种子顺序取，前 6 个名额全被第一个动作（dance）的变体占掉。
+  改成 `pick()` 每个动作轮流取一条。
+- 用 `generator` 当问法会制造回声：任何名字 + generator 都必然撞出
+  `<名字> generator`，那不是需求，是问法的影子。为此加了 `worthwhile()`。
+
+**还缺的一层：新名字从哪来。** 动作类已经满了，能空出来的只有「老动作的新叫法」
+（mogging / knight cat 那种）。这一层今晚没做。

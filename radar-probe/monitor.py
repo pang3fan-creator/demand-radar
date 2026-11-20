@@ -116,6 +116,70 @@ HN_TERMS = ["synthid", "c2pa", "content credentials", "watermark", "watermarking
 TOOLLIKE = re.compile(r"\b(remove|remover|removal|bypass|strip|tool|how to|show hn|"
                       r"launch|built|release|detector|checker)\b", re.I)
 
+# ---- 第四层：消费者动作 ----
+# 前三层都从厂商那边看：新功能 → 新名字 → 补全。2026-11-20 试下来，这条路出来的词
+# （watermark / 模型名+generator / prompt）全被同一批大站占着 —— 它们扫的是同一份补全，
+# 反应比我们快。这一层反过来问：人们想让 AI 对照片/视频做什么。
+# 这是模板（一张照片 → 一段视频）能直接接的形态，也是项目历史上唯一像空位的那些词
+# （mogging / dame hombro / knight cat）所在的形态。
+CONSUMER_SEEDS = [
+    "dance", "hug", "kiss", "sing", "boxing", "gym", "swim", "walk", "anime",
+    "cartoon", "3d", "lego", "figurine", "wedding", "baby", "old photo", "pet",
+    "dog", "cat", "yearbook",
+]
+TLDS = ("com", "ai", "io", "app")
+
+
+def consumer(deny):
+    """问 `ai <动作> `，看人们想让 AI 对照片/视频做什么。免费。返回 [(种子, 词)]。"""
+    out, seen = [], set()
+    for s in CONSUMER_SEEDS:
+        for h in suggest(f"ai {s} ") or []:
+            if len(h.split()) > 5 or h in seen:
+                continue
+            if not USE.search(h) or INFO.search(h):
+                continue
+            if DEAD & set(h.replace("-", " ").split()) or denied(h, deny):
+                continue
+            seen.add(h)
+            out.append((s, h))
+        time.sleep(0.3)
+    return out
+
+
+def pick(cands, n=8):
+    """每个动作轮流取一条。不轮的话名额全被第一个种子（dance）的变体占掉。"""
+    by = {}
+    for seed, w in cands:
+        by.setdefault(seed, []).append(w)
+    out = []
+    while len(out) < n and any(by.values()):
+        for s in list(by):
+            if len(out) < n and by[s]:
+                out.append(by[s].pop(0))
+    return out
+
+
+def unclaimed(words, limit=6):
+    """四个后缀都没人注册的词。RDAP 免费，0.5 秒一次请求，所以只查前几个。
+
+    这是判断「有没有人下注」最便宜的办法（judge 的 ④ 用的是同一件事）。
+    域名空不等于没人做 —— kling 就是域名全空、首页满的 —— 但它是一个必要条件。
+    """
+    sys.path.insert(0, str(HERE.parent))
+    from radar import page_age
+    out = []
+    for w in words[:limit]:
+        slug = re.sub(r"[^a-z0-9]", "", w.lower())
+        try:
+            got = [page_age.ask(f"{slug}.{t}")[1] for t in TLDS]
+        except Exception:
+            continue
+        if all(s == "none" for s in got):
+            out.append(w)
+    return out
+
+
 # 补全里带这些的是「想了解」，不是「想用」，做站没意义
 INFO = re.compile(r"\b(meaning|definition|paper|arxiv|research|how to|what is|why|"
                   r"release date|price|cost|pricing|stock|wiki|explained|tutorial|"
@@ -491,6 +555,19 @@ def main():
             print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里确实没有动作词")
         time.sleep(0.4)
 
+    # ---------- 四、消费者动作（新）----------
+    print("\n=== 消费者动作（问 `ai <动作> `，免费）===")
+    cands = consumer(deny)
+    free_ones = unclaimed(pick(cands)) if cands else []
+    if not cands:
+        print("   没有命中。")
+    elif free_ones:
+        print(f"   {len(cands)} 条命中。四个后缀都没人注册的：")
+        for w in free_ones:
+            print(f"     ★ {w}")
+    else:
+        print(f"   {len(cands)} 条命中，前 {min(len(cands), 6)} 个都有人注册域名。")
+
     # ---------- 五、给出该验哪些 ----------
     if hits_all:
         print("\n=== 补全命中的，交给 judge.py 验第一页 ===")
@@ -546,6 +623,19 @@ def main():
             md.append("")
     else:
         md += ["没有命中。", ""]
+
+    md += ["## 四、消费者动作", "",
+           "问 `ai <动作> `，看人们想让 AI 对照片/视频做什么。这是模板能直接接的形态。", ""]
+    if not cands:
+        md += ["没有命中。", ""]
+    else:
+        md += [f"命中 {len(cands)} 条。下面是四个后缀（.com/.ai/.io/.app）都没人注册的：", ""]
+        if free_ones:
+            for w in free_ones:
+                md.append(f"- **`{w}`**")
+        else:
+            md.append("没有——前 6 个都有人注册了域名。")
+        md += ["", "域名空不等于没人做（kling 就是域名全空、首页满的），它只是必要条件。"]
 
     (OUT / f"{today}.md").write_text("\n".join(md) + "\n")
     print(f"\n报告：{OUT / f'{today}.md'}")

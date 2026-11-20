@@ -28,3 +28,5 @@
 | 11-20 20:28 | `judge` | $0.0040 | 判 1 个词：kling watermark remover |
 | 11-20 20:33 | `judge-serp` | $0.0040 | kling 十条原文（直接调 competition.page_one 两次，judge 自报不含这笔） |
 | 11-20 20:48 | `judge` | $0.0080 | 判 2 个词：kling prompt generator nano banana promp |
+| 11-20 20:55 | `judge` | $0.0080 | 判 2 个词：ai dance generator from photo ai dance v |
+| 11-20 20:58 | `judge` | $0.0080 | 判 2 个词：ai hug video generator free ai walk gene |
