@@ -963,3 +963,50 @@ kling 3.0 / seedance 2.5 / fish audio drama 3 …）。
 
 `judge.py` 不改，仍然人叫了才跑——每词 $0.006–0.008，跑之前先确认要几个。
 定时任务只汇报三层输入的结果，不自动判词、不自动提交、不推送。
+
+## 2026-11-20
+
+### 18:05 定时首跑：0 信号，$0
+
+三层都空。changelog 只有 `openai_news` 5 条运营文（Performance Factory / Daybreak Red·Blue /
+Codex Security Plugin）和 `anthropic_news` 1 行，都不属于三类信号。
+HN 17 个词无新帖。补全命中的 16 个名字和 11-19 一字不差，只是天数从「0 天」变成「1 天」。
+
+### `kling watermark remover` 重判：✗，入 denylist
+
+11-19 那三次跑在歪掉的 query 上（`ai kling watermark remover`）。今天用修好的
+`queries_for()` 按原词重判，共 $0.008（judge $0.004 + 摊十条原文 $0.004）。
+
+第一页 12 个域名（两次查询取并集，`page_kind()` 分类）：
+
+| 域名 | 在做什么 | 注册 |
+|---|---|---|
+| klingai.com | 官方站，标题 "Use Referral Code Now" | — |
+| animateai.pro | Kling / Hailuo 去水印教程 | 2024-10-17 |
+| vidoly.ai | 专门页 Kling Watermark Remover | 2025-10-15 |
+| needaitool.com | 工具对比文 | — |
+| gptcleanuptools.com | 专门页 Kling Watermark Remover | 2025-10-16 |
+| hitpaw.com | 大站内页 | — |
+| aiwatermarkremover.online | 专门站 Free Kling Video Watermark Remover | 2025-11-23 |
+| toolify.ai | 工具目录对比页 | — |
+| blog.clevguard.com | 大站博客内页 | — |
+| x.com / facebook.com | 社交帖 | — |
+| zawa.ai | 教程文 | 2024-05-24 |
+
+三件事：
+
+1. **judge 自报「4 个 AI 工具站」，结论对、成分错。** 数进去的 4 个里，
+   `toolify.ai` 和 `needaitool.com` 是目录站；同时漏掉 `gptcleanuptools` / `hitpaw` /
+   `aiwatermarkremover.online` / `blog.clevguard` 四个真做这件事的页。
+   判据 5 那条「正则数不出是不是同一件事」的又一次实证。
+2. **`klingwatermarkremover.*` 四个后缀全空着，但有人用别的名字下注了。**
+   `aiwatermarkremover.online` 2025-11-23 注册，第 7 位，标题直接写 "Free Kling Video
+   Watermark Remover"。域名空 ≠ 没人做，第 N 次。
+3. **这些专门站都是一年前注的**（vidoly 2025-10-15、gptcleanuptools 2025-10-16、
+   zawa 2024-05-24），没一个是冲 Kling 这波注册的。和 `mogging` 同构：
+   老需求换个新名字，赢家是本来就在做这门生意的人。
+
+**结论：Kling 这一档确认关死，和 11-19 的判断一致。词入 `denylist.txt`。**
+
+注意：`denylist.txt` 现在只有 `trendroot.py` 读，`monitor.py` 不读。
+所以这个词明天还会以 `kling` 的补全形式出现在报告里，除非把 denylist 接进 monitor。
