@@ -125,15 +125,27 @@ TOOLLIKE = re.compile(r"\b(remove|remover|removal|bypass|strip|tool|how to|show 
 CONSUMER_SEEDS = [
     "dance", "hug", "kiss", "sing", "boxing", "gym", "swim", "walk", "anime",
     "cartoon", "3d", "lego", "figurine", "wedding", "baby", "old photo", "pet",
-    "dog", "cat", "yearbook",
+    "dog", "cat", "yearbook", "meme", "mugshot", "makeup", "hair", "outfit",
+    "tattoo", "muscle", "weight loss", "aging", "time travel", "twin", "family",
+    "graduation", "birthday", "halloween", "christmas", "car", "house", "food",
+    "landscape",
 ]
+# 每次只跑 20 个，按日期轮换：40 个种子天天全跑既慢又没意义
+# （同一个种子的补全是稳定的，昨天查过今天还是那些）。
+SEEDS_PER_RUN = 20
 TLDS = ("com", "ai", "io", "app")
 
 
-def consumer(deny):
-    """问 `ai <动作> `，看人们想让 AI 对照片/视频做什么。免费。返回 [(种子, 词)]。"""
+def consumer(deny, today):
+    """问 `ai <动作> `，看人们想让 AI 对照片/视频做什么。免费。返回 [(种子, 词)]。
+
+    种子按日期轮换：同一个种子的补全是稳定的，天天问同样的 20 个只会得到同样的词。
+    """
+    n = len(CONSUMER_SEEDS)
+    start = (today.toordinal() * SEEDS_PER_RUN) % n
+    seeds = [CONSUMER_SEEDS[(start + i) % n] for i in range(min(SEEDS_PER_RUN, n))]
     out, seen = [], set()
-    for s in CONSUMER_SEEDS:
+    for s in seeds:
         for h in suggest(f"ai {s} ") or []:
             if len(h.split()) > 5 or h in seen:
                 continue
@@ -557,7 +569,7 @@ def main():
 
     # ---------- 四、消费者动作（新）----------
     print("\n=== 消费者动作（问 `ai <动作> `，免费）===")
-    cands = consumer(deny)
+    cands = consumer(deny, today)
     free_ones = unclaimed(pick(cands)) if cands else []
     if not cands:
         print("   没有命中。")
@@ -566,7 +578,7 @@ def main():
         for w in free_ones:
             print(f"     ★ {w}")
     else:
-        print(f"   {len(cands)} 条命中，前 {min(len(cands), 6)} 个都有人注册域名。")
+        print(f"   {len(cands)} 条命中，查了 {len(pick(cands))} 个，都有人注册域名。")
 
     # ---------- 五、给出该验哪些 ----------
     if hits_all:
@@ -634,7 +646,7 @@ def main():
             for w in free_ones:
                 md.append(f"- **`{w}`**")
         else:
-            md.append("没有——前 6 个都有人注册了域名。")
+            md.append("没有——查过的都有注册了域名。")
         md += ["", "域名空不等于没人做（kling 就是域名全空、首页满的），它只是必要条件。"]
 
     (OUT / f"{today}.md").write_text("\n".join(md) + "\n")
