@@ -1010,3 +1010,41 @@ HN 17 个词无新帖。补全命中的 16 个名字和 11-19 一字不差，只
 
 注意：`denylist.txt` 现在只有 `trendroot.py` 读，`monitor.py` 不读。
 所以这个词明天还会以 `kling` 的补全形式出现在报告里，除非把 denylist 接进 monitor。
+
+### denylist 接进 monitor（$0）
+
+之前 `denylist.txt` 只有 `trendroot.py` 读，`monitor.py` 不读。所以 `kling watermark remover`
+判死之后，报告里照样列它、照样建议去 judge —— 否了等于没否。
+
+现在补全命中里，凡是被否掉的词直接不列，也不再进「交给 judge.py 验」那张单子。
+
+判据不是整条相等：同一个需求有很多写法，只按相等会放过一大半。
+
+```
+kling watermark remover free
+kling ai watermark remover
+kling video watermark remover
+kling-video-watermark remover-enhancer
+```
+
+规则：两边都去掉 `ai`、把连字符当空格，然后看 deny 词的每个词是否**按顺序出现**在补全里。
+
+重跑一次（$0）的效果：
+
+| 名字 | 少了 |
+|---|---|
+| kling | 6 条（remover 的全部写法） |
+| sora | 5 条（`sora watermark remover` 11-08 就否过） |
+| higgsfield | 1 条（`higgsfield sora watermark remover`） |
+| c2pa | 1 条（`c2pa metadata remover`） |
+
+**留着的**：`kling ai video generator`、`kling 3.0 watermark`、`kling without watermark`、
+`sora watermark png` 这些不是被否的那个需求，照列。
+
+### 这条规则的两个副作用，得知道
+
+1. **按顺序匹配会跨过中间词。** `ai metadata remover` 11-09 被否，
+   于是 `c2pa metadata remover` 也被挡掉了 —— 字面不同，但是同一个动作（剥元数据），
+   按「已验过就不再验」的口径是对的。想看到它的话，deny 那条要写得更死。
+2. **补全本身每次返回不完全一样。** 对照两次重跑，`astra` 那节一次 6 条、一次 3 条，
+   差的不是过滤造成的，是接口抖动。报告里的条数不能当趋势读。

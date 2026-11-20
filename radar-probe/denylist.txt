@@ -1,4 +1,6 @@
 # 已验过并否掉的词。加在这里，下次不再出现在候选里。
+# trendroot.py 拿它筛词根候选；monitor.py 拿它筛补全命中
+# （整条相等，或只多一个词尾 —— free / online / github 这类）。
 # 2026-11-08
 1980s ai photo prompt
 1980s ai photo prompt chatgpt

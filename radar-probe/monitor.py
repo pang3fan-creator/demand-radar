@@ -241,6 +241,40 @@ def watchlist():
             if l.strip() and not l.startswith("#")]
 
 
+def denylist():
+    """denylist.txt：验过并否掉的词。
+
+    2026-11-20 之前只有 trendroot.py 读它，所以 monitor 每晚还在往报告里
+    列 `kling watermark remover`、还建议去 judge —— 一个已经判死的词。
+    """
+    f = HERE / "denylist.txt"
+    if not f.exists():
+        return set()
+    return {l.strip().lower() for l in f.read_text().splitlines()
+            if l.strip() and not l.startswith("#")}
+
+
+def denied(word, deny):
+    """这条补全是不是已经被否掉的那个词。
+
+    同一个需求有很多写法：`kling watermark remover free`、`kling ai watermark remover`、
+    `kling-video-watermark remover-enhancer`。只按整条相等会把它们全放过去。
+    所以两边都去掉 ai、把连字符当空格，再看 deny 词的每个词是否按顺序出现。
+    """
+    tokens = [t for t in word.replace("-", " ").split() if t != "ai"]
+    for d in deny:
+        needles = [t for t in d.replace("-", " ").split() if t != "ai"]
+        if not needles:
+            continue
+        i = 0
+        for t in tokens:
+            if i < len(needles) and t == needles[i]:
+                i += 1
+        if i == len(needles):
+            return True
+    return False
+
+
 def hn(term, days=30):
     """HN Algolia 搜索，免费。引用查询 + 客户端再按词边界筛一遍——
     不筛的话 synthid 会匹配到 synth / synthetic，c2pa 会匹配到一堆无关新闻。"""
@@ -404,11 +438,12 @@ def main():
         return
 
     print(f"\n=== 补全探针（{len(recent)} 个新名字，免费）===")
+    deny = denylist()
     hits_all = []
     for name, first in recent:
         label = "观察名单" if first == "watch" else f"{(today - dt.date.fromisoformat(first)).days} 天前首次见到"
         hits, failed = probe(name)
-        use = [h for h in hits if USE.search(h) and not INFO.search(h)]
+        use = [h for h in hits if USE.search(h) and not INFO.search(h) and not denied(h, deny)]
         info = [h for h in hits if INFO.search(h)]
         if failed and not hits:
             print(f"\n  {name}  （{label}）**查不到（补全两次都失败，可能限流）**")
