@@ -1048,3 +1048,43 @@ kling-video-watermark remover-enhancer
    按「已验过就不再验」的口径是对的。想看到它的话，deny 那条要写得更死。
 2. **补全本身每次返回不完全一样。** 对照两次重跑，`astra` 那节一次 6 条、一次 3 条，
    差的不是过滤造成的，是接口抖动。报告里的条数不能当趋势读。
+
+### 换靶子（第二次）：从「去水印」换到「第三方 prompt 工具」
+
+第一遍换的是判词口径（kling 判死、denylist 接进 monitor），但**输入端还在找水印**：
+补全的第二问固定是 `<名字> watermark`，changelog 的 `RESTRICT` 也是 watermark 一族。
+README 的「否掉的方向」里明明写着去水印已否，管线却每天在找它。
+
+改了三处：
+
+1. 补全问法：`<名字> watermark` → `<名字> prompt`（`<名字> ` 保留）
+2. 带 watermark 的补全整族不再进候选（`DEAD`）
+3. 问法的回声不算候选 —— 任何名字 + generator 都会撞出 `<名字> generator`，那不是需求
+
+问法怎么定的（六个名字实测）：
+
+| 问法 | 十条里可用 | 结论 |
+|---|---|---|
+| `<名字> ` | 0–1 | 全是品牌 / 价格 / 官网 |
+| `<名字> generator` | 8–10 | 但正好撞 README 否掉的「模型名 + generator」，官方有免费入口 |
+| `<名字> free` | 0–2 | 也是厂商自己的地盘 |
+| `<名字> editor` | 8–10 | 全是厂商自有编辑器（`veo editor login` 还是监控摄像头品牌） |
+| `<名字> prompt` | 1–2 | 只有 prompt generator / enhancer —— 第三方地盘 |
+
+### 然后判了两个样本：都 ✗
+
+12 个名字口径一致地给出 `X prompt generator`。花 $0.008 判两个：
+
+- `kling prompt generator`：首页 5 个工具站，含 `kling.ai` 官方、`apob.ai`、`crepal.ai`
+- `nano banana prompt generator`：5 个，含 `nanobananaprompts.site`、`nanobananaprompt.com` 两个专门站
+
+**教训（和上一遍同一个）：换问法没用。只要输入还是「厂商模型名」，
+出来的词就被同一批大站占着——它们扫的是同一份补全。**
+要出能做的词，得换输入端，不是换问法。
+
+### 顺带
+
+- `_seen` 从 44 清到 17：地名和散文词清掉。新的问法下 `chile` 会撞出
+  `chile phone generator`、`astra` 会撞出 `astra generator korea`（韩国发电机品牌），
+  这些会占探针名额。
+- `watchlist.txt` 删掉 `synthid` / `c2pa`：纯水印名字，方向已否。

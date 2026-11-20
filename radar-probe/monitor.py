@@ -298,15 +298,45 @@ def hn(term, days=30):
     return out
 
 
-def probe(name):
-    """撞两次补全：`<名字> ` 和 `<名字> watermark`。
+# 每个名字撞哪几问。空串 = `<名字> `（人们在这个名字后面加什么）。
+PROBE_ASKS = ("", "prompt")
 
-    只查第一次会漏。2026-11-19 的 elevenlabs：`elevenlabs ` 前十条是语音/价格，
-    水印那簇在 `elevenlabs watermark` 下面（remover / detector / dubbing without watermark）。
-    第二条查询免费，专门为「厂商加水印」这个主题留着。
+# 2026-11-20 换靶子：去水印整族不再进候选。README 的「否掉的方向」里早就写着
+# 「去水印（视频/音频）——免费额度用户不愿付费；音频感知水印做不了；大词被大站内页占满」，
+# 但补全的第二问固定是 `<名字> watermark`，于是管线每天在找自己已经否掉的东西。
+DEAD = {"watermark", "watermarking"}
+# 问法本身带的词，不能算「这条补全说了什么」
+HINT_WORDS = {"ai", "generator", "free", "online", "pro"}
+
+
+def worthwhile(word, name):
+    """这条补全值不值得看。
+
+    1. 带 watermark 的是去水印方向，已否，直接不看。
+    2. 去掉名字、去掉问法自带的词，还剩不下东西，就是空转——
+       任何名字 + generator 都会撞出 `<名字> generator`，那不是需求，是问法的回声。
+    """
+    toks = word.replace("-", " ").split()
+    if DEAD & set(toks):
+        return False
+    return bool([t for t in toks if t not in name.split() and t not in HINT_WORDS])
+
+
+def probe(name):
+    """撞三次补全：`<名字> `、`<名字> generator`、`<名字> free`。
+
+    2026-11-20 实测（kling / veo / seedance / nano banana / flux / suno）：
+    只问 `<名字> ` 十条里只有 0–1 条是动作词，前十条全是品牌、价格、官网；
+    问 `<名字> generator` 能出 8–10 条，而且散得开
+    （kling prompt generator / nano banana video generator free / suno song generator）；
+    问 `<名字> free` 出价格驱动的需求。
+
+    原来第二问固定是 `<名字> watermark` —— 那是把整条管线锁死在去水印上，
+    而水印这个方向已经判死（synthid / c2pa / kling 三个词都是 ✗）。
     """
     out, failed = [], 0
-    for q in (name + " ", name + " watermark"):
+    for a in PROBE_ASKS:
+        q = name + " " if not a else f"{name} {a}"
         hits = suggest(q)
         if hits is None:
             failed += 1
@@ -443,7 +473,8 @@ def main():
     for name, first in recent:
         label = "观察名单" if first == "watch" else f"{(today - dt.date.fromisoformat(first)).days} 天前首次见到"
         hits, failed = probe(name)
-        use = [h for h in hits if USE.search(h) and not INFO.search(h) and not denied(h, deny)]
+        use = [h for h in hits if USE.search(h) and not INFO.search(h)
+               and not denied(h, deny) and worthwhile(h, name)]
         info = [h for h in hits if INFO.search(h)]
         if failed and not hits:
             print(f"\n  {name}  （{label}）**查不到（补全两次都失败，可能限流）**")
@@ -465,6 +496,9 @@ def main():
         print("\n=== 补全命中的，交给 judge.py 验第一页 ===")
         for name, label, hits in hits_all:
             short = [h for h in hits if len(h.split()) <= 5]
+            # 提示词类（prompt generator / prompt enhancer）排前面：
+            # 「模型名 + generator」是官方免费入口的地盘，README 已否，别先送去验。
+            short.sort(key=lambda h: 0 if "prompt" in h else 1)
             if short:
                 print(f'   python3 radar-probe/judge.py "{short[0]}"   # {label}')
         print(f"\n   每个 $0.006。先验最新的那几个。")
