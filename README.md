@@ -56,7 +56,6 @@ python3 radar-probe/judge.py "某个词"
 |---|---|---|
 | `monitor.py` | 五层输入，出候选；denylist 里已否的词不再列出 | ~$0.07/天 |
 | `judge.py` | 判一个词：补全 + 第一页 + 域名。品牌+动作形的词加 `--raw` 原样查 | ~$0.008/词 |
-| `trendroot.py` | 8+7 个动作词根的 Trends rising（**已被 monitor 第五层取代，别单独跑**） | $0.09/次 |
 | `newdomains.py` | whois 找新注册域名（**已证伪，别再跑**） | $0.12/次 |
 | `clip.py` | 拉源视频切段（上站时用） | ~$0.05 |
 | `spend.py` | 每次跑完记真实花费 | $0 |
@@ -107,7 +106,6 @@ radar/               5 个底层模块，项目自己的代码，可以改
 radar-probe/         脚本
   monitor.py           三层输入（$0），每天跑这个
   judge.py             判一个词（$0.008）
-  trendroot.py         词根 rising（已被 monitor 第五层取代）
   newdomains.py        whois 找新域名（已证伪，别跑）
   clip.py              拉源视频切段
   spend.py             记账

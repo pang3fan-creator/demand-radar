@@ -1,7 +1,7 @@
 """每次跑付费脚本，前后各读一次 AISA 已用金额，差值记进 spend.md。
 
 为什么要有这个：
-  2026-11-08 有人在 trendroot.py 里把 volumes() 的 cost 丢进 `_c`，
+  2026-11-08 有人在词根 rising 脚本里把 volumes() 的 cost 丢进 `_c`，
   脚本自报「花费 $0.048」，实际花了约 $4.9。查账时第一反应还怀疑是别人花的——
   因为脚本从没说过真话。
 
@@ -9,7 +9,7 @@
 
 用法（在脚本里）:
     from spend import meter
-    m = meter("trendroot")
+    m = meter("monitor")
     ...跑...
     m.done("36 条候选")
 
