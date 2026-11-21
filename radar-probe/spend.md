@@ -30,3 +30,4 @@
 | 11-20 20:48 | `judge` | $0.0080 | 判 2 个词：kling prompt generator nano banana promp |
 | 11-20 20:55 | `judge` | $0.0080 | 判 2 个词：ai dance generator from photo ai dance v |
 | 11-20 20:58 | `judge` | $0.0080 | 判 2 个词：ai hug video generator free ai walk gene |
+| 11-21 18:06 | `judge` | $0.0067 | 判 1 个词：ai mugshot generator |

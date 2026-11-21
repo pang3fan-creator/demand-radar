@@ -24,3 +24,5 @@ ai dance generator from photo
 ai dance video generator free
 ai hug video generator free
 ai walk generator
+# 2026-11-21
+ai mugshot generator
