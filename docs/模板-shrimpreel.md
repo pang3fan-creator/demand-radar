@@ -23,12 +23,12 @@ node scripts/deploy-new-site.mjs --keyword "<词>" --domain <域名>
 |---|---|---|
 | **shrimpreel** | 一张照片 → 模板视频 | 用这个；自带换词脚手架 `scripts/new-site.mjs` 和一条命令的 `deploy-new-site.mjs` |
 | shipany-video-agent | 聊天式 agent 选工具 | 重，要 LLM，适合聚合站 |
-| shipany-image-agent | 一句话改图 | 留给图片形的词（`remove watermark` 那类） |
+| shipany-image-agent | 一句话改图 | 留给图片形的词（一句话改图那类） |
 | tinyship-cf | 通用 SaaS，支付商最全（含 PayPal） | 工具站用它 |
 
 ## 和本项目的关系
 
-- 本项目（new-term-radar）负责**找词**：每天 8–9 点的补全快照 + delta，看「刚有人搜 + 首页没人做」
+- 本项目（demand-radar）负责**找词**：五层输入，`monitor.py` 每天跑，见 [`跑词流程.md`](跑词流程.md)
 - 模板负责**接词**：词定下来，一条命令派生一个站
 - 词、模板、模型、成本、定价这条链已经串起来了；缺的是支付商、域名、素材、文案
 
@@ -36,4 +36,4 @@ node scripts/deploy-new-site.mjs --keyword "<词>" --domain <域名>
 
 - kie `kling-2.6/motion-control` 720p：$0.055/秒，6 秒约 $0.33
 - 实测一次 8.85 秒：扣 $0.49，排队 15 分钟
-- 毛利 70–85%（详见本项目 `local/定价测算.md`）
+- 毛利 70–85%（详见 [`定价测算.md`](定价测算.md)）

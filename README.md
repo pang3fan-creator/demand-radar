@@ -56,7 +56,7 @@ python3 radar-probe/judge.py "某个词"
 |---|---|---|
 | `monitor.py` | 五层输入，出候选；denylist 里已否的词不再列出 | ~$0.07/天 |
 | `judge.py` | 判一个词：补全 + 第一页 + 域名。品牌+动作形的词加 `--raw` 原样查 | ~$0.008/词 |
-| `trendroot.py` | 8+7 个动作词根的 Trends rising（降级为确认工具） | $0.09/次 |
+| `trendroot.py` | 8+7 个动作词根的 Trends rising（**已被 monitor 第五层取代，别单独跑**） | $0.09/次 |
 | `newdomains.py` | whois 找新注册域名（**已证伪，别再跑**） | $0.12/次 |
 | `clip.py` | 拉源视频切段（上站时用） | ~$0.05 |
 | `spend.py` | 每次跑完记真实花费 | $0 |
@@ -90,8 +90,10 @@ python3 radar-probe/judge.py "某个词"
 | TikTok 搜索榜 / 曲名榜 | 舞蹈类第一页是 Spotify 和 YouTube，做不了 |
 | 补全 delta（703 前缀） | 三天 0 产出 |
 | whois 找新注册域名 | DataForSEO 库只收录已有流量的站，新注册的空站查不到 |
-| 「模型名 + generator」 | 官方有免费入口的，第三方生成器需求会死（`nano banana pro generator` 只有 70/月） |
-| 去水印（视频/音频） | 免费额度用户不愿付费；音频感知水印做不了；大词被大站内页占满 |
+| 「模型名 + generator」 | 官方有免费入口的，第三方生成器需求会死（`nano banana pro generator` 只有 70/月、−60%） |
+| 「模型名 + prompt generator」 | 2026-11-20 判了两个（kling / nano banana），首页各 5 个工具站，含官方站和两个专门站 |
+| 去水印（视频/音频） | 免费额度用户不愿付费；音频感知水印做不了；大词被大站内页占满；`kling watermark remover` 首页 12 个域名里 6 个真在做 |
+| 动作类（dance / hug / walk / mugshot） | 2026-11-20 / 21 判了四个，全满——pippit.ai / image2video.ai / vidnoz / sume.com 钉死了模板自己的品类 |
 
 ## 目录
 
@@ -105,7 +107,7 @@ radar/               5 个底层模块，项目自己的代码，可以改
 radar-probe/         脚本
   monitor.py           三层输入（$0），每天跑这个
   judge.py             判一个词（$0.008）
-  trendroot.py         词根 rising，降级为确认工具
+  trendroot.py         词根 rising（已被 monitor 第五层取代）
   newdomains.py        whois 找新域名（已证伪，别跑）
   clip.py              拉源视频切段
   spend.py             记账
@@ -123,13 +125,9 @@ local/               本地资料，不进版本库（历史文档、已废脚�
 
 | 页 | 干什么 |
 |---|---|
-| [`跑词流程.md`](docs/跑词流程.md) | **现在怎么跑**：四层输入、产出、判词、关掉的方向、旋钮 |
-| [`模型词判断.md`](docs/模型词判断.md) | 模型名能不能做站 |
-| [`词根rising方法.md`](docs/词根rising方法.md) | 词根表、噪声规则、四道过滤器 |
-| [`词根rising-运行记录.md`](docs/词根rising-运行记录.md) | 首跑结果、还没自动化的部分 |
+| [`跑词流程.md`](docs/跑词流程.md) | **现在怎么跑**：五层输入、产出、旋钮、账 |
+| [`判词判据.md`](docs/判词判据.md) | **一个词能不能做**：必要条件、量不是闸门、三种 0、盘面三个数、模型词四道否决、噪声规则 |
 | [`新词站头一周.md`](docs/新词站头一周.md) | 上线后第 0–6 天 |
-| [`找词方法论.md`](docs/找词方法论.md) | TikTok 那套，已证伪，留作教训 |
-| [`findings.md`](docs/findings.md) | 19 条消费者查询的取样 |
 | [`模板-shrimpreel.md`](docs/模板-shrimpreel.md) | 上站模板 |
 | [`定价测算.md`](docs/定价测算.md) | 毛利和定价 |
 | [`卡诺-上站挑战笔记.md`](docs/卡诺-上站挑战笔记.md) | 别人的 21 天挑战 |
