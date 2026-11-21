@@ -386,6 +386,98 @@ def hn_feed(days=7):
     return out
 
 
+# ---- 第五层：趋势相关查询（2026-11-21 加回）----
+# 哥飞 SEO Agent 指出的缺口：这是产出新词最多的一条渠道，我们之前没有它。
+# 但种子必须是「有量的大词根」，不是补全出来的长尾——2026-11-21 实测，
+# 长尾（ai mugshot generator）在趋势里相关查询返回 0 条，对照词 synthid remover 返回 27 条。
+# 上游限制：现取一次最多 8 个词根、每人每天最多 50 次。8 × $0.006 ≈ $0.05/天。
+TREND_ROOTS = [
+    "nano banana", "seedream", "seedance", "veo", "sora", "kling", "flux", "higgsfield",
+    "elevenlabs", "suno", "midjourney", "runway", "pika", "luma", "hailuo", "minimax",
+    "vidu", "wan", "imagen", "gemini", "claude", "grok", "llama", "qwen",
+    "deepseek", "ideogram", "recraft", "krea", "lovart", "heygen", "synthesia", "descript",
+    "invideo", "pictory", "photoroom", "remove bg", "canva", "figma", "perplexity", "replicate",
+    "ai upscaler", "face swap", "ai dubbing", "ai voice clone", "ai avatar", "ai headshot",
+    "ai yearbook", "ai resume", "ai website builder", "ai landing page", "ai podcast",
+    "ai music", "ai video editor", "ai photo editor", "ai image editor", "ai video generator",
+    "ai image generator", "ai song generator", "ai girl", "ai baby",
+]
+TREND_PER_DAY = 8            # 上游限 8 个词根/次，8 × $0.006 ≈ $0.05/天
+TREND_CHECK = 4              # 每天只对前 4 个新词做 12 个月确认，$0.006/词
+TREND_STATE = HERE / "trend-roots.json"
+# 补全里出现这些，说明已经形成工具需求（哥飞：组合里至少要有 1 个工具词）
+TOOLWORD = re.compile(r"\b(generator|maker|template|free|how to|editor|downloader|api)\b", re.I)
+# 上升词里的噪声，2026-11-21 首跑实测：服务状态、股价、官司、招聘、百科混进来一大半
+TREND_NOISE = re.compile(
+    r"\b(status|down|outage|not working|login|sign in|app store|stock|share price|"
+    r"earnings|ipo|valuation|market cap|lawsuit|sue|sued|settlement|copyright|"
+    r"court|trial|jobs|salary|hiring|wiki|wikipedia|meaning|definition|reddit|review)\b", re.I)
+
+
+def trend_candidates(today):
+    """今天的 8 个词根 → 趋势「相关查询 → 上升最快」。付费，$0.006/词根。
+
+    状态文件存两样：轮转游标（8 个/天，8 天转完 60 个）和已处理词（去重表——
+    不设去重表的话，同一批词天天重复走完整条链路）。
+    """
+    sys.path.insert(0, str(HERE.parent))
+    from radar import goanyapi
+    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
+    cursor = int(st.get("cursor") or 0)
+    done = set(st.get("done") or [])
+    n = len(TREND_ROOTS)
+    seeds = [TREND_ROOTS[(cursor + k) % n] for k in range(TREND_PER_DAY)]
+    out, cost, fresh_done = [], 0, list(done)
+    for root in seeds:
+        try:
+            rq, c = goanyapi.related_queries(root, geo="", window="now 7-d")
+        except Exception as e:
+            print(f"    {root}: 趋势查询失败 {str(e)[:50]}")
+            continue
+        cost += c
+        for i, w in enumerate(rq.get("rising") or []):
+            if w in done or not w.isascii():
+                continue
+            if not (2 <= len(w.split()) <= 5):
+                continue
+            if TREND_NOISE.search(w) or not re.fullmatch(r"[a-z0-9 &'.-]+", w):
+                continue
+            out.append({"root": root, "word": w, "rank": i + 1})
+            fresh_done.append(w)
+    st["cursor"] = (cursor + TREND_PER_DAY) % n
+    st["done"] = fresh_done[-3000:]
+    TREND_STATE.write_text(json.dumps(st, ensure_ascii=False))
+    return out, cost
+
+
+def trend_when(word):
+    """12 个月曲线判「新不新」：第一次有热度的日期，和之前是不是接近 0。付费，$0.006/词。"""
+    sys.path.insert(0, str(HERE.parent))
+    from radar import goanyapi
+    try:
+        series, cost = goanyapi.daily_series(word, geo="", window="today 12-m")
+    except Exception as e:
+        return None, 0, str(e)[:40]
+    pts = [(d, v) for d, v in series if v > 0]
+    if not pts:
+        return {"first": None, "peak": 0, "new": None}, cost, ""
+    first, peak = pts[0][0], max(v for _, v in pts)
+    return {"first": first.isoformat(), "peak": peak, "new": len(series) > 0 and
+            first > series[0][0]}, cost, ""
+
+
+def grade(word):
+    """补全分级（免费）：裸词进没进补全 + 有几个工具词组合。
+
+    哥飞 2026-11-21：原来那条「6 个组合里出现 ≥3 个」两个方向都错——
+    真新词凑不满，大词全中。硬判据改成裸词进补全，组合只做分级。
+    """
+    hits = suggest(word + " ") or []
+    bare = any(h == word for h in hits)
+    combos = [h for h in hits if TOOLWORD.search(h)]
+    return bare, combos
+
+
 # 每个名字撞哪几问。空串 = `<名字> `（人们在这个名字后面加什么）。
 PROBE_ASKS = ("", "prompt")
 
@@ -542,6 +634,34 @@ def main():
         state["_hn"] = sorted(seen_hn)
         STATE.write_text(json.dumps(state, ensure_ascii=False))
 
+    # ---------- 趋势相关查询（付费，8 个词根/天）----------
+    trend_rows = []
+    if not probe_only:
+        print("\n=== 趋势相关查询（8 个词根 × $0.006，7 天窗口，全球）===")
+        cands_t, c1 = trend_candidates(today)
+        print(f"   命中上升词 {len(cands_t)} 条，花费 ${c1 / 1e6:.4f}")
+        top = sorted(cands_t, key=lambda r: r["rank"])[:12]
+        for r in top:
+            bare, combos = grade(r["word"])
+            r["bare"], r["combos"], r["samples"] = bare, len(combos), combos[:2]
+        c2 = 0
+        for r in top[:TREND_CHECK]:
+            info, c, err = trend_when(r["word"])
+            r["when"] = info or {}
+            c2 += c
+        top.sort(key=lambda r: (not r.get("bare"), -r.get("combos", 0), r["rank"]))
+        for r in top:
+            w = r.get("when") or {}
+            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
+            print(f"   [{tag}] {'裸词✓' if r['bare'] else '裸词✗'} 组合{r['combos']}  "
+                  f"{r['word'][:44]:44s} ← {r['root']} # {r['rank']}")
+        print(f"   12 个月确认 {min(len(top), TREND_CHECK)} 个，花费 ${c2 / 1e6:.4f}")
+        trend_rows = top
+        if top:
+            print("   队列（人工 10 分钟看一遍）：")
+            for r in top[:5]:
+                print(f"     · {r['word']}")
+
     # ---------- 四、补全探针：只打最近 21 天的新名字 ----------
     watch = watchlist()
     recent = [(n, d) for n, d in seen.items() if (today - dt.date.fromisoformat(d)).days <= 21]
@@ -644,6 +764,19 @@ def main():
             md.append("")
     else:
         md += ["没有命中。", ""]
+
+    md += ["## 五、趋势相关查询（新词队列）", "",
+           "8 个大词根 → 谷歌趋势「相关查询 → 上升最快」→ 裸词进补全 + 工具词组合分级 → 12 个月确认出现时间。", ""]
+    if trend_rows:
+        md += ["| 判 | 裸词 | 组合 | 词 | 词根 |", "|---|---|---|---|---|"]
+        for r in trend_rows:
+            w = r.get("when") or {}
+            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
+            md.append(f"| {tag} | {'✓' if r['bare'] else '✗'} | {r['combos']} | `{r['word']}` | {r['root']} |")
+        md += ["", "**这是队列，不是结论。** 每天人看 10 分钟，挑 5 个以内的进 judge。"]
+    else:
+        md += ["今天没有上升词。"]
+    md.append("")
 
     md += ["## 四、消费者动作", "",
            "问 `ai <动作> `，看人们想让 AI 对照片/视频做什么。这是模板能直接接的形态。", ""]

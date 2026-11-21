@@ -31,3 +31,6 @@
 | 11-20 20:55 | `judge` | $0.0080 | 判 2 个词：ai dance generator from photo ai dance v |
 | 11-20 20:58 | `judge` | $0.0080 | 判 2 个词：ai hug video generator free ai walk gene |
 | 11-21 18:06 | `judge` | $0.0067 | 判 1 个词：ai mugshot generator |
+| 11-21 20:56 | `goanyapi-related` | $0.0240 | 测 Trends 相关查询是否可用：ai mugshot generator ×2、ai swim workout generator、synthid remover |
+| 11-21 21:05 | `monitor-trend` | $0.0480 | 首跑 8 个词根（崩在打印那一行，12 月确认没跑） |
+| 11-21 21:10 | `monitor-trend` | $0.0720 | 8 个词根 $0.048 + 4 个 12 月确认 $0.024 |
