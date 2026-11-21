@@ -111,7 +111,12 @@ def lower_words(text):
 # 只留「AI 水印/溯源」这一个语义场。
 # provenance / drm / reverse engineer 实测太泛：会捞到 Rust 指针溯源、Linux DRM 内核模块、
 # 「反向工程微生物」这类完全无关的帖子，噪声比信号多。
-HN_TERMS = ["synthid", "c2pa", "content credentials", "watermark", "watermarking"]
+# 只留「AI + 媒体」这两道筛，不设主题词。
+# 2026-11-21 之前是 5 个固定词（synthid / c2pa / content credentials / watermark /
+# watermarking）搜标题 —— 那五个词就是天花板，只能捞到水印那一族，而水印已经判死。
+AI = re.compile(r"\b(ai|gpt|llm|diffusion|model|agent)\b", re.I)
+MEDIA = re.compile(r"\b(image|images|video|videos|photo|photos|picture|avatar|voice|audio|"
+                   r"music|song|clip|film|render|3d|animation)\b", re.I)
 # 标题带这些的，是有人在动手做东西（不是围观）
 TOOLLIKE = re.compile(r"\b(remove|remover|removal|bypass|strip|tool|how to|show hn|"
                       r"launch|built|release|detector|checker)\b", re.I)
@@ -351,26 +356,33 @@ def denied(word, deny):
     return False
 
 
-def hn(term, days=30):
-    """HN Algolia 搜索，免费。引用查询 + 客户端再按词边界筛一遍——
-    不筛的话 synthid 会匹配到 synth / synthetic，c2pa 会匹配到一堆无关新闻。"""
-    url = "https://hn.algolia.com/api/v1/search_by_date?" + urllib.parse.urlencode({
-        "query": f'"{term}"', "tags": "story", "hitsPerPage": 50,
-        "numericFilters": f"created_at_i>{int(time.time()) - days * 86400}"})
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
-            hits = json.loads(r.read()).get("hits") or []
-    except Exception:
-        return []
-    pat = re.compile(r"\b" + re.escape(term) + r"\b", re.I)
-    out = []
-    for h in hits:
-        title = str(h.get("title") or "")
-        if not pat.search(title):
+def hn_feed(days=7):
+    """最近 N 天的 Show HN / Ask HN，筛出「AI + 媒体」的。免费。
+
+    Show HN 是「有人在做什么」，Ask HN 是「有人想要什么」——这一层要的是这两样，
+    不是某个主题词。所以不设固定词，直接看 tag 的新帖。
+    """
+    out, seen_id = [], set()
+    for tag in ("show_hn", "ask_hn"):
+        url = "https://hn.algolia.com/api/v1/search_by_date?" + urllib.parse.urlencode({
+            "tags": tag, "hitsPerPage": 1000,
+            "numericFilters": f"created_at_i>{int(time.time()) - days * 86400}"})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+                hits = json.loads(r.read()).get("hits") or []
+        except Exception:
             continue
-        out.append({"id": str(h.get("objectID")), "date": str(h.get("created_at"))[:10],
-                    "title": title, "comments": h.get("num_comments") or 0,
-                    "points": h.get("points") or 0})
+        for h in hits:
+            title = str(h.get("title") or "")
+            if not (AI.search(title) and MEDIA.search(title)):
+                continue
+            oid = str(h.get("objectID"))
+            if oid in seen_id:
+                continue
+            seen_id.add(oid)
+            out.append({"id": oid, "date": str(h.get("created_at"))[:10], "title": title,
+                        "comments": h.get("num_comments") or 0,
+                        "points": h.get("points") or 0})
     return out
 
 
@@ -513,25 +525,22 @@ def main():
     # 2026-11-14 实测：synthid 在 HN 上 2026-05-19 就有 180 条评论的帖子，
     # 而 synthidremover.com 到 08-14 才注册，我们到 11-14 才从搜索信号里看见。
     # HN 是「水在涨」，搜索是「已经淹了」。
-    hn_terms = []
     if not probe_only:
-        hn_terms = HN_TERMS + watchlist()
-        print(f"\n=== HN（{len(hn_terms)} 个词，免费）===")
+        print("\n=== HN（Show / Ask，最近 7 天，免费）===")
         seen_hn = set(state.get("_hn") or [])
-        for term in hn_terms:
-            items = hn(term)
-            fresh = [i for i in items if i["id"] not in seen_hn]
-            if fresh:
-                print(f"\n   \"{term}\" 新 {len(fresh)} 条")
-                for i in fresh[:6]:
-                    mark = "★" if TOOLLIKE.search(i["title"]) else " "
-                    print(f"    {mark} {i['date']}  {i['title'][:70]}  ({i['comments']}评)")
-                fresh_all += fresh
-            seen_hn |= {i["id"] for i in items}
+        items = hn_feed()
+        fresh = [i for i in items if i["id"] not in seen_hn]
+        if fresh:
+            print(f"   AI + 媒体，新 {len(fresh)} 条")
+            for i in fresh[:12]:
+                mark = "★" if TOOLLIKE.search(i["title"]) else " "
+                print(f"    {mark} {i['date']}  {i['title'][:72]}  ({i['comments']}评)")
+            fresh_all += fresh
+        else:
+            print("   没有新的。")
+        seen_hn |= {i["id"] for i in items}
         state["_hn"] = sorted(seen_hn)
         STATE.write_text(json.dumps(state, ensure_ascii=False))
-        if not fresh_all:
-            print("   没有新帖子。")
 
     # ---------- 四、补全探针：只打最近 21 天的新名字 ----------
     watch = watchlist()

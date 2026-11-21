@@ -1121,3 +1121,24 @@ vidnoz、sume.com 这几个钉死 —— 那正是模板自己的品类。
 
 **还缺的一层：新名字从哪来。** 动作类已经满了，能空出来的只有「老动作的新叫法」
 （mogging / knight cat 那种）。这一层今晚没做。
+
+### HN 那层换掉：5 个固定词 → Show/Ask 全周新帖
+
+五個固定词（`synthid` / `c2pa` / `content credentials` / `watermark` / `watermarking`）
+就是这层的天花板：只能捞到含这几个字符串的帖子，也就是水印那一族——而水印 11-20 判死了。
+
+改成不设主题词，直接看最近 7 天的 `Show HN` 和 `Ask HN`，标题里同时有
+「AI 词」（ai / gpt / llm / diffusion / model / agent）和「媒体词」
+（image / video / photo / avatar / voice / audio / music / clip / render / 3d…）才留。
+
+实测（2026-11-21）：
+
+| | 一周条数 |
+|---|---|
+| Show HN 全部 | 1099 |
+| 其中含 AI | ~40/200 抽样 × |
+| 含 AI + 媒体 | **16** |
+| 旧词法命中 | **0** |
+
+这一层现在的产出是「有人在做什么」，不是「某个词有人搜」。
+真要抓需求，得看 `Ask HN` 里「有没有工具做 X」那种帖子，但量很小（一周 219 条里 0 条 AI+媒体）。
