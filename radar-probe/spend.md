@@ -34,3 +34,7 @@
 | 11-21 20:56 | `goanyapi-related` | $0.0240 | 测 Trends 相关查询是否可用：ai mugshot generator ×2、ai swim workout generator、synthid remover |
 | 11-21 21:05 | `monitor-trend` | $0.0480 | 首跑 8 个词根（崩在打印那一行，12 月确认没跑） |
 | 11-21 21:10 | `monitor-trend` | $0.0720 | 8 个词根 $0.048 + 4 个 12 月确认 $0.024 |
+| 11-22 18:17 | `judge` | $0.0040 | 判 1 个词：ai swim workout generator |
+| 11-22 18:06 | `monitor-trend` | $0.0720 | 8 词根 $0.048 + 4 个 12 月确认 $0.024（全球口径，全是非英语噪声） |
+| 11-22 18:17 | `monitor-trend` | $0.0720 | 同上，改 US 口径重跑 |
+| 11-22 18:18 | `judge` | $0.0040 | 判 1 个词：ai swim workout generator |

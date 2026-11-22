@@ -411,7 +411,8 @@ TOOLWORD = re.compile(r"\b(generator|maker|template|free|how to|editor|downloade
 TREND_NOISE = re.compile(
     r"\b(status|down|outage|not working|login|sign in|app store|stock|share price|"
     r"earnings|ipo|valuation|market cap|lawsuit|sue|sued|settlement|copyright|"
-    r"court|trial|jobs|salary|hiring|wiki|wikipedia|meaning|definition|reddit|review)\b", re.I)
+    r"court|trial|jobs|salary|hiring|wiki|wikipedia|meaning|definition|reddit|review|"
+    r"xrp|bitcoin|crypto|price prediction|forecast|exchange rate|alternative|vs)\b", re.I)
 
 
 def trend_candidates(today):
@@ -430,7 +431,7 @@ def trend_candidates(today):
     out, cost, fresh_done = [], 0, list(done)
     for root in seeds:
         try:
-            rq, c = goanyapi.related_queries(root, geo="", window="now 7-d")
+            rq, c = goanyapi.related_queries(root, geo="US", window="now 7-d")
         except Exception as e:
             print(f"    {root}: 趋势查询失败 {str(e)[:50]}")
             continue
@@ -441,6 +442,8 @@ def trend_candidates(today):
             if not (2 <= len(w.split()) <= 5):
                 continue
             if TREND_NOISE.search(w) or not re.fullmatch(r"[a-z0-9 &'.-]+", w):
+                continue
+            if any(o["word"] == w for o in out):      # 同一个词从几个根里出来，只留第一条
                 continue
             out.append({"root": root, "word": w, "rank": i + 1})
             fresh_done.append(w)
@@ -455,7 +458,7 @@ def trend_when(word):
     sys.path.insert(0, str(HERE.parent))
     from radar import goanyapi
     try:
-        series, cost = goanyapi.daily_series(word, geo="", window="today 12-m")
+        series, cost = goanyapi.daily_series(word, geo="US", window="today 12-m")
     except Exception as e:
         return None, 0, str(e)[:40]
     pts = [(d, v) for d, v in series if v > 0]
@@ -649,7 +652,7 @@ def main():
             info, c, err = trend_when(r["word"])
             r["when"] = info or {}
             c2 += c
-        top.sort(key=lambda r: (not r.get("bare"), -r.get("combos", 0), r["rank"]))
+        top.sort(key=lambda r: (-r.get("combos", 0), not r.get("bare"), r["rank"]))
         for r in top:
             w = r.get("when") or {}
             tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
