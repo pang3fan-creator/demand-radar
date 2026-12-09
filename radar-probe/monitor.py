@@ -259,8 +259,15 @@ def lines_of(html):
     return out
 
 
+# API 参考行不是产品信号。2026-12-05 和 12-09 两次都是这个：
+# `PUT /v1/workspace/...`、`GET /v1/workspace/members/...` 被「政策」吃掉。
+API_REF = re.compile(r"\b(GET|PUT|POST|PATCH|DELETE)\s+/v\d/|api-reference", re.I)
+
+
 def kind(line):
     """这行属于三类里的哪一类。都不属于返回 None（直接忽略）。"""
+    if API_REF.search(line):
+        return None
     if RESTRICT.search(line):
         return "限制"
     if SHIP.search(line):
