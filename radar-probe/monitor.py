@@ -75,6 +75,10 @@ TECH = re.compile(r"\b(synthid|c2pa|watermark|provenance|nano banana|seedance|se
                   r"kling|veo|sora|grok|flux|midjourney|higgsfield|runway|gemini|claude|"
                   r"gpt-?\d[\w.]*|llama|qwen|deepseek|imagen|whisper|elevenlabs|heygen|"
                   r"ideogram|recraft|pika|luma|hailuo|minimax|vidu|wan\s?\d[\w.]*)\b", re.I)
+# 句首动词，抽名字时剥掉
+LEAD_VERB = {"get", "try", "use", "see", "meet", "learn", "discover", "explore", "build",
+             "create", "make", "start", "run", "install", "download", "watch", "read",
+             "view", "check", "find", "compare", "enable", "generate", "introducing"}
 # 这些是页面模板词，不是名字
 STOP = {"the", "this", "that", "with", "from", "your", "more", "read", "view", "learn",
         "new", "now", "available", "introducing", "release", "notes", "changelog", "api",
@@ -290,6 +294,12 @@ def names_in(line):
         out.add(m.group(0).strip().lower())
     for m in CAP_NAME.finditer(line):
         n = m.group(1).strip()
+        # 句首动词不是名字的一部分（`Get Seedance 2.5` → `Seedance 2.5`）。
+        # 2026-12-09 抽出过 `get seedance 2.5`，补全两次都查不到，白占一个探针名额。
+        while n.split() and n.split()[0].lower() in LEAD_VERB:
+            n = " ".join(n.split()[1:])
+        if len(n) < 4:
+            continue
         low = n.lower()
         if len(n) < 4 or low in STOP or MONTH.match(low):
             continue
@@ -419,7 +429,8 @@ TREND_NOISE = re.compile(
     r"\b(status|down|outage|not working|login|sign in|app store|stock|share price|"
     r"earnings|ipo|valuation|market cap|lawsuit|sue|sued|settlement|copyright|"
     r"court|trial|jobs|salary|hiring|wiki|wikipedia|meaning|definition|reddit|review|"
-    r"xrp|bitcoin|crypto|price prediction|forecast|exchange rate|alternative|vs)\b", re.I)
+    r"xrp|bitcoin|crypto|price prediction|forecast|exchange rate|alternative|vs|"
+    r"libre|como|mi |del |para |por |gratis|descargar)\b", re.I)
 
 
 def trend_candidates(today):

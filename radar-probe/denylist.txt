@@ -30,3 +30,5 @@ ai mugshot generator
 ai swim workout generator
 # 2026-12-09
 ai hair generator
+# 2026-12-10
+ai gym form checker
