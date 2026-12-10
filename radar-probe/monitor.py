@@ -424,6 +424,31 @@ TREND_CHECK = 4              # 每天只对前 4 个新词做 12 个月确认，
 TREND_STATE = HERE / "trend-roots.json"
 # 补全里出现这些，说明已经形成工具需求（哥飞：组合里至少要有 1 个工具词）
 TOOLWORD = re.compile(r"\b(generator|maker|template|free|how to|editor|downloader|api)\b", re.I)
+# 词根撞车：kling / runway / flux / sora 这些既是模型名，也是英文姓氏、综艺名、普通单词。
+# 查 `kling` 的上升词会返回 `travis kling`（人名）、查 runway 会返回 `rupaul project runway`（综艺）。
+# 判据：既没有版本号、也没有工具词、也没有别的 AI 词，就不是模型相关的查询。
+AITERM = re.compile(r"\b(ai|gpt|llm|prompt|image|video|photo|art|model)\b", re.I)
+# 已知模型/厂商名，用来判断「这条上升词是不是在说模型」
+KNOWN_MODELS = {"midjourney", "runway", "pika", "luma", "hailuo", "minimax", "vidu", "wan",
+                "imagen", "gemini", "claude", "grok", "llama", "qwen", "deepseek", "ideogram",
+                "recraft", "krea", "lovart", "heygen", "synthesia", "descript", "invideo",
+                "pictory", "photoroom", "canva", "figma", "perplexity", "replicate", "flux",
+                "sora", "veo", "kling", "seedance", "seedream", "higgsfield", "elevenlabs",
+                "suno", "nano", "banana", "happywan", "praxis"}
+
+
+def modelish(word, root=""):
+    """这条上升词像不像在说模型，而不是人名/综艺/普通词组。
+
+    词根本身不算数（`travis kling` 里的 kling 就是词根，挡掉）；
+    但出现**别的**已知模型名就算（`happywan higgsfield` 保留）。
+    """
+    if re.search(r"\d", word):
+        return True
+    if TOOLWORD.search(word) or AITERM.search(word):
+        return True
+    mine = set(root.split())
+    return any(t in KNOWN_MODELS and t not in mine for t in word.split())
 # 上升词里的噪声，2026-11-21 首跑实测：服务状态、股价、官司、招聘、百科混进来一大半
 TREND_NOISE = re.compile(
     r"\b(status|down|outage|not working|login|sign in|app store|stock|share price|"
@@ -460,6 +485,8 @@ def trend_candidates(today):
             if not (2 <= len(w.split()) <= 5):
                 continue
             if TREND_NOISE.search(w) or not re.fullmatch(r"[a-z0-9 &'.-]+", w):
+                continue
+            if not modelish(w, root):
                 continue
             if any(o["word"] == w for o in out):      # 同一个词从几个根里出来，只留第一条
                 continue
