@@ -1223,3 +1223,30 @@ pippit.ai  排名词数 57k，估算月自然流量 60k
 这一层出的是「热点 + edit」，不是完整的工具词。下一步要看第一页有没有人做过
 `avengers doomsday edit` 这种页——**如果大站反应也是小时级，这条路和之前一样堵**。
 明天先判一个看看。
+
+### 第六层的形状错了：edit → style / filter
+
+第一版用 `edit` / `capcut template` / `effect` 当形状，当天就判死了：
+
+**`avengers doomsday edit`** 第一页：TikTok、Pinterest、cinemablend（影评）、
+**`capcut.com` 官方模板页**、templatecut.pro。judge 报「0 个 AI 工具站 → 值得做」，
+因为它只认 `.ai/.io/.app` 和标题带 AI 词——CapCut 官方页它数不出来。`wishlist maker` 同款坑。
+
+两条独立死因：
+
+1. **CapCut 自己发官方模板**，和 `nano banana pro generator` 死在 Gemini 免费入口上一样
+2. **版权**——`X edit` 这个需求本身是「拿 X 的原片剪成片」，版权在片方手里
+
+而 pippit 做 `malachi barton wallpaper` 能做，是因为壁纸是**按风格生成新图**，不搬原片。
+
+所以形状换成「照着这个感觉生成我自己的」：
+
+| 形状 | 实测 | 判 |
+|---|---|---|
+| `style` | `tulsa king style` → `suit style` / `stallone style` | ✓ |
+| `filter` | `tulsa king filter` → `yellow filter` | ✓ |
+| `effect` | `avengers doomsday effect` → `visual effects`（VFX 讨论） | ✗ 污染 |
+| `edit` / `capcut` | CapCut 官方 + 版权 | ✗ |
+
+换完当天产出：`tulsa king style`、`jonas brothers style`。
+`jonas brothers style of music` 这类信息查询还是会漏，但一天 2 条，人扫一眼就行。

@@ -538,16 +538,18 @@ def grade(word):
 # 两边都免费。实测有区分度：avengers doomsday 出 capcut template，jonas brothers 不出。
 TRENDING_URL = "https://trends.google.com/trending/rss?geo=US"
 # 人们想对热点内容做什么
-# 不含裸 `template`：`dp world template`、`duke template` 这类办公模板会混进来。
-# edit / capcut / effect 几乎只出现在内容编辑语境。
-TEMPLATE_SUFFIXES = ("edit", "capcut template", "capcut", "effect")
+# 形状只留「照着这个感觉生成我自己的」，不碰「剪别人的素材」。
+# 2026-12-11 实测：`avengers doomsday edit` 第一页有 CapCut 官方模板页，
+# 而且 edit 这个需求本身要拿原片剪——版权在片方手里，我们做不了。
+# `style` / `filter` 是套风格：用户拿自己的照片做，不搬原片。
+# effect 被 `visual effects`（VFX 讨论）污染，不用。
+TEMPLATE_SUFFIXES = ("style", "filter")
 # 单个单词的热搜太歧义（duke 既是大学、也是摩托、也卖滤芯），后面的补全全是噪声。
 # 要求至少两个词：avengers doomsday / jonas brothers 这种。
 MIN_TREND_WORDS = 2
 # 补全里出现这些，说明这个热点已经长出「想做个东西」的需求
-# 不含 filter：`duke filter cigarette` / `duke air filter` 这类实体滤芯会被误判。
-TEMPLATEITCH = re.compile(r"\b(edit|editor|template|capcut|effect|meme|poster|"
-                          r"wallpaper|pfp|stitch|transition)\b", re.I)
+# 尾巴必须真的说到风格/滤镜；`harry styles` 这种靠 \b 挡掉（styles ≠ style）。
+TEMPLATEITCH = re.compile(r"\b(style|filter|look|outfit|preset|colour grade|color grade|effect)\b", re.I)
 
 
 def trending_names(geo: str = "US"):
@@ -793,7 +795,7 @@ def main():
     # ---------- 热点内容 × 编辑模板（免费）----------
     hot_rows = []
     if not probe_only:
-        print("\n=== 当日热搜 × 模板需求（免费）===")
+        print("\n=== 当日热搜 × 风格/滤镜需求（免费）===")
         names = trending_names()
         print(f"   {len(names)} 条热搜")
         for n in names:
@@ -907,13 +909,14 @@ def main():
     else:
         md += ["没有命中。", ""]
 
-    md += ["## 六、热点内容 × 编辑模板", "",
-           "当日热搜（`trends.google.com/trending/rss`）× 补全验证「有没有模板类需求」。全免费。", ""]
+    md += ["## 六、热点内容 × 风格/滤镜", "",
+           "当日热搜（`trends.google.com/trending/rss`）× 补全验证「有没有 style / filter 需求」。全免费。", ""]
     if hot_rows:
         md += ["| 热搜 | 命中的补全 |", "|---|---|"]
         for r in hot_rows:
             md.append(f"| **{r['name']}** | {' / '.join(f'`{h}`' for h in r['hits'][:4])} |")
-        md += ["", "这些是文化热点，不是 AI 工具词。判的时候看第一页有没有人做过这个热点的模板页。"]
+        md += ["", "这些是文化热点，不是 AI 工具词。形状是「照着这个感觉生成我自己的」，"
+                   "不碰「剪别人的素材」——后者要原片，版权在片方手里。"]
     else:
         md += ["今天没有热搜长出模板需求。"]
     md.append("")
