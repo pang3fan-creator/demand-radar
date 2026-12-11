@@ -1165,3 +1165,61 @@ vidnoz、sume.com 这几个钉死 —— 那正是模板自己的品类。
 服务器名，和模型名撞车。这个靠人扫一眼比加正则划算。
 
 **成本变了**：monitor 不再是 $0，8 词根 $0.048 + 4 个 12 个月确认 $0.024 ≈ **$0.07/天**。
+
+## 2026-12-11 晚：加第六层「热点内容 × 编辑模板」
+
+起因：连跑 10 天、判了 24 个词、**0 个能过**。判断这不是样本问题，是三层发现都在按
+「已有搜索量」排序——能进补全说明已经有人搜得够多，够多大站也看得见。dance / hug / walk /
+weight loss 四个方向，首页都是同一批站（pippit.ai、vidnoz、image2video.ai）。
+
+于是去查那个四次打败我们的站，看它到底靠什么活着。用 `sitekw`（10 积分，免费额度内）：
+
+```
+pippit.ai  排名词数 57k，估算月自然流量 60k
+前几名：san valentine memes 18k / laughter meme 74k / scary dog meme 22k
+        malachi barton wallpaper 12k / half screen 450k / ai photo generator 165k
+落地页：/templates/memes-st-valentine、/templates/wallpaper-malachi-barton
+        /templates/half-screen-filter-effect、/tools/ai-image-generator
+```
+
+**它的流量大头不是 `ai dance generator` 这类 AI 工具词，是一堆热点内容的模板页**
+（梗图、明星壁纸、滤镜），一个热点一个页面。这是它每天都能抓住新梗的原因——
+梗是新的，AI 工具词是旧的。
+
+### 试过的两条路
+
+| 想法 | 结果 |
+|---|---|
+| 用「模板类型」当趋势词根（meme / wallpaper / filter） | ✗ `filter` 出来的全是净水器滤芯、`meme` 只有 3 条 |
+| 天天 diff 它的 sitemap 找新页面 | ✗ 英文就 386 个 index、每个 1 万条，按字母排不按时间 |
+
+### 成的这一条
+
+**谷歌趋势「当日热搜」RSS**：`https://trends.google.com/trending/rss?geo=US`
+免费、无鉴权、分钟级更新，一次 10 条。
+
+拿到热搜后，用补全验证它有没有长出模板需求（全免费）：
+
+| 热搜 | 补全 | 判 |
+|---|---|---|
+| `avengers doomsday disney+ special` | `avengers doomsday edit` / `editor` / `edit instagram` | ✓ |
+| `jonas brothers` | `jonas brothers edit` | ✓ |
+| `byu cougars football` / `joni ernst` / `nasa imap` | 没有模板词 | ✗ |
+
+**有区分度**，这就是要的信号：热点是新的（分钟级），模板需求是免费验证的。
+
+### 调了四轮的过滤（都是被具体噪声逼出来的）
+
+1. 单词热搜太歧义——`duke` 既是大学、也是摩托、也卖滤芯，一次出 30 条噪声 → 要求 ≥2 词
+2. 热搜标题常是长描述（`avengers doomsday disney+ special`），整串查补全查不到
+   → 取 2 词、3 词前缀各试一遍
+3. `ticket template` / `presentation template` / `ppt` 是办公票务模板 → 加噪声表
+4. 裸 `template` 后缀污染太重（`dp world template`）→ 只留 `edit` / `capcut` / `effect`
+
+但别当它干净：`dp world effect` 这种地产项目名还是会漏。一天 2–3 条，人扫一眼比加正则划算。
+
+### 还没验的事
+
+这一层出的是「热点 + edit」，不是完整的工具词。下一步要看第一页有没有人做过
+`avengers doomsday edit` 这种页——**如果大站反应也是小时级，这条路和之前一样堵**。
+明天先判一个看看。

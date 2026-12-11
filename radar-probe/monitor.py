@@ -25,6 +25,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -526,6 +527,85 @@ def grade(word):
     return bare, combos
 
 
+# ---- 第六层：热点内容 × 编辑模板 ----
+# 2026-12-11 从 pippit.ai 的流量结构反推出来的。它排名词 57k、月自然流量 60k，
+# 靠的不是 `ai dance generator` 这类 AI 工具词，是一堆 /templates/<slug> 页面：
+#   san valentine memes / scary dog meme / goofy ahh cat / malachi barton wallpaper
+#     / half screen filter / avengers doomsday capcut template
+# 也就是说赢家的打法是：热点内容（新电影、新角色、新梗）× 编辑模板。
+#
+# 这个层反过来用：先接当日热搜（文化项），再用补全验证「它有没有长出模板类需求」。
+# 两边都免费。实测有区分度：avengers doomsday 出 capcut template，jonas brothers 不出。
+TRENDING_URL = "https://trends.google.com/trending/rss?geo=US"
+# 人们想对热点内容做什么
+# 不含裸 `template`：`dp world template`、`duke template` 这类办公模板会混进来。
+# edit / capcut / effect 几乎只出现在内容编辑语境。
+TEMPLATE_SUFFIXES = ("edit", "capcut template", "capcut", "effect")
+# 单个单词的热搜太歧义（duke 既是大学、也是摩托、也卖滤芯），后面的补全全是噪声。
+# 要求至少两个词：avengers doomsday / jonas brothers 这种。
+MIN_TREND_WORDS = 2
+# 补全里出现这些，说明这个热点已经长出「想做个东西」的需求
+# 不含 filter：`duke filter cigarette` / `duke air filter` 这类实体滤芯会被误判。
+TEMPLATEITCH = re.compile(r"\b(edit|editor|template|capcut|effect|meme|poster|"
+                          r"wallpaper|pfp|stitch|transition)\b", re.I)
+
+
+def trending_names(geo: str = "US"):
+    """当日热搜（免费、无鉴权、分钟级）。只取标题，判断交给补全。"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                f"https://trends.google.com/trending/rss?geo={geo}", headers=UA), timeout=25) as r:
+            root = ET.fromstring(r.read())
+    except Exception:
+        return []
+    out = []
+    for it in root.findall(".//item"):
+        n = (it.findtext("title") or "").strip().lower()
+        if n and len(n.split()) >= MIN_TREND_WORDS:
+            out.append(n)
+    return out
+
+
+# 模板补全里的噪声：办公/票务模板，不是内容模板
+TEMPLATE_NOISE = re.compile(r"\b(ticket|resume|cv|powerpoint|slides|dissertation|invoice|"
+                            r"invitation|calendar|business card|ppt|excel|word doc|presentation)\b", re.I)
+
+
+def core_names(title):
+    """热搜标题常常是长描述（`avengers doomsday disney+ special`）。
+    取 2 词、3 词前缀和全串都试一遍，短的优先。"""
+    words = title.split()
+    out = []
+    for n in (2, 3):
+        if len(words) > n:
+            out.append(" ".join(words[:n]))
+    out.append(title)
+    return out
+
+
+def template_demand(name):
+    """这个热点有没有模板类需求。返回命中的补全短语。"""
+    out = []
+    for nm in core_names(name):
+        if out and len(nm.split()) > len(out[0].split()):
+            continue
+        for suf in TEMPLATE_SUFFIXES:
+            for h in suggest(f"{nm} {suf}") or []:
+                if TEMPLATE_NOISE.search(h):
+                    continue
+                if not h.startswith(nm):
+                    continue
+                rest = h[len(nm):].strip()
+                if not rest or not TEMPLATEITCH.search(rest):
+                    continue
+                if h not in out and len(out) < 3 and not any(o.startswith(h) for o in out):
+                    out.append(h)
+            time.sleep(0.25)
+        if out:
+            break
+    return out
+
+
 # 每个名字撞哪几问。空串 = `<名字> `（人们在这个名字后面加什么）。
 PROBE_ASKS = ("", "prompt")
 
@@ -710,6 +790,20 @@ def main():
             for r in top[:5]:
                 print(f"     · {r['word']}")
 
+    # ---------- 热点内容 × 编辑模板（免费）----------
+    hot_rows = []
+    if not probe_only:
+        print("\n=== 当日热搜 × 模板需求（免费）===")
+        names = trending_names()
+        print(f"   {len(names)} 条热搜")
+        for n in names:
+            hits = template_demand(n)
+            if hits:
+                hot_rows.append({"name": n, "hits": hits})
+                print(f"   ★ {n}  →  {hits[0]}")
+        if not hot_rows:
+            print("   没有一个热搜长出模板需求。")
+
     # ---------- 四、补全探针：只打最近 21 天的新名字 ----------
     watch = watchlist()
     recent = [(n, d) for n, d in seen.items() if (today - dt.date.fromisoformat(d)).days <= 21]
@@ -812,6 +906,17 @@ def main():
             md.append("")
     else:
         md += ["没有命中。", ""]
+
+    md += ["## 六、热点内容 × 编辑模板", "",
+           "当日热搜（`trends.google.com/trending/rss`）× 补全验证「有没有模板类需求」。全免费。", ""]
+    if hot_rows:
+        md += ["| 热搜 | 命中的补全 |", "|---|---|"]
+        for r in hot_rows:
+            md.append(f"| **{r['name']}** | {' / '.join(f'`{h}`' for h in r['hits'][:4])} |")
+        md += ["", "这些是文化热点，不是 AI 工具词。判的时候看第一页有没有人做过这个热点的模板页。"]
+    else:
+        md += ["今天没有热搜长出模板需求。"]
+    md.append("")
 
     md += ["## 五、趋势相关查询（新词队列）", "",
            "8 个大词根 → 谷歌趋势「相关查询 → 上升最快」→ 裸词进补全 + 工具词组合分级 → 12 个月确认出现时间。", ""]

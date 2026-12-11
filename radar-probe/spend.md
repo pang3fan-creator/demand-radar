@@ -47,3 +47,6 @@
 | 12-11 18:13 | `judge` | $0.0040 | 判 1 个词：ai weight loss generator |
 | 12-11 18:05 | `monitor-trend` | $0.0720 | 8 词根 $0.048 + 4 个 12 月确认 $0.024 |
 | 12-11 18:06 | `judge` | $0.0040 | 判 1 个词：ai weight loss generator |
+| 12-11 21:15 | `trend-root-test` | $0.0180 | 测模板类词根（meme/wallpaper/filter），不成 |
+| 12-11 21:40 | `monitor` | $0.0720 | 调试第六层时的全跑（趋势层已跑） |
+| 12-11 21:46 | `monitor` | $0.0720 | 同上，验证全流程 |
