@@ -44,3 +44,6 @@
 | 12-10 18:10 | `judge` | $0.0000 | 判 1 个词：ai gym form checker |
 | 12-10 18:05 | `monitor-trend` | $0.0720 | 8 词根 $0.048 + 4 个 12 月确认 $0.024 |
 | 12-10 18:06 | `judge` | $0.0000 | 判 1 个词：ai gym form checker（命中缓存） |
+| 12-11 18:13 | `judge` | $0.0040 | 判 1 个词：ai weight loss generator |
+| 12-11 18:05 | `monitor-trend` | $0.0720 | 8 词根 $0.048 + 4 个 12 月确认 $0.024 |
+| 12-11 18:06 | `judge` | $0.0040 | 判 1 个词：ai weight loss generator |
