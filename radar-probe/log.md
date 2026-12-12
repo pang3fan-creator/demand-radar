@@ -1270,3 +1270,39 @@ los angeles dodgers               → 原样（不再误截）
 修完当天产出干净了，但**类型不对**：`alec baldwin style` / `liam neeson style` /
 `bam adebayo style` 全是「明星穿搭风格」，不是照片→视频能接的形状。
 pippit 真正吃量的是 `wallpaper` / `meme` / `filter` 那几类内容模板，`style` 还不够。
+
+### 第六层形状定稿：wallpaper / meme
+
+按主人定的「先找到词，别让模板限制判断」，四种形状实测后只留两个：
+
+| 形状 | 实测 | 留不留 |
+|---|---|---|
+| `wallpaper` | bam adebayo / malachi barton / avengers doomsday / tulsa king 全出 | ✓ 强且稳定 |
+| `meme` | avengers doomsday → `meme generator` / `meme maker`（工具形） | ✓ |
+| `style` | john kennedy / alec baldwin 出的全是穿搭风格 | ✗ |
+| `edit` / `capcut` | 版权 + CapCut 官方模板 | ✗ |
+
+**判据改了**：不能只看「有返回」。查 `alec baldwin wallpaper` 时谷歌返回的是
+`alec baldwin images`——跟 wallpaper 无关。所以要求返回的补全里真的含那个词。
+
+改完当天验证：`malachi barton wallpaper` 出来了，那正是 pippit 的流量页之一，形状对上了。
+
+### 顺手修了 judge 的一个前缀 bug
+
+`bam adebayo wallpaper` 被查成 `ai bam adebayo wallpaper`——因为 queries_for 只认
+品牌名和动作词尾。wallpaper / meme / pfp / background / poster 这类内容名词也该原样查。
+已加进 TAIL。
+
+### 判了一个，看清楚了竞争形态
+
+`bam adebayo wallpaper` 第一页 10 个域名：
+
+```
+gettyimages.fr        图库
+se/es/pt.wallpapers.com  同一家壁纸聚合站，四个语种
+jp/kr/es/ru.pinterest.com  同一家，四个语种
+wallpapers4screen.com  另一家壁纸站
+```
+
+不是「没人做」，是**壁纸聚合站给每个名人开一页**，加 Pinterest。需求是「下载一张图」，
+变现靠广告，不是付费工具。这跟我们现在的模板不是一门生意——记下来，别当空位。

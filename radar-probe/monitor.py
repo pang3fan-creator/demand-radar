@@ -538,41 +538,17 @@ def grade(word):
 # 两边都免费。实测有区分度：avengers doomsday 出 capcut template，jonas brothers 不出。
 TRENDING_URL = "https://trends.google.com/trending/rss?geo=US"
 # 人们想对热点内容做什么
-# 形状只留「照着这个感觉生成我自己的」，不碰「剪别人的素材」。
-# 2026-12-11 实测：`avengers doomsday edit` 第一页有 CapCut 官方模板页，
-# 而且 edit 这个需求本身要拿原片剪——版权在片方手里，我们做不了。
-# `style` / `filter` 是套风格：用户拿自己的照片做，不搬原片。
-# effect 被 `visual effects`（VFX 讨论）污染，不用。
-TEMPLATE_SUFFIXES = ("style", "filter")
-# 单个单词的热搜太歧义（duke 既是大学、也是摩托、也卖滤芯），后面的补全全是噪声。
-# 要求至少两个词：avengers doomsday / jonas brothers 这种。
-MIN_TREND_WORDS = 2
-# 补全里出现这些，说明这个热点已经长出「想做个东西」的需求
-# 尾巴必须真的说到风格/滤镜；`harry styles` 这种靠 \b 挡掉（styles ≠ style）。
-TEMPLATEITCH = re.compile(r"\b(style|filter|look|outfit|preset|colour grade|color grade|effect)\b", re.I)
-
-
-def trending_names(geo: str = "US"):
-    """当日热搜（免费、无鉴权、分钟级）。只取标题，判断交给补全。"""
-    try:
-        with urllib.request.urlopen(urllib.request.Request(
-                f"https://trends.google.com/trending/rss?geo={geo}", headers=UA), timeout=25) as r:
-            root = ET.fromstring(r.read())
-    except Exception:
-        return []
-    out = []
-    for it in root.findall(".//item"):
-        n = (it.findtext("title") or "").strip().lower()
-        if n and len(n.split()) >= MIN_TREND_WORDS:
-            out.append(n)
-    return out
-
-
-# 模板补全里的噪声：办公/票务模板，不是内容模板
+# 形状决定「这层会找出什么样的词」。2026-12-12 实测四种：
+#   wallpaper  强且稳定（bam adebayo / malachi barton / avengers doomsday 都出）
+#   meme       强，且会出工具形（avengers doomsday meme → meme generator / meme maker）
+#   style      出的是明星穿搭风格，不是产品词
+#   edit/capcut 要原片剪辑，版权在片方手里，CapCut 自己也发官方模板
+# 现在只留前两个，理由：先找到需求，别让模板限制判断。
+TEMPLATE_SUFFIXES = ("wallpaper", "meme")
+# 模板补全里的噪声：办公/票务/法律广告，不是内容需求
 TEMPLATE_NOISE = re.compile(r"\b(ticket|resume|cv|powerpoint|slides|dissertation|invoice|"
                             r"invitation|calendar|business card|ppt|excel|word doc|presentation|"
-                            r"attorney|lawyer|insurance|injury set)\b", re.I)
-
+                            r"attorney|lawyer|insurance)\b", re.I)
 
 # 热搜标题常带修饰（`tulsa king episode 9` / `avengers doomsday disney+ special`）。
 # 不能简单取前 N 个词：`los angeles dodgers` 取两词会变成 `los angeles`，
@@ -595,25 +571,24 @@ def core_names(title):
 
 
 def template_demand(name):
-    """这个热点有没有模板类需求。返回命中的补全短语。"""
+    """这个热点有没有 wallpaper / meme 需求。返回命中的补全短语。
+
+    判据不是「有返回」——查 `<名字> wallpaper` 时谷歌可能返回 `<名字> images` 这种
+    跟 wallpaper 无关的补全（alec baldwin 就是这样）。所以要求补全里真的含那个词。
+    """
     out = []
     for nm in core_names(name):
-        if out and len(nm.split()) > len(out[0].split()):
-            continue
-        for suf in TEMPLATE_SUFFIXES:
-            for h in suggest(f"{nm} {suf}") or []:
-                if TEMPLATE_NOISE.search(h):
-                    continue
-                if not h.startswith(nm):
-                    continue
-                rest = h[len(nm):].strip()
-                if not rest or not TEMPLATEITCH.search(rest):
-                    continue
-                if h not in out and len(out) < 3 and not any(o.startswith(h) for o in out):
-                    out.append(h)
-            time.sleep(0.25)
         if out:
             break
+        for suf in TEMPLATE_SUFFIXES:
+            for h in suggest(f"{nm} {suf}") or []:
+                if not h.startswith(nm) or suf not in h:
+                    continue
+                if TEMPLATE_NOISE.search(h):
+                    continue
+                if h not in out and len(out) < 4:
+                    out.append(h)
+            time.sleep(0.25)
     return out
 
 

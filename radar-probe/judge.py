@@ -30,7 +30,8 @@ MEDIA = re.compile(r"\b(video|videos|photo|photos|image|images|picture|dance|fac
 # 返回 0 条，把一个真需求读成空位。
 TAIL = re.compile(r"\b(remover|removal|detector|checker|downloader|generator|editor|extractor|"
                   r"upscaler|enhancer|swapper|transcriber|dubber|subtitler|blocker|maker|"
-                  r"converter|cleaner)\b", re.I)
+                  r"converter|cleaner|wallpaper|wallpapers|meme|memes|pfp|background|poster)\b",
+                  re.I)
 BRAND = re.compile(r"\b(synthid|c2pa|nano banana|seedance|seedream|kling|veo|sora|grok|flux|"
                    r"midjourney|higgsfield|runway|gemini|claude|chatgpt|gpt|llama|qwen|deepseek|"
                    r"imagen|whisper|elevenlabs|suno|heygen|ideogram|pika|luma|hailuo|minimax|"
