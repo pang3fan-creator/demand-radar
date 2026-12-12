@@ -59,6 +59,7 @@ python3 radar-probe/judge.py "某个词"
 |---|---|---|
 | `monitor.py` | 六层输入，出候选；denylist 里已否的词不再列出 | ~$0.07/天 |
 | `judge.py` | 判一个词：补全 + 第一页 + 域名。品牌+动作形的词加 `--raw` 原样查 | ~$0.008/词 |
+| `supply.py` | 量一个词的供给侧：YouTube 上为它做过 edit/capcut 的视频有多少、最早多久前 | **$0** |
 | `newdomains.py` | whois 找新注册域名（**已证伪，别再跑**） | $0.12/次 |
 | `clip.py` | 拉源视频切段（上站时用） | ~$0.05 |
 | `spend.py` | 每次跑完记真实花费 | $0 |
