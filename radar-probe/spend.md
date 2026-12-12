@@ -54,3 +54,5 @@
 | 12-11 21:51 | `judge` | $0.0040 | 判 1 个词：avengers doomsday edit |
 | 12-11 21:58 | `monitor` | $0.0720 | 换形状后重跑（趋势层已跑） |
 | 12-11 21:56 | `judge` | $0.0140 | 判 2 个词：avengers doomsday edit / jonas brothers edit |
+| 12-12 18:05 | `monitor` | $0.0720 | 日常跑 |
+| 12-12 18:20 | `monitor` | $0.0720 | 修好标题截断后重跑，重生成报告 |

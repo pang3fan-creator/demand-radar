@@ -570,19 +570,28 @@ def trending_names(geo: str = "US"):
 
 # 模板补全里的噪声：办公/票务模板，不是内容模板
 TEMPLATE_NOISE = re.compile(r"\b(ticket|resume|cv|powerpoint|slides|dissertation|invoice|"
-                            r"invitation|calendar|business card|ppt|excel|word doc|presentation)\b", re.I)
+                            r"invitation|calendar|business card|ppt|excel|word doc|presentation|"
+                            r"attorney|lawyer|insurance|injury set)\b", re.I)
+
+
+# 热搜标题常带修饰（`tulsa king episode 9` / `avengers doomsday disney+ special`）。
+# 不能简单取前 N 个词：`los angeles dodgers` 取两词会变成 `los angeles`，
+# 撞出一堆无关的 `los angeles style`。所以只剥掉尾部这些修饰词。
+TITLE_TAIL = re.compile(r"\s+(episode\s*\d+|season\s*\d+|\d+|vs\..*|highlights?|live|"
+                        r"disney\+ special|special|finale|trailer|recap)$", re.I)
 
 
 def core_names(title):
-    """热搜标题常常是长描述（`avengers doomsday disney+ special`）。
-    取 2 词、3 词前缀和全串都试一遍，短的优先。"""
-    words = title.split()
-    out = []
-    for n in (2, 3):
-        if len(words) > n:
-            out.append(" ".join(words[:n]))
+    """把热搜标题尾部的修饰剥掉；剥不动就用全串。"""
+    out, t = [], title
+    while True:
+        stripped = TITLE_TAIL.sub("", t).strip()
+        if stripped == t or len(stripped.split()) < 2:
+            break
+        t = stripped
+        out.append(t)
     out.append(title)
-    return out
+    return [n for i, n in enumerate(out) if n not in out[:i]]
 
 
 def template_demand(name):

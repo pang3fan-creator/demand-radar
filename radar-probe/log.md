@@ -1250,3 +1250,23 @@ pippit.ai  排名词数 57k，估算月自然流量 60k
 
 换完当天产出：`tulsa king style`、`jonas brothers style`。
 `jonas brothers style of music` 这类信息查询还是会漏，但一天 2 条，人扫一眼就行。
+
+### 12-12：第六层标题截断的 bug
+
+首跑把 `los angeles dodgers` 截成 `los angeles`，撞出一堆无关的 `los angeles style`；
+`car accident attorney` 还撞出 `car accident filter`（律师广告词）。
+
+原因是 core_names() 直接取前 2/3 个词。改成**只剥尾部修饰**：
+`episode 9` / `season N` / 纯数字 / `vs...` / `highlights` / `disney+ special` / `finale` / `trailer`。
+
+```
+tulsa king episode 9              → tulsa king
+avengers doomsday disney+ special → avengers doomsday
+los angeles dodgers               → 原样（不再误截）
+```
+
+另外把 attorney / lawyer / insurance 加进模板噪声表。
+
+修完当天产出干净了，但**类型不对**：`alec baldwin style` / `liam neeson style` /
+`bam adebayo style` 全是「明星穿搭风格」，不是照片→视频能接的形状。
+pippit 真正吃量的是 `wallpaper` / `meme` / `filter` 那几类内容模板，`style` 还不够。
