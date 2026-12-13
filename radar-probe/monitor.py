@@ -536,7 +536,7 @@ def grade(word):
 #
 # 这个层反过来用：先接当日热搜（文化项），再用补全验证「它有没有长出模板类需求」。
 # 两边都免费。实测有区分度：avengers doomsday 出 capcut template，jonas brothers 不出。
-TRENDING_URL = "https://trends.google.com/trending/rss?geo=US"
+TRENDING_URL = "https://trends.google.com/trending/rss?geo="
 # 人们想对热点内容做什么
 # 形状决定「这层会找出什么样的词」。2026-12-12 实测四种：
 #   wallpaper  强且稳定（bam adebayo / malachi barton / avengers doomsday 都出）
@@ -549,6 +549,26 @@ TEMPLATE_SUFFIXES = ("wallpaper", "meme")
 TEMPLATE_NOISE = re.compile(r"\b(ticket|resume|cv|powerpoint|slides|dissertation|invoice|"
                             r"invitation|calendar|business card|ppt|excel|word doc|presentation|"
                             r"attorney|lawyer|insurance)\b", re.I)
+# 单个单词的热搜太歧义（duke 既是大学、也是摩托、也卖滤芯），后面的补全全是噪声。
+# 要求至少两个词：avengers doomsday / jonas brothers 这种。
+MIN_TREND_WORDS = 2
+
+
+def trending_names(geo: str = "US"):
+    """当日热搜（免费、无鉴权、分钟级）。只取标题，判断交给补全。"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                TRENDING_URL + geo, headers=UA), timeout=25) as r:
+            root = ET.fromstring(r.read())
+    except Exception:
+        return []
+    out = []
+    for it in root.findall(".//item"):
+        n = (it.findtext("title") or "").strip().lower()
+        if n and len(n.split()) >= MIN_TREND_WORDS:
+            out.append(n)
+    return out
+
 
 # 热搜标题常带修饰（`tulsa king episode 9` / `avengers doomsday disney+ special`）。
 # 不能简单取前 N 个词：`los angeles dodgers` 取两词会变成 `los angeles`，
@@ -779,7 +799,7 @@ def main():
     # ---------- 热点内容 × 编辑模板（免费）----------
     hot_rows = []
     if not probe_only:
-        print("\n=== 当日热搜 × 风格/滤镜需求（免费）===")
+        print("\n=== 当日热搜 × 壁纸/梗图需求（免费）===")
         names = trending_names()
         print(f"   {len(names)} 条热搜")
         for n in names:
@@ -856,7 +876,8 @@ def main():
     # ---------- 六、落成文件，供人逐条标注 ----------
     OUT.mkdir(exist_ok=True)
     md = [f"# {today} monitor", "",
-          "三层输入：大厂 changelog（源 1）· HN（源 2）· Google 补全（源 3）。**全部免费。**", "",
+          "六层输入：大厂 changelog · HN · Google 补全 · 消费者动作 · 趋势相关查询 · 热点×壁纸/梗图。",
+          "只有第五层（趋势相关查询）花钱，约 $0.072/天，其余全免费。", "",
           "在最后一列写 **Y**（值得做）/ **N**（不行）。", ""]
     md += ["## 一、大厂 changelog 的三类信号", ""]
     if findings:
@@ -893,8 +914,8 @@ def main():
     else:
         md += ["没有命中。", ""]
 
-    md += ["## 六、热点内容 × 风格/滤镜", "",
-           "当日热搜（`trends.google.com/trending/rss`）× 补全验证「有没有 style / filter 需求」。全免费。", ""]
+    md += ["## 六、热点内容 × 壁纸/梗图", "",
+           "当日热搜（`trends.google.com/trending/rss`）× 补全验证「有没有 wallpaper / meme 需求」。全免费。", ""]
     if hot_rows:
         md += ["| 热搜 | 命中的补全 |", "|---|---|"]
         for r in hot_rows:
@@ -930,6 +951,20 @@ def main():
         else:
             md.append("没有——查过的都有注册了域名。")
         md += ["", "域名空不等于没人做（kling 就是域名全空、首页满的），它只是必要条件。"]
+
+    # 各层跑的顺序是六 → 五 → 四（免费的先跑、付费的排在后面，省得白花钱），
+    # 但人读的顺序得一、二、三、四、五、六。落盘前按编号重排。
+    num = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
+    head, blocks = [], []
+    for line in md:
+        if line.startswith("## "):
+            blocks.append([line])
+        elif blocks:
+            blocks[-1].append(line)
+        else:
+            head.append(line)
+    blocks.sort(key=lambda b: num.get(b[0][3], 9))
+    md = head + [line for b in blocks for line in b]
 
     (OUT / f"{today}.md").write_text("\n".join(md) + "\n")
     print(f"\n报告：{OUT / f'{today}.md'}")

@@ -58,3 +58,5 @@
 | 12-12 18:20 | `monitor` | $0.0720 | 修好标题截断后重跑，重生成报告 |
 | 12-12 20:01 | `judge` | $0.0060 | 判 1 个词：bam adebayo wallpaper |
 | 12-12 20:10 | `judge` | $0.0060 | 判 1 个词：bam adebayo wallpaper |
+| 12-13 18:05 | `monitor` | $0.0720 | 日常跑，第六层 NameError 崩了（趋势层的钱已经花了，报告没写成） |
+| 12-13 18:12 | `monitor` | $0.0720 | 补回被误删的 trending_names() 后重跑，重生成报告 |
