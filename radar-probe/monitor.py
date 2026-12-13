@@ -499,6 +499,24 @@ def trend_candidates(today):
     return out, cost
 
 
+def trend_cached(today):
+    """今天已经付过费的趋势结果。有就复用，同一天重跑不再花钱。
+
+    2026-12-13 教训：那天第五层 $0.072 花完才崩在第六层，报告一个字没写，
+    修完只能再花 $0.072 重跑。付费层的结果必须当场落盘，再谈后面的事。
+    """
+    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
+    c = st.get("cache") or {}
+    return c.get("rows") if c.get("date") == today.isoformat() else None
+
+
+def trend_save(today, rows):
+    """付费层刚算完的结果立刻写盘——后面任何一步崩了，钱都还是这些结果。"""
+    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
+    st["cache"] = {"date": today.isoformat(), "rows": rows}
+    TREND_STATE.write_text(json.dumps(st, ensure_ascii=False))
+
+
 def trend_when(word):
     """12 个月曲线判「新不新」：第一次有热度的日期，和之前是不是接近 0。付费，$0.006/词。"""
     sys.path.insert(0, str(HERE.parent))
@@ -662,6 +680,41 @@ def probe(name):
     return (out, failed)
 
 
+def probe_recent(recent, deny, today):
+    """补全探针：只打最近 21 天的新名字。返回 [(名字, 标签, 可用补全)]。
+
+    单独成函数是为了不在 main() 里提前 return —— 2026-12-13 之前这里是
+    `if not recent: return`，一旦没有新名字，整个报告就不写了，而付费层
+    （那时排在前面）的钱已经花了。空列表只代表「今天没查」，不代表出错。
+    """
+    if not recent:
+        print("\n没有 21 天内的新名字，也没有观察名单，跳过补全。")
+        return []
+    print(f"\n=== 补全探针（{len(recent)} 个新名字，免费）===")
+    hits_all = []
+    for name, first in recent:
+        label = "观察名单" if first == "watch" else f"{(today - dt.date.fromisoformat(first)).days} 天前首次见到"
+        hits, failed = probe(name)
+        use = [h for h in hits if USE.search(h) and not INFO.search(h)
+               and not denied(h, deny) and worthwhile(h, name)]
+        info = [h for h in hits if INFO.search(h)]
+        if failed and not hits:
+            print(f"\n  {name}  （{label}）**查不到（补全两次都失败，可能限流）**")
+            time.sleep(0.5)
+            continue
+        if use:
+            print(f"\n  {name}  （{label}）")
+            for h in use[:8]:
+                print(f"     → {h}")
+            if info:
+                print(f"     （另有 {len(info)} 条想了解的，跳过）")
+            hits_all.append((name, label, use))
+        else:
+            print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里确实没有动作词")
+        time.sleep(0.4)
+    return hits_all
+
+
 def main():
     sys.path.insert(0, str(HERE))
     from env import load
@@ -768,34 +821,6 @@ def main():
         state["_hn"] = sorted(seen_hn)
         STATE.write_text(json.dumps(state, ensure_ascii=False))
 
-    # ---------- 趋势相关查询（付费，8 个词根/天）----------
-    trend_rows = []
-    if not probe_only:
-        print("\n=== 趋势相关查询（8 个词根 × $0.006，7 天窗口，全球）===")
-        cands_t, c1 = trend_candidates(today)
-        print(f"   命中上升词 {len(cands_t)} 条，花费 ${c1 / 1e6:.4f}")
-        top = sorted(cands_t, key=lambda r: r["rank"])[:12]
-        for r in top:
-            bare, combos = grade(r["word"])
-            r["bare"], r["combos"], r["samples"] = bare, len(combos), combos[:2]
-        c2 = 0
-        for r in top[:TREND_CHECK]:
-            info, c, err = trend_when(r["word"])
-            r["when"] = info or {}
-            c2 += c
-        top.sort(key=lambda r: (-r.get("combos", 0), not r.get("bare"), r["rank"]))
-        for r in top:
-            w = r.get("when") or {}
-            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
-            print(f"   [{tag}] {'裸词✓' if r['bare'] else '裸词✗'} 组合{r['combos']}  "
-                  f"{r['word'][:44]:44s} ← {r['root']} # {r['rank']}")
-        print(f"   12 个月确认 {min(len(top), TREND_CHECK)} 个，花费 ${c2 / 1e6:.4f}")
-        trend_rows = top
-        if top:
-            print("   队列（人工 10 分钟看一遍）：")
-            for r in top[:5]:
-                print(f"     · {r['word']}")
-
     # ---------- 热点内容 × 编辑模板（免费）----------
     hot_rows = []
     if not probe_only:
@@ -816,33 +841,8 @@ def main():
     recent = sorted(recent, key=lambda x: x[1], reverse=True)[:10]
     for w in watch:                       # 观察名单排前面，永远探
         recent = [(w, "watch")] + [r for r in recent if r[0] != w]
-    if not recent:
-        print("\n没有 21 天内的新名字，也没有观察名单，跳过补全。")
-        return
-
-    print(f"\n=== 补全探针（{len(recent)} 个新名字，免费）===")
     deny = denylist()
-    hits_all = []
-    for name, first in recent:
-        label = "观察名单" if first == "watch" else f"{(today - dt.date.fromisoformat(first)).days} 天前首次见到"
-        hits, failed = probe(name)
-        use = [h for h in hits if USE.search(h) and not INFO.search(h)
-               and not denied(h, deny) and worthwhile(h, name)]
-        info = [h for h in hits if INFO.search(h)]
-        if failed and not hits:
-            print(f"\n  {name}  （{label}）**查不到（补全两次都失败，可能限流）**")
-            time.sleep(0.5)
-            continue
-        if use:
-            print(f"\n  {name}  （{label}）")
-            for h in use[:8]:
-                print(f"     → {h}")
-            if info:
-                print(f"     （另有 {len(info)} 条想了解的，跳过）")
-            hits_all.append((name, label, use))
-        else:
-            print(f"\n  {name}  （{label}）没有可用的" if hits else f"\n  {name}  （{label}）补全里确实没有动作词")
-        time.sleep(0.4)
+    hits_all = probe_recent(recent, deny, today)
 
     # ---------- 四、消费者动作（新）----------
     print("\n=== 消费者动作（问 `ai <动作> `，免费）===")
@@ -872,6 +872,40 @@ def main():
     print("\n需要人工/浏览器看的：")
     for url, label, why in MANUAL:
         print(f"   {label:28s} {url}  （{why}）")
+
+    # ---------- 趋势相关查询（付费，8 个词根/天）----------
+    # 付费层原来排在免费层前面，是 2026-12-13 那个坑的一半：一旦后面崩了，
+    # 钱已经花了、报告还没写。现在免费层全跑完才动钱包，算完立刻缓存（见 trend_save）。
+    trend_rows = []
+    if not probe_only:
+        print("\n=== 趋势相关查询（8 个词根 × $0.006，7 天窗口，全球）===")
+        trend_rows = None if reset else trend_cached(today)
+        if trend_rows is not None:
+            print(f"   复用今天已付过费的结果，{len(trend_rows)} 条，本次 $0")
+        else:
+            cands_t, c1 = trend_candidates(today)
+            print(f"   命中上升词 {len(cands_t)} 条，花费 ${c1 / 1e6:.4f}")
+            trend_rows = sorted(cands_t, key=lambda r: r["rank"])[:12]
+            for r in trend_rows:
+                bare, combos = grade(r["word"])
+                r["bare"], r["combos"], r["samples"] = bare, len(combos), combos[:2]
+            c2 = 0
+            for r in trend_rows[:TREND_CHECK]:
+                info, c, err = trend_when(r["word"])
+                r["when"] = info or {}
+                c2 += c
+            print(f"   12 个月确认 {min(len(trend_rows), TREND_CHECK)} 个，花费 ${c2 / 1e6:.4f}")
+            trend_save(today, trend_rows)      # 先落盘，再排序、再打印
+            trend_rows.sort(key=lambda r: (-r.get("combos", 0), not r.get("bare"), r["rank"]))
+        for r in trend_rows:
+            w = r.get("when") or {}
+            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
+            print(f"   [{tag}] {'裸词✓' if r['bare'] else '裸词✗'} 组合{r['combos']}  "
+                  f"{r['word'][:44]:44s} ← {r['root']} # {r['rank']}")
+        if trend_rows:
+            print("   队列（人工 10 分钟看一遍）：")
+            for r in trend_rows[:5]:
+                print(f"     · {r['word']}")
 
     # ---------- 六、落成文件，供人逐条标注 ----------
     OUT.mkdir(exist_ok=True)
