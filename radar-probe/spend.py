@@ -33,6 +33,17 @@ def _key() -> str:
     k = os.environ.get("AISA_API_KEY", "").strip()
     if k:
         return k
+    # 单独跑 spend.py 时没人调过 env.load()，AISA_API_KEY 还在钥匙串里。
+    try:
+        import sys
+        sys.path.insert(0, str(HERE))
+        from env import load
+        load()
+        k = os.environ.get("AISA_API_KEY", "").strip()
+        if k:
+            return k
+    except Exception:
+        pass
     p = Path.home() / ".aisa" / "key"
     return p.read_text().strip() if p.exists() else ""
 

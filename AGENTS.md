@@ -40,4 +40,12 @@
 
 ## 密钥
 
-`.env`（已 ignore，模板见 `.env.example`）。脚本自己读，不用 export。
+`CLOUDFLARE_API_TOKEN`、`GITHUB_TOKEN`、`AISA_API_KEY` 在 macOS 登录钥匙串里
+（`account` 是 `$USER`），取法：`security find-generic-password -a "$USER" -s <名字> -w`。
+不再放 `.env`。`radar-probe/env.py` 的 `load()` 会自动从钥匙串补，脚本自己读，不用 export。
+
+其余 key（GOANYAPI_API_KEY、APIFY_TOKEN 等）还在 `.env`（已 ignore，模板见 `.env.example`）。
+
+`.env` 里若还留着这三把的同名键，`load()` 会跳过，以钥匙串为准（2026-12-14 清掉了旧值）。
+同一天顺手修了 `spend.py` 单独跑报「读不到用量」：它从没调过 `env.load()`，
+环境变量和 `~/.aisa/key` 都没有就取不到 key，跟钥匙串无关。

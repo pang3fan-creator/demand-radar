@@ -1340,3 +1340,19 @@ wallpapers4screen.com  另一家壁纸站
 - 报告章节顺序是代码执行顺序（一、二、三、六、五、四），落盘前三、四、五、六
   按编号重排，人读着才顺。
 - 报告开头还写着「三层输入…全部免费」，改成六层 + 只有第五层花钱。
+
+## 2026-12-14：key 搬进 macOS 钥匙串
+
+主人把 `CLOUDFLARE_API_TOKEN` / `GITHUB_TOKEN` / `AISA_API_KEY` 加到登录钥匙串，
+`account` 是 `$USER`，取法 `security find-generic-password -a "$USER" -s <名字> -w`。
+
+`.env` 里还留着 AISA / GitHub 的旧值（和钥匙串不一样，已删）。另外 `spend.py`
+单独跑本来就读不到用量——它从没调 `env.load()`，`~/.aisa/key` 也不存在；
+这次顺带修了，跟钥匙串没关系。已处理：
+- `.env` 删掉这两行（密钥还在钥匙串里）。
+- `env.py` 的 `load()`：`KEYCHAIN` 里那三把跳过 `.env`，缺了就从钥匙串补；
+  环境变量里已经有的不覆盖。
+- `spend.py` 的 `_key()`：单独跑时自己调一次 `env.load()`，不然拿不到 key。
+- `AGENTS.md` 密钥一节、`.env.example` 同步改。
+
+验证：`python3 radar-probe/spend.py` 从「读不到用量」变成正常读出 $0.0000（过去 24h）。
