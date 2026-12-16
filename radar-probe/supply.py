@@ -39,22 +39,27 @@ def age_days(text):
     return int(m.group(1)) * UNIT_DAYS[m.group(2).lower()]
 
 
-def search(q):
-    """YouTube 搜索页 → [{title, days, views, id}]。免费。"""
-    url = "https://www.youtube.com/results?" + urllib.parse.urlencode(
-        {"search_query": q, "hl": "en", "gl": "US"})
+def search(q, sp=None):
+    """YouTube 搜索页 → [{title, days, views, id}]。免费。抓失败返回 None，真空结果返回 []。
+
+    sp 是 YouTube 的搜索过滤参数（如「上传日期 = 本周」），monitor 的 YouTube 层要用。
+    """
+    params = {"search_query": q, "hl": "en", "gl": "US"}
+    if sp:
+        params["sp"] = sp
+    url = "https://www.youtube.com/results?" + urllib.parse.urlencode(params)
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
             html = r.read().decode("utf-8", "replace")
     except Exception:
-        return []
+        return None
     m = re.search(r"var ytInitialData = (\{.*?\});</script>", html, re.S)
     if not m:
-        return []
+        return None
     try:
         data = json.loads(m.group(1))
     except ValueError:
-        return []
+        return None
     out = []
     for v in _walk(data, "videoRenderer"):
         title = "".join(r.get("text", "") for r in
@@ -82,11 +87,11 @@ def _walk(node, key):
 
 def digest(word):
     """一个词的供给侧读数。bare 那一问只取数量当参照，判早晚只用 edit/capcut。"""
-    base = search(word)
+    base = search(word) or []
     time.sleep(0.4)
     made = []
     for ask in (" edit", " capcut"):
-        got = search(word + ask)
+        got = search(word + ask) or []
         made += got
         time.sleep(0.4)
     return {"word": word, "base": base, "made": made,

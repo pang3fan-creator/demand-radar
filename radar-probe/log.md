@@ -1356,3 +1356,26 @@ wallpapers4screen.com  另一家壁纸站
 - `AGENTS.md` 密钥一节、`.env.example` 同步改。
 
 验证：`python3 radar-probe/spend.py` 从「读不到用量」变成正常读出 $0.0000（过去 24h）。
+
+## 2026-12-16：按「新词从源头找」改结构：砍趋势层、补官网、加 YouTube
+
+主人转了《新词要从源头找》两张截图：Google Trends 是第二现场；不同词类源头不同——
+模型新词看官网/博客/社区，玩法新词看刷屏的推特和 Higgsfield 这类网站。
+按这个改了三处：
+
+1. **砍掉第五层「趋势相关查询」**。付费 $0.072/天，跑了 15 天、共 $1.08，没出一个
+   能做的词（产出全是「模型 + generator」或裸词全被注册）。连同 trend_candidates /
+   trend_when / grade / modelish / TREND_* 常量和 trend-roots.json 一起删了。
+   **monitor 现在全程 $0。**
+2. **第一层官网名单 7 → 19 个 feed**：补 google_ai_blog / deepseek_updates / qwen_blog /
+   meta_ai / mistral_rss / luma_news / bfl / higgsfield_blog / krea_blog / pika_blog /
+   fal_blog / minimax_blog。全部逐个实测能抓。TECH 加了 mistral / krea / bfl。
+   Midjourney（403）、Kling（抓不到）写进 MANUAL。
+3. **新的第五层：YouTube 新玩法 / 新模板**。10 个查询 + YouTube 搜索「本周」过滤
+   （sp=EgIIAw==），取 7 天内、播放量 ≥1000 的前 3 支，记进报告。
+   只看标题、不自动抽词——标题里反复出现的名字（car aura / umbrella baby）人眼认。
+   supply.search() 加了 sp 参数，monitor import supply 复用同一套解析。
+
+17:30 全量测试（$0）：19 个 feed 全部抓到、新 feed 首次基线正常；YouTube 10 个查询
+19 支新视频，标题里能看到 car transition / car aura / ai sibling filter 这些新效果。
+测完把 monitor-state.json 回滚到跑前，让 18:05 的定时跑是真正的第一天。

@@ -41,6 +41,18 @@ FEEDS = {
     # 官方发布
     "openai_news": "https://openai.com/news/rss.xml",   # 新闻页 403，RSS 可抓
     "xai_release": "https://docs.x.ai/developers/release-notes",
+    "google_ai_blog": "https://blog.google/technology/ai/rss/",
+    "deepseek_updates": "https://api-docs.deepseek.com/updates",
+    "qwen_blog": "https://qwenlm.github.io/blog/index.xml",
+    "meta_ai": "https://ai.meta.com/blog/",
+    "mistral_rss": "https://mistral.ai/rss.xml",
+    "luma_news": "https://lumalabs.ai/news",
+    "bfl": "https://bfl.ai/",
+    "higgsfield_blog": "https://higgsfield.ai/blog",
+    "krea_blog": "https://www.krea.ai/blog",
+    "pika_blog": "https://pika.art/blog",
+    "fal_blog": "https://blog.fal.ai/",
+    "minimax_blog": "https://www.minimax.io/blog",
     # 限制类公告（水印 / 合规 / 政策）
     "anthropic_news": "https://www.anthropic.com/news",
     "elevenlabs": "https://elevenlabs.io/docs/changelog.md",
@@ -52,6 +64,8 @@ MANUAL = [
     ("platform.openai.com/docs/changelog", "OpenAI API changelog", "403 Cloudflare"),
     ("docs.claude.com/en/release-notes/api", "Anthropic API release notes", "区域限制"),
     ("ai.google.dev/gemini-api/docs/changelog", "Gemini API changelog", "JS 空壳"),
+    ("www.midjourney.com/updates", "Midjourney updates", "403"),
+    ("klingai.com", "Kling release notes", "抓不到"),
     ("help.openai.com", "OpenAI 帮助中心（水印/C2PA）", "需 site: 搜索"),
 ]
 
@@ -75,7 +89,8 @@ CAP_NAME = re.compile(r"\b([A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){0,2}(?:\s+\d+(?:\
 TECH = re.compile(r"\b(synthid|c2pa|watermark|provenance|nano banana|seedance|seedream|"
                   r"kling|veo|sora|grok|flux|midjourney|higgsfield|runway|gemini|claude|"
                   r"gpt-?\d[\w.]*|llama|qwen|deepseek|imagen|whisper|elevenlabs|heygen|"
-                  r"ideogram|recraft|pika|luma|hailuo|minimax|vidu|wan\s?\d[\w.]*)\b", re.I)
+                  r"ideogram|recraft|pika|luma|hailuo|minimax|vidu|wan\s?\d[\w.]*|"
+                  r"mistral|krea|bfl)\b", re.I)
 # 句首动词，抽名字时剥掉
 LEAD_VERB = {"get", "try", "use", "see", "meet", "learn", "discover", "explore", "build",
              "create", "make", "start", "run", "install", "download", "watch", "read",
@@ -404,147 +419,6 @@ def hn_feed(days=7):
     return out
 
 
-# ---- 第五层：趋势相关查询（2026-11-21 加回）----
-# 哥飞 SEO Agent 指出的缺口：这是产出新词最多的一条渠道，我们之前没有它。
-# 但种子必须是「有量的大词根」，不是补全出来的长尾——2026-11-21 实测，
-# 长尾（ai mugshot generator）在趋势里相关查询返回 0 条，对照词 synthid remover 返回 27 条。
-# 上游限制：现取一次最多 8 个词根、每人每天最多 50 次。8 × $0.006 ≈ $0.05/天。
-TREND_ROOTS = [
-    "nano banana", "seedream", "seedance", "veo", "sora", "kling", "flux", "higgsfield",
-    "elevenlabs", "suno", "midjourney", "runway", "pika", "luma", "hailuo", "minimax",
-    "vidu", "wan", "imagen", "gemini", "claude", "grok", "llama", "qwen",
-    "deepseek", "ideogram", "recraft", "krea", "lovart", "heygen", "synthesia", "descript",
-    "invideo", "pictory", "photoroom", "remove bg", "canva", "figma", "perplexity", "replicate",
-    "ai upscaler", "face swap", "ai dubbing", "ai voice clone", "ai avatar", "ai headshot",
-    "ai yearbook", "ai resume", "ai website builder", "ai landing page", "ai podcast",
-    "ai music", "ai video editor", "ai photo editor", "ai image editor", "ai video generator",
-    "ai image generator", "ai song generator", "ai girl", "ai baby",
-]
-TREND_PER_DAY = 8            # 上游限 8 个词根/次，8 × $0.006 ≈ $0.05/天
-TREND_CHECK = 4              # 每天只对前 4 个新词做 12 个月确认，$0.006/词
-TREND_STATE = HERE / "trend-roots.json"
-# 补全里出现这些，说明已经形成工具需求（哥飞：组合里至少要有 1 个工具词）
-TOOLWORD = re.compile(r"\b(generator|maker|template|free|how to|editor|downloader|api)\b", re.I)
-# 词根撞车：kling / runway / flux / sora 这些既是模型名，也是英文姓氏、综艺名、普通单词。
-# 查 `kling` 的上升词会返回 `travis kling`（人名）、查 runway 会返回 `rupaul project runway`（综艺）。
-# 判据：既没有版本号、也没有工具词、也没有别的 AI 词，就不是模型相关的查询。
-AITERM = re.compile(r"\b(ai|gpt|llm|prompt|image|video|photo|art|model)\b", re.I)
-# 已知模型/厂商名，用来判断「这条上升词是不是在说模型」
-KNOWN_MODELS = {"midjourney", "runway", "pika", "luma", "hailuo", "minimax", "vidu", "wan",
-                "imagen", "gemini", "claude", "grok", "llama", "qwen", "deepseek", "ideogram",
-                "recraft", "krea", "lovart", "heygen", "synthesia", "descript", "invideo",
-                "pictory", "photoroom", "canva", "figma", "perplexity", "replicate", "flux",
-                "sora", "veo", "kling", "seedance", "seedream", "higgsfield", "elevenlabs",
-                "suno", "nano", "banana", "happywan", "praxis"}
-
-
-def modelish(word, root=""):
-    """这条上升词像不像在说模型，而不是人名/综艺/普通词组。
-
-    词根本身不算数（`travis kling` 里的 kling 就是词根，挡掉）；
-    但出现**别的**已知模型名就算（`happywan higgsfield` 保留）。
-    """
-    if re.search(r"\d", word):
-        return True
-    if TOOLWORD.search(word) or AITERM.search(word):
-        return True
-    mine = set(root.split())
-    return any(t in KNOWN_MODELS and t not in mine for t in word.split())
-# 上升词里的噪声，2026-11-21 首跑实测：服务状态、股价、官司、招聘、百科混进来一大半
-TREND_NOISE = re.compile(
-    r"\b(status|down|outage|not working|login|sign in|app store|stock|share price|"
-    r"earnings|ipo|valuation|market cap|lawsuit|sue|sued|settlement|copyright|"
-    r"court|trial|jobs|salary|hiring|wiki|wikipedia|meaning|definition|reddit|review|"
-    r"xrp|bitcoin|crypto|price prediction|forecast|exchange rate|alternative|vs|"
-    r"libre|como|mi |del |para |por |gratis|descargar)\b", re.I)
-
-
-def trend_candidates(today):
-    """今天的 8 个词根 → 趋势「相关查询 → 上升最快」。付费，$0.006/词根。
-
-    状态文件存两样：轮转游标（8 个/天，8 天转完 60 个）和已处理词（去重表——
-    不设去重表的话，同一批词天天重复走完整条链路）。
-    """
-    sys.path.insert(0, str(HERE.parent))
-    from radar import goanyapi
-    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
-    cursor = int(st.get("cursor") or 0)
-    done = set(st.get("done") or [])
-    n = len(TREND_ROOTS)
-    seeds = [TREND_ROOTS[(cursor + k) % n] for k in range(TREND_PER_DAY)]
-    out, cost, fresh_done = [], 0, list(done)
-    for root in seeds:
-        try:
-            rq, c = goanyapi.related_queries(root, geo="US", window="now 7-d")
-        except Exception as e:
-            print(f"    {root}: 趋势查询失败 {str(e)[:50]}")
-            continue
-        cost += c
-        for i, w in enumerate(rq.get("rising") or []):
-            if w in done or not w.isascii():
-                continue
-            if not (2 <= len(w.split()) <= 5):
-                continue
-            if TREND_NOISE.search(w) or not re.fullmatch(r"[a-z0-9 &'.-]+", w):
-                continue
-            if not modelish(w, root):
-                continue
-            if any(o["word"] == w for o in out):      # 同一个词从几个根里出来，只留第一条
-                continue
-            out.append({"root": root, "word": w, "rank": i + 1})
-            fresh_done.append(w)
-    st["cursor"] = (cursor + TREND_PER_DAY) % n
-    st["done"] = fresh_done[-3000:]
-    TREND_STATE.write_text(json.dumps(st, ensure_ascii=False))
-    return out, cost
-
-
-def trend_cached(today):
-    """今天已经付过费的趋势结果。有就复用，同一天重跑不再花钱。
-
-    2026-12-13 教训：那天第五层 $0.072 花完才崩在第六层，报告一个字没写，
-    修完只能再花 $0.072 重跑。付费层的结果必须当场落盘，再谈后面的事。
-    """
-    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
-    c = st.get("cache") or {}
-    return c.get("rows") if c.get("date") == today.isoformat() else None
-
-
-def trend_save(today, rows):
-    """付费层刚算完的结果立刻写盘——后面任何一步崩了，钱都还是这些结果。"""
-    st = json.loads(TREND_STATE.read_text()) if TREND_STATE.exists() else {}
-    st["cache"] = {"date": today.isoformat(), "rows": rows}
-    TREND_STATE.write_text(json.dumps(st, ensure_ascii=False))
-
-
-def trend_when(word):
-    """12 个月曲线判「新不新」：第一次有热度的日期，和之前是不是接近 0。付费，$0.006/词。"""
-    sys.path.insert(0, str(HERE.parent))
-    from radar import goanyapi
-    try:
-        series, cost = goanyapi.daily_series(word, geo="US", window="today 12-m")
-    except Exception as e:
-        return None, 0, str(e)[:40]
-    pts = [(d, v) for d, v in series if v > 0]
-    if not pts:
-        return {"first": None, "peak": 0, "new": None}, cost, ""
-    first, peak = pts[0][0], max(v for _, v in pts)
-    return {"first": first.isoformat(), "peak": peak, "new": len(series) > 0 and
-            first > series[0][0]}, cost, ""
-
-
-def grade(word):
-    """补全分级（免费）：裸词进没进补全 + 有几个工具词组合。
-
-    哥飞 2026-11-21：原来那条「6 个组合里出现 ≥3 个」两个方向都错——
-    真新词凑不满，大词全中。硬判据改成裸词进补全，组合只做分级。
-    """
-    hits = suggest(word + " ") or []
-    bare = any(h == word for h in hits)
-    combos = [h for h in hits if TOOLWORD.search(h)]
-    return bare, combos
-
-
 # ---- 第六层：热点内容 × 编辑模板 ----
 # 2026-12-11 从 pippit.ai 的流量结构反推出来的。它排名词 57k、月自然流量 60k，
 # 靠的不是 `ai dance generator` 这类 AI 工具词，是一堆 /templates/<slug> 页面：
@@ -715,6 +589,54 @@ def probe_recent(recent, deny, today):
     return hits_all
 
 
+# ---- 第五层：YouTube 新玩法 / 新模板（2026-12-16 加，替换掉付费的趋势层）----
+# 按「新词从源头来」：模型新词的源头是官网（第一层），AI 玩法的源头是刷屏的创作者。
+# Twitter / TikTok / Reddit 都抓不到（墙、要登录），YouTube 能抓而且免费。
+# 看「本周上传、播放量最高」的教程/示例视频——标题里就是刚冒出来的效果名和模板名。
+YT_QUERIES = (
+    "ai effect", "ai trend", "ai edit tutorial", "capcut ai template",
+    "ai photo editing trend", "instagram ai trend", "ai video trend",
+    "ai filter trend", "viral ai photo", "ai transition",
+)
+YT_WINDOW = 7           # 只看 7 天内
+YT_TOP = 3              # 每个查询取播放量最高的 3 支
+YT_MIN_VIEWS = 1000     # 少于此不看
+YT_SP_WEEK = "EgIIAw%3D%3D"   # YouTube 搜索过滤：上传日期 = 本周
+
+
+def view_count(text):
+    """“21,827 views” / “1.2M views” → 整数。"""
+    m = re.search(r"([\d.,]+)\s*([KMB])?", text or "")
+    if not m:
+        return 0
+    n = float(m.group(1).replace(",", ""))
+    return int(n * {"K": 1e3, "M": 1e6, "B": 1e9}.get((m.group(2) or "").upper(), 1))
+
+
+def youtube_fresh():
+    """最近 7 天、播放量最高的 AI 玩法视频。免费。返回 (rows, 抓失败的查询)。"""
+    import supply as yt          # YouTube 搜索页的解析代码在 supply.py，同一套
+    rows, failed = [], []
+    for q in YT_QUERIES:
+        got = yt.search(q, sp=YT_SP_WEEK)
+        if got is None:
+            failed.append(q)
+            continue
+        picked = []
+        for v in got:
+            if v["days"] is None or v["days"] > YT_WINDOW:
+                continue
+            n = view_count(v["views"])
+            if n < YT_MIN_VIEWS:
+                continue
+            picked.append({"title": v["title"], "days": v["days"], "views": n,
+                           "id": v["id"], "q": q})
+        picked.sort(key=lambda r: -r["views"])
+        rows += picked[:YT_TOP]
+        time.sleep(0.4)
+    return rows, failed
+
+
 def main():
     sys.path.insert(0, str(HERE))
     from env import load
@@ -873,45 +795,30 @@ def main():
     for url, label, why in MANUAL:
         print(f"   {label:28s} {url}  （{why}）")
 
-    # ---------- 趋势相关查询（付费，8 个词根/天）----------
-    # 付费层原来排在免费层前面，是 2026-12-13 那个坑的一半：一旦后面崩了，
-    # 钱已经花了、报告还没写。现在免费层全跑完才动钱包，算完立刻缓存（见 trend_save）。
-    trend_rows = []
+    # ---------- YouTube 新玩法 / 新模板（头部创作者，免费）----------
+    yt_rows, yt_failed = [], []
     if not probe_only:
-        print("\n=== 趋势相关查询（8 个词根 × $0.006，7 天窗口，全球）===")
-        trend_rows = None if reset else trend_cached(today)
-        if trend_rows is not None:
-            print(f"   复用今天已付过费的结果，{len(trend_rows)} 条，本次 $0")
-        else:
-            cands_t, c1 = trend_candidates(today)
-            print(f"   命中上升词 {len(cands_t)} 条，花费 ${c1 / 1e6:.4f}")
-            trend_rows = sorted(cands_t, key=lambda r: r["rank"])[:12]
-            for r in trend_rows:
-                bare, combos = grade(r["word"])
-                r["bare"], r["combos"], r["samples"] = bare, len(combos), combos[:2]
-            c2 = 0
-            for r in trend_rows[:TREND_CHECK]:
-                info, c, err = trend_when(r["word"])
-                r["when"] = info or {}
-                c2 += c
-            print(f"   12 个月确认 {min(len(trend_rows), TREND_CHECK)} 个，花费 ${c2 / 1e6:.4f}")
-            trend_save(today, trend_rows)      # 先落盘，再排序、再打印
-            trend_rows.sort(key=lambda r: (-r.get("combos", 0), not r.get("bare"), r["rank"]))
-        for r in trend_rows:
-            w = r.get("when") or {}
-            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
-            print(f"   [{tag}] {'裸词✓' if r['bare'] else '裸词✗'} 组合{r['combos']}  "
-                  f"{r['word'][:44]:44s} ← {r['root']} # {r['rank']}")
-        if trend_rows:
-            print("   队列（人工 10 分钟看一遍）：")
-            for r in trend_rows[:5]:
-                print(f"     · {r['word']}")
+        print("\n=== YouTube 新玩法 / 新模板（头部创作者，最近 7 天，免费）===")
+        rows, yt_failed = youtube_fresh()
+        seen_yt = set(state.get("_yt") or [])
+        for r in sorted(rows, key=lambda r: -r["views"]):
+            if r["id"] not in seen_yt:
+                seen_yt.add(r["id"])
+                yt_rows.append(r)
+        state["_yt"] = sorted(seen_yt)
+        STATE.write_text(json.dumps(state, ensure_ascii=False))
+        print(f"   {len(YT_QUERIES)} 个查询，新 {len(yt_rows)} 支")
+        for r in yt_rows[:12]:
+            print(f"   {r['days']}天前  {r['views']:>10,}  {r['title'][:58]}  ← {r['q']}")
+        if yt_failed:
+            print(f"   ✗ {len(yt_failed)} 个查询抓失败：{'、'.join(yt_failed)}")
 
     # ---------- 六、落成文件，供人逐条标注 ----------
     OUT.mkdir(exist_ok=True)
     md = [f"# {today} monitor", "",
-          "六层输入：大厂 changelog · HN · Google 补全 · 消费者动作 · 趋势相关查询 · 热点×壁纸/梗图。",
-          "只有第五层（趋势相关查询）花钱，约 $0.072/天，其余全免费。", "",
+          f"六层输入：大厂 changelog（{len(FEEDS)} 个源）· HN · Google 补全 · 消费者动作 · "
+          "YouTube 新玩法 · 热点×壁纸/梗图。",
+          "全部免费（$0/天）。", "",
           "在最后一列写 **Y**（值得做）/ **N**（不行）。", ""]
     md += ["## 一、大厂 changelog 的三类信号", ""]
     if findings:
@@ -960,17 +867,18 @@ def main():
         md += ["今天没有热搜长出模板需求。"]
     md.append("")
 
-    md += ["## 五、趋势相关查询（新词队列）", "",
-           "8 个大词根 → 谷歌趋势「相关查询 → 上升最快」→ 裸词进补全 + 工具词组合分级 → 12 个月确认出现时间。", ""]
-    if trend_rows:
-        md += ["| 判 | 裸词 | 组合 | 词 | 词根 |", "|---|---|---|---|---|"]
-        for r in trend_rows:
-            w = r.get("when") or {}
-            tag = "新" if w.get("new") else ("老" if w.get("first") else "无热度")
-            md.append(f"| {tag} | {'✓' if r['bare'] else '✗'} | {r['combos']} | `{r['word']}` | {r['root']} |")
-        md += ["", "**这是队列，不是结论。** 每天人看 10 分钟，挑 5 个以内的进 judge。"]
+    md += ["## 五、YouTube 新玩法 / 新模板", "",
+           "最近 7 天、播放量最高的 AI 玩法/模板视频（YouTube 搜索「本周」过滤）。免费。"
+           "看标题里反复出现的名字，就是刚冒出来的效果/模板词。", ""]
+    if yt_rows:
+        md += ["| 发布 | 播放 | 标题 | 搜它的词 |", "|---|---|---|---|"]
+        for r in yt_rows[:15]:
+            title = r["title"][:80].replace("|", "\\|")
+            md.append(f"| {r['days']} 天前 | {r['views']:,} | {title} | `{r['q']}` |")
     else:
-        md += ["今天没有上升词。"]
+        md += ["今天没有新的。"]
+    if yt_failed:
+        md += ["", f"**✗ {len(yt_failed)} 个查询抓失败：{'、'.join(yt_failed)}**"]
     md.append("")
 
     md += ["## 四、消费者动作", "",
