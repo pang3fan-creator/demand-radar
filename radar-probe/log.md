@@ -1379,3 +1379,12 @@ wallpapers4screen.com  另一家壁纸站
 17:30 全量测试（$0）：19 个 feed 全部抓到、新 feed 首次基线正常；YouTube 10 个查询
 19 支新视频，标题里能看到 car transition / car aura / ai sibling filter 这些新效果。
 测完把 monitor-state.json 回滚到跑前，让 18:05 的定时跑是真正的第一天。
+
+## 2026-12-22：Cloudflare 钥匙串改成读合并项
+
+主人新建了钥匙串项 `CLOUDFLARE_CREDENTIALS_JSON`（一行 JSON：`CLOUDFLARE_ACCOUNT_ID` +
+`CLOUDFLARE_API_TOKEN`，与旧条目核对一致），旧的 `CLOUDFLARE_API_TOKEN` 还没删。
+本项目 `env.py` 原来直接按旧名字读。现在：
+- 优先读 `CLOUDFLARE_CREDENTIALS_JSON`，解析出两个环境变量；
+- 它读不到才退回旧单条 `CLOUDFLARE_API_TOKEN`（所以旧条目删了也不影响）。
+验证：load() 后两个变量都在、长度正常，且与旧条目值一致（只比布尔不打印值）。
