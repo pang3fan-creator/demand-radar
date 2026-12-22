@@ -40,13 +40,12 @@
 
 ## 密钥
 
-`GITHUB_TOKEN`、`AISA_API_KEY` 在 macOS 登录钥匙串里，一项一把
-（`account` 是 `$USER`），取法：`security find-generic-password -a "$USER" -s <名字> -w`。
-不再放 `.env`。`radar-probe/env.py` 的 `load()` 会自动从钥匙串补，脚本自己读，不用 export。
+本项目只从 macOS 登录钥匙串读 **`AISA_API_KEY`**（`account` 是 `$USER`），
+取法：`security find-generic-password -a "$USER" -s AISA_API_KEY -w`。
+不再放 `.env`。`radar-probe/env.py` 的 `load()` 会自动补，脚本自己读，不用 export。
 
-**Cloudflare 两项合在一条 `CLOUDFLARE_CREDENTIALS_JSON` 里**（2026-12-22 起）：一行 JSON，
-字段 `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`。`load()` 优先读它，拆成两个环境变量；
-读不到才退回旧的 `CLOUDFLARE_API_TOKEN` 单条。所以旧条目删了也不影响本项目。
+Cloudflare（`CLOUDFLARE_CREDENTIALS_JSON`）和 `GITHUB_TOKEN` 本项目没有代码用，
+2026-12-22 已从 `env.py` 的读取名单里删掉；钥匙串里的项留给别的项目。
 
 其余 key（GOANYAPI_API_KEY、APIFY_TOKEN 等）还在 `.env`（已 ignore，模板见 `.env.example`）。
 

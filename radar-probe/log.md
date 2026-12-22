@@ -1388,3 +1388,10 @@ wallpapers4screen.com  另一家壁纸站
 - 优先读 `CLOUDFLARE_CREDENTIALS_JSON`，解析出两个环境变量；
 - 它读不到才退回旧单条 `CLOUDFLARE_API_TOKEN`（所以旧条目删了也不影响）。
 验证：load() 后两个变量都在、长度正常，且与旧条目值一致（只比布尔不打印值）。
+
+## 2026-12-22 下午：env.py 只读本项目真正用的 key
+
+查了一遍：Cloudflare 两项和 GITHUB_TOKEN 在本项目里没有任何代码用，只是被 env.py 的
+KEYCHAIN 名单无条件预加载。已删掉，现在 KEYCHAIN 只剩 AISA_API_KEY；.env 照旧读
+GOANYAPI_API_KEY / APIFY_TOKEN 等。钥匙串里的项不动，别的项目还要用。
+验证：load() 不再写 CLOUDFLARE_* / GITHUB_TOKEN，AISA_API_KEY 正常有值。

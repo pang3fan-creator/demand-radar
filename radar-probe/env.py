@@ -3,22 +3,19 @@
 独立成项目以后不再依赖外面 export。每个脚本 main() 开头调 load()，
 重复调用无害（setdefault，不覆盖已有的环境变量）。
 
-2026-12-14 起这几把 key 只在 macOS 登录钥匙串里（account 是 $USER），不再放 .env。
+2026-12-14 起 AISA_API_KEY 只在 macOS 登录钥匙串里（account 是 $USER），不再放 .env。
 load() 从钥匙串补，.env 里就算还留着同名旧值也不用——旧值会把调用打回 401。
 
-2026-12-22：Cloudflare 的两项合并存在一条 `CLOUDFLARE_CREDENTIALS_JSON` 里（一行 JSON，
-字段 CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN）。优先读它；读不到再退回旧的
-`CLOUDFLARE_API_TOKEN` 单条，旧条目删掉也不影响。
+2026-12-22：只读本项目真正用到的 key。Cloudflare 和 GITHUB_TOKEN 没有代码用，已从
+名单里删掉（钥匙串项还在，别的项目用）。需要时再加回来。
 """
-import json
 import os
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KEYCHAIN = ("GITHUB_TOKEN", "AISA_API_KEY")
-CLOUDFLARE_ITEM = "CLOUDFLARE_CREDENTIALS_JSON"
-SECRETS = ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "GITHUB_TOKEN", "AISA_API_KEY")
+KEYCHAIN = ("AISA_API_KEY",)
+SECRETS = ("AISA_API_KEY",)
 
 
 def keychain(name: str) -> str | None:
@@ -52,20 +49,4 @@ def load() -> list[str]:
             if v:
                 os.environ[k] = v
                 added.append(k)
-    if not os.environ.get("CLOUDFLARE_API_TOKEN") or not os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
-        raw = keychain(CLOUDFLARE_ITEM)
-        if raw:
-            try:
-                cf = json.loads(raw)
-            except ValueError:
-                cf = {}
-            for k in ("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"):
-                if not os.environ.get(k) and cf.get(k):
-                    os.environ[k] = str(cf[k])
-                    added.append(k)
-    if not os.environ.get("CLOUDFLARE_API_TOKEN"):      # 兜底：旧单条还在就读它
-        v = keychain("CLOUDFLARE_API_TOKEN")
-        if v:
-            os.environ["CLOUDFLARE_API_TOKEN"] = v
-            added.append("CLOUDFLARE_API_TOKEN")
     return added
